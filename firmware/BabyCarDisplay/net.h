@@ -83,48 +83,92 @@ bool httpGet(HTTPClient& h, NetworkClientSecure& c, const String& url) {
   Serial.printf("Обновление: ответ %d\n", httpCode);
   h.end(); return false;
 }
-// скачать и сверить sha256. bin != nullptr — на карту (и только потом положить на место), иначе — в свободную половину флеша
+// скачать и сверить sha256. bin != nullptr — на карту (и только потом положить на место), иначе — в свободную половину флеша.
+// v1.3.34: связь в гараже слабая — оборвалось, докачиваем с того же места (Range), до 8 заходов; причину — на экран и в /logs/net.txt
+void netSay(const char* t);
+const char* tr(const char* s);             // перевод — в ui.h
+char netWhy[64] = "";
+void netLog(const char* who, const char* ver, uint32_t got, uint32_t size, int tries) {
+  Serial.printf("Обновление: %s %s %u/%u, заходов %d, ответ %d, сигнал %d, память %u: %s\n", who, ver, (unsigned)got, (unsigned)size, tries, httpCode, (int)WiFi.RSSI(), (unsigned)ESP.getFreeHeap(), netWhy);
+  if (!SD.exists("/logs")) SD.mkdir("/logs");
+  File f = SD.open("/logs/net.txt", FILE_APPEND);
+  if (!f) return;
+  if (f.size() > 200000) { f.close(); SD.remove("/logs/net.txt"); f = SD.open("/logs/net.txt", FILE_APPEND); if (!f) return; }
+  f.printf("%lu;%s;%s;%u;%u;%d;%d;%d;%u;%s\n", (unsigned long)time(nullptr), who, ver, (unsigned)got, (unsigned)size, tries, httpCode, (int)WiFi.RSSI(), (unsigned)ESP.getFreeHeap(), netWhy[0] ? netWhy : "ok");
+  f.close();
+}
 bool netFetch(const char* who, const char* ver, uint32_t size, const char* sha, const char* bin, const char* verf) {
   static uint8_t in[2048];
+  netWhy[0] = 0;
   const esp_partition_t* part = bin ? nullptr : esp_ota_get_next_update_partition(nullptr);
-  if (!bin && (!part || size > part->size)) return false;
-  NetworkClientSecure c; c.setInsecure();
-  HTTPClient h;
-  if (!httpGet(h, c, String(OTA_URL) + who + "-" + ver + ".bin")) return false;
+  if (!bin && (!part || size > part->size)) { strlcpy(netWhy, tr("Не докачал: нет места во флеше"), sizeof(netWhy)); return false; }
+  String url = String(OTA_URL) + who + "-" + ver + ".bin";
   File f;
-  if (bin) { SD.remove("/net.tmp"); f = SD.open("/net.tmp", FILE_WRITE); }
-  bool ok = (!bin || f) && h.getSize() == (int)size;
+  if (bin) { SD.remove("/net.tmp"); f = SD.open("/net.tmp", FILE_WRITE); if (!f) { strlcpy(netWhy, tr("Не докачал: карта памяти не пишет"), sizeof(netWhy)); return false; } }
   mbedtls_md_context_t md; mbedtls_md_init(&md);
   mbedtls_md_setup(&md, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), 0); mbedtls_md_starts(&md);
-  uint32_t got = 0, erased = 0, t0 = millis();
-  NetworkClient* s = h.getStreamPtr();
+  uint32_t got = 0, erased = 0;
+  bool ok = true; int tries = 0;
   netPct = 0;
-  while (ok && got < size) {
-    int n = s->available();
-    if (n <= 0) { if (!s->connected() || millis() - t0 > 15000) ok = false; delay(5); continue; }
-    n = s->read(in, min<uint32_t>(min<int>(n, sizeof(in)), size - got));
-    if (n <= 0) { if (millis() - t0 > 15000) ok = false; delay(5); continue; }
-    t0 = millis();
-    mbedtls_md_update(&md, in, n);
-    if (bin) ok = f.write(in, n) == (size_t)n;
-    else {
-      while (ok && erased < got + n) { ok = esp_partition_erase_range(part, erased, 4096) == ESP_OK; erased += 4096; }
-      if (ok) ok = esp_partition_write(part, got, in, n) == ESP_OK;
+  while (ok && got < size && tries < 8) {
+    tries++;
+    if (WiFi.status() != WL_CONNECTED) {                               // Wi-Fi отвалился — подключиться заново
+      WiFi.reconnect();
+      for (int i = 0; i < 200 && WiFi.status() != WL_CONNECTED; i++) delay(50);
+      if (WiFi.status() != WL_CONNECTED) { snprintf(netWhy, sizeof(netWhy), tr("Не докачал: пропал Wi-Fi на %d%%"), netPct); delay(2000); continue; }
     }
-    got += n; netPct = got * 100ULL / size;
-    delay(1);
+    NetworkClientSecure c; c.setInsecure();
+    HTTPClient h;
+    h.setConnectTimeout(10000); h.setTimeout(10000); h.setReuse(false);
+    if (!h.begin(c, url)) { delay(1000); continue; }
+    if (got) h.addHeader("Range", "bytes=" + String(got) + "-");
+    httpCode = h.GET();
+    if (got && httpCode == 200) {                                      // сервер не умеет докачивать — начать сначала
+      got = erased = 0; mbedtls_md_starts(&md);
+      if (bin) { f.close(); SD.remove("/net.tmp"); f = SD.open("/net.tmp", FILE_WRITE); if (!f) { strlcpy(netWhy, tr("Не докачал: карта памяти не пишет"), sizeof(netWhy)); ok = false; h.end(); break; } }
+    }
+    if (httpCode != (got ? 206 : 200)) {
+      snprintf(netWhy, sizeof(netWhy), tr("Не докачал: сервер ответил %d"), httpCode);
+      h.end(); if (httpCode == 404) { ok = false; break; }
+      delay(2000); continue;
+    }
+    if (h.getSize() != (int)(size - got)) { snprintf(netWhy, sizeof(netWhy), tr("Не докачал: не тот размер файла")); ok = false; h.end(); break; }
+    NetworkClient* st = h.getStreamPtr();
+    uint32_t t0 = millis();
+    while (ok && got < size) {
+      int n = st->available();
+      if (n <= 0) { if (!st->connected() || millis() - t0 > 20000) break; delay(5); continue; }
+      n = st->read(in, min<uint32_t>(min<int>(n, sizeof(in)), size - got));
+      if (n <= 0) { if (millis() - t0 > 20000) break; delay(5); continue; }
+      t0 = millis();
+      mbedtls_md_update(&md, in, n);
+      if (bin) { if (f.write(in, n) != (size_t)n) { strlcpy(netWhy, tr("Не докачал: карта памяти не пишет"), sizeof(netWhy)); ok = false; } }
+      else {
+        while (ok && erased < got + n) { ok = esp_partition_erase_range(part, erased, 4096) == ESP_OK; erased += 4096; }
+        if (ok) ok = esp_partition_write(part, got, in, n) == ESP_OK;
+        if (!ok) strlcpy(netWhy, tr("Не докачал: флеш не пишется"), sizeof(netWhy));
+      }
+      if (ok) { got += n; netPct = got * 100ULL / size; }
+      delay(1);
+    }
+    h.end();
+    if (ok && got < size) { snprintf(netWhy, sizeof(netWhy), tr("Не докачал: связь оборвалась на %d%%"), netPct); delay(1500); }
   }
+  if (got < size) ok = false;
   uint8_t d[32]; char hx[65];
   mbedtls_md_finish(&md, d); mbedtls_md_free(&md);
   for (int i = 0; i < 32; i++) snprintf(hx + 2 * i, 3, "%02x", d[i]);
   if (f) f.close();
-  h.end();
-  if (ok && strcasecmp(hx, sha)) { ok = false; Serial.println("Обновление: файл битый"); }
+  if (ok && strcasecmp(hx, sha)) { ok = false; strlcpy(netWhy, tr("Не докачал: файл пришёл битый"), sizeof(netWhy)); }
+  if (ok) netWhy[0] = 0;
+  if (bin) netLog(who, ver, got, size, tries);
+  else Serial.printf("Обновление: %s %u/%u, заходов %d: %s\n", who, (unsigned)got, (unsigned)size, tries, netWhy);
   if (!bin) return ok;                           // во флеше: запускать или отправлять — решит тот, кто звал
   if (ok) {
     SD.remove(verf); SD.remove(bin);             // сначала убрать версию: оборвётся посередине — старое не предложим как новое
     ok = SD.rename("/net.tmp", bin);
     if (ok) { File v = SD.open(verf, FILE_WRITE); ok = (bool)v; if (v) { v.println(ver); v.close(); } }
+    if (!ok) strlcpy(netWhy, tr("Не докачал: карта памяти не пишет"), sizeof(netWhy));
   } else SD.remove("/net.tmp");
   return ok;
 }
@@ -166,11 +210,11 @@ void netBody() {                                 // вся проверка; и�
   if (netJob == 1) {                             // ставим без карты: сначала машинка, дисплей — следующим заходом
     if (gc) {
       flashCar = 0;
-      if (netFetch("car", vc, nc, sc, nullptr, nullptr)) flashCar = nc; else netSay("Не докачал, попробуй ещё раз");
+      if (netFetch("car", vc, nc, sc, nullptr, nullptr)) flashCar = nc; else netSay(netWhy[0] ? netWhy : "Не докачал, попробуй ещё раз");
       return;
     }
     if (netFetch("disp", vd, nd, sd, nullptr, nullptr) && esp_ota_set_boot_partition(esp_ota_get_next_update_partition(nullptr)) == ESP_OK) netReboot = true;
-    else netSay("Не докачал, попробуй ещё раз");
+    else netSay(netWhy[0] ? netWhy : "Не докачал, попробуй ещё раз");
     return;
   }
   sdSPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
@@ -184,7 +228,7 @@ void netBody() {                                 // вся проверка; и�
   if (gc) { ok = netFetch("car", vc, nc, sc, "/babycar.bin", "/babycar.ver"); if (ok) netGot = true; }
   if (ok && gd) { ok = netFetch("disp", vd, nd, sd, "/display.bin", "/display.ver"); if (ok) netGot = true; }
   SD.end();
-  netSay(ok ? "Новое скачано" : "Не докачал, попробую потом");
+  netSay(ok ? "Новое скачано" : netWhy[0] ? netWhy : "Не докачал, попробую потом");
 }
 void netTask(void*) {
   netBody();

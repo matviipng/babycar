@@ -1216,7 +1216,7 @@ void drawUpdate() {
   snprintf(b, sizeof(b), tr("Сейчас: %s"), updTarget == 0 ? car.ver : DVERSION);
   cv.text(b, 10, 76, FM, U_TXT);
   if (updTarget == 0 ? carOnNet() : dispOnNet()) { snprintf(b, sizeof(b), tr("В интернете: %s"), updTarget == 0 ? onCar : onDisp); cv.text(b, 10, 96, FT_S, U_GRN); }
-  else cv.text(sdInfo, 10, 96, FT_S, sdFile ? (updTarget == 0 && sdNewer() ? U_GRN : U_TX2) : U_AMB);
+  else cv.text(sdInfo, 10, 96, FT_S, netRun ? U_AMB : sdFile ? (updTarget == 0 && sdNewer() ? U_GRN : U_TX2) : U_AMB);
   { char w[96]; snprintf(w, sizeof(w), tr("телефон: %s · %s · 192.168.4.1"), apName, apPass); cv.text(w, 10, 112, FT_S, U_DIM); }
   if (updTarget == 0) cv.text(carOnline() ? (car.e ? "Машинка в СТОПе — можно" : "Сначала СТОП") : charging() ? "Машинка на зарядке" : "Машинка спит: разбужу, обновлю и заглушу", 10, 128, FT_S,
                               (carOnline() ? car.e : !charging()) ? U_GRN : U_AMB);
@@ -2353,6 +2353,9 @@ void netTick() {
     return;
   }
   if (!netRun && apWant && upState != UP_RUN && !updChain) { uint32_t m = apWant; apWant = 0; wifiFor(m); }   // установка кончилась — вернуть раздачу
+  if (netRun && netJob == 0 && scr == S_UPDATE && netPct >= 0) {             // v1.3.34: качаем на карту — проценты на экране обновления
+    static int shown = -1; if (netPct != shown) { shown = netPct; snprintf(sdInfo, sizeof(sdInfo), tr("качаю из интернета… %d%%"), netPct); }
+  }
   if (netRun && netJob == 1) {                                                // ставим из интернета: показать, сколько скачано
     if (netPct >= 0) { upPct = netPct; strlcpy(upMsg, "Качаю из интернета…", sizeof(upMsg)); }
     lastUse = now; return;

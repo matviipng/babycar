@@ -103,7 +103,17 @@ ESP ЗАВИСЛА и перезагрузилась|ESP ЗАВИСЛА і пе�
 проверяю…|testing…
 Запомнил. Проверяю, подключается ли…|Saved. Testing the connection…
 
+Не докачал: нет места во флеше|Download failed: not enough flash
+Не докачал: карта памяти не пишет|Download failed: cannot write the SD card
+Не докачал: пропал Wi-Fi на %d%%|Download failed: Wi-Fi lost at %d%%
+Не докачал: сервер ответил %d|Download failed: server said %d
+Не докачал: не тот размер файла|Download failed: wrong file size
+Не докачал: флеш не пишется|Download failed: cannot write flash
+Не докачал: связь оборвалась на %d%%|Download failed: connection lost at %d%%
+Не докачал: файл пришёл битый|Download failed: file is damaged
+
 [disp]
+качаю из интернета… %d%%|downloading… %d%%
 Дом: %s|Home: %s
 работает ✓|works ✓
 выкл|вимк|off|apagado
