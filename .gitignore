@@ -1,0 +1,9 @@
+# secrets: never commit
+private.h
+*.pem
+# generated
+build/
+web_page.h
+*.elf
+*.map
+__pycache__/

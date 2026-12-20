@@ -1,0 +1,918 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070b18">
+<title>BabyCar</title>
+<script src="/i18n.js"></script>
+<style>
+:root{--bg:#070b18;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--txt:#eef2ff;--dim:#8891b8;
+--green:#2ee59d;--blue:#4c9dff;--red:#ff4d6a;--amber:#ffb547;--acc:#7c8cff;--pink:#ff5fd2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;padding:12px 12px calc(150px + env(safe-area-inset-bottom));overflow-x:hidden}
+/* живой фон */
+.bgfx{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.75}
+.bgfx i{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){width:55vmax;height:55vmax;left:-5%;top:-10%;background:#2a2f8a;animation-duration:22s}
+.bgfx i:nth-child(2){width:45vmax;height:45vmax;right:-10%;top:10%;background:#0e4a5c;animation-duration:17s}
+.bgfx i:nth-child(3){width:40vmax;height:40vmax;left:20%;bottom:-15%;background:#4a1650;animation-duration:25s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.wrap{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px}
+.brand{font-weight:900;font-size:22px;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#9fb0ff,#ff9be8,#fff);background-size:300% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.brand small{font-weight:600;font-size:11px;color:var(--dim);-webkit-text-fill-color:var(--dim);margin-left:6px}
+.link{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim);position:relative}
+.dot.on{background:var(--green)}.dot.on:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--green);animation:ping 1.6s ease-out infinite}
+.dot.off{background:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+@keyframes blink{50%{opacity:.25}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:12px;
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden}
+h3{margin:0 0 12px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
+h3:before{content:"";width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--acc),var(--pink));box-shadow:0 0 8px var(--acc)}
+/* вкладки */
+.tab{display:none}.tab.on{display:block;animation:tabIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.tab.on .card{animation:cardIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.tab.on .card:nth-child(2){animation-delay:.05s}.tab.on .card:nth-child(3){animation-delay:.1s}.tab.on .card:nth-child(4){animation-delay:.15s}
+.tab.on .card:nth-child(5){animation-delay:.2s}.tab.on .card:nth-child(6){animation-delay:.25s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}}
+nav{position:fixed;left:0;right:0;bottom:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(8,11,26,.82);
+backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:6}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+nav button{background:none;border:0;color:var(--dim);font:inherit;font-size:11px;font-weight:700;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .3s}
+nav button svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+nav button.on{color:#fff}nav button.on svg{transform:translateY(-2px) scale(1.15)}
+nav .ind{position:absolute;top:-6px;height:3px;width:25%;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--pink));
+box-shadow:0 0 12px var(--acc);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));max-width:560px;height:62px;margin:0 auto;display:flex;gap:2px;
+z-index:5;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#bar button{flex:1 1 0;min-width:0;height:62px;border:0;border-radius:0;padding:0 6px;font:inherit;font-size:20px;font-weight:900;letter-spacing:1px;color:#fff;
+white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background-color .15s,opacity .15s}
+#bar button:active{filter:brightness(1.3)}
+#stop{background-color:#e0294f}#stop.go{background-color:#17a56d}#stop.off{opacity:.45}
+#eng{display:none;background-color:#2b3350}#eng.go{background-color:#17a56d}
+/* кнопки */
+.btn{border:0;border-radius:16px;font:inherit;font-weight:800;color:#fff;padding:15px;width:100%;letter-spacing:.4px;cursor:pointer;
+transition:transform .1s,background .3s,box-shadow .3s;position:relative;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:700}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+#arm{font-size:20px;padding:18px;letter-spacing:3px;margin-bottom:12px;background:linear-gradient(110deg,#159e6a 0%,#2ee59d 40%,#9dffd6 50%,#2ee59d 60%,#159e6a 100%);
+background-size:250% 100%;animation:sweep 2.2s linear infinite,glow 1.6s ease-in-out infinite;color:#03140c}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(46,229,157,.55)}}
+/* спидометр */
+.hero{text-align:center;padding-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:13px;letter-spacing:1.5px;padding:7px 15px;border-radius:999px;
+background:rgba(255,255,255,.08);color:var(--dim);transition:all .4s}
+.pill.stop{background:rgba(255,77,106,.16);color:var(--red);animation:pulseR 1.4s ease-in-out infinite}
+.pill.go{background:rgba(46,229,157,.15);color:var(--green)}
+.pill.auto{background:rgba(76,157,255,.18);color:var(--blue)}
+.pill.super{background:linear-gradient(90deg,#ff4d6a,#ffb547,#ff4d6a);background-size:200% 100%;color:#160600;animation:sweep 1s linear infinite}
+@keyframes pulseR{50%{box-shadow:0 0 0 8px rgba(255,77,106,0)}0%{box-shadow:0 0 0 0 rgba(255,77,106,.45)}}
+.speedo{position:relative;width:100%;max-width:330px;margin:4px auto 0}
+.speedo svg{width:100%;display:block;overflow:visible}
+#needle{transform-origin:150px 150px;transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#arcF{transition:stroke-dasharray .45s cubic-bezier(.3,1,.5,1)}
+.speedo .num{position:absolute;left:0;right:0;top:74%;text-align:center;pointer-events:none}
+.speedo .num b{display:block;font-size:46px;font-weight:900;letter-spacing:-2px;line-height:1;text-shadow:0 0 24px rgba(124,140,255,.6);font-variant-numeric:tabular-nums}
+.speedo .num span{font-size:12px;color:var(--dim);letter-spacing:1px}
+.tickL{font-size:10px;fill:var(--dim);font-weight:700;text-anchor:middle}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;text-align:left}
+.bar label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:6px}
+.bar label b{color:var(--txt);font-variant-numeric:tabular-nums}
+.track{height:9px;border-radius:9px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;border-radius:9px;transition:left .2s,width .2s}
+.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:50% 100%;
+background-repeat:no-repeat;animation:sheen 1.6s linear infinite}
+@keyframes sheen{from{background-position:-100% 0}to{background-position:200% 0}}
+.mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:rgba(255,255,255,.3);z-index:1}
+/* горка */
+.hill{display:none;align-items:center;gap:12px;margin:12px 0 0;padding:12px;border-radius:16px;text-align:left}
+.hill.up{display:flex;background:rgba(255,77,106,.14);border:1px solid rgba(255,77,106,.4)}
+.hill.dn{display:flex;background:rgba(46,229,157,.12);border:1px solid rgba(46,229,157,.4)}
+.hill svg{width:56px;height:40px;flex:none}
+.hill b{display:block;font-size:16px}.hill span{font-size:12px;color:var(--dim)}
+.hill .tm{margin-left:auto;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.hill.up .arr{animation:upA 1s ease-in-out infinite}.hill.dn .arr{animation:dnA 1s ease-in-out infinite}
+@keyframes upA{0%{transform:translate(-6px,6px);opacity:0}40%{opacity:1}100%{transform:translate(8px,-8px);opacity:0}}
+@keyframes dnA{0%{transform:translate(-6px,-8px);opacity:0}40%{opacity:1}100%{transform:translate(8px,6px);opacity:0}}
+/* машинка */
+.carBox{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center}
+.car{width:150px;justify-self:center}
+.car svg{width:100%;display:block;overflow:visible}
+.beam{transition:opacity .4s;mix-blend-mode:screen}
+.hz{opacity:0}.hz.on{animation:hz .8s steps(1) infinite}
+@keyframes hz{0%{opacity:1}50%{opacity:0}}
+.lamp{transition:opacity .3s,fill .3s}
+#fwL,#fwR{transition:transform .3s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:center}
+.lbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;font-size:12px}
+.lb svg{width:28px;height:28px;transition:filter .3s,transform .3s}
+.lb.on{background:linear-gradient(135deg,#ffcf6a,#ff8a1f);color:#1d0f00;border-color:transparent;box-shadow:0 0 22px rgba(255,170,60,.45)}
+.lb.on svg{filter:drop-shadow(0 0 6px #fff);transform:scale(1.12)}
+/* мини-карточки */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{display:flex;align-items:center;gap:12px;margin:0}
+.mini .t{font-size:12px;color:var(--dim)}.mini .v{font-size:18px;font-weight:800;white-space:nowrap}.mini .s{font-size:12px;color:var(--dim)}
+.batt{width:34px;height:58px;flex:none}
+#wave{animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.ring{width:58px;height:58px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px}
+.ring circle{transition:stroke-dasharray .6s}
+/* ползунки */
+.set{margin:16px 0 4px}.set:first-of-type{margin-top:0}
+.set .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.set .row span{font-weight:700}.set .row b{font-size:18px;color:#b9c3ff;font-variant-numeric:tabular-nums;transition:transform .2s}
+.set .row b.bump{transform:scale(1.25);color:#fff}
+.set p{margin:7px 0 0;font-size:12px;color:var(--dim)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;outline:0;margin:0;
+background:linear-gradient(90deg,var(--acc) 0,var(--pink) var(--p,50%),rgba(255,255,255,.1) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:0;
+box-shadow:0 0 0 7px rgba(124,140,255,.25),0 4px 14px rgba(0,0,0,.5);transition:box-shadow .2s}
+input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 12px rgba(255,95,210,.3),0 4px 14px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0}
+/* калибровка / диагностика */
+.warnBox{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.35);color:#ffd59a;font-weight:700;margin-bottom:12px}
+.warnBox svg{width:30px;height:30px;flex:none;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.wc h4{margin:0 0 2px;font-size:19px;display:flex;align-items:center;gap:8px}
+.wc .now{font-size:12px;color:var(--dim);margin-bottom:8px}
+.wc.part{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);transition:border-color .2s,box-shadow .2s}
+.spin{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;padding:16px;background:linear-gradient(135deg,#3a4bb5,#5b3fb5)}
+.spin svg{width:26px;height:26px}
+.spin.on{background:linear-gradient(135deg,#ffb547,#ff7a1f);color:#1d0f00}
+.spin.on svg{animation:rot .5s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ans button{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:var(--txt);font:inherit;font-size:14px;font-weight:700;padding:13px 4px;
+transition:background .25s,transform .15s}
+.ans button.sel{background:linear-gradient(135deg,#1fcf8b,#159e6a);border-color:transparent;color:#02140b;animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+.ans button.no.sel{background:linear-gradient(135deg,#ff4d6a,#b5193a);color:#fff}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.save{font-size:19px;padding:18px;background:linear-gradient(135deg,#1fcf8b,#159e6a);color:#02140b;margin-top:4px}
+.save:disabled{background:rgba(255,255,255,.08);color:var(--dim)}
+.msg{margin-top:10px;padding:12px;border-radius:12px;font-weight:700;display:none}
+.msg.ok{display:block;background:rgba(46,229,157,.14);color:var(--green)}.msg.bad{display:block;background:rgba(255,77,106,.14);color:var(--red)}
+.msg.warn{display:block;background:rgba(255,181,71,.14);color:var(--amber)}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.trS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trS div{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 4px;text-align:center}
+.trS b{display:block;font-size:22px;font-weight:900}.trS span{font-size:11px;color:var(--dim);font-weight:700}
+.dayH{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:14px 0 2px}.dayH:first-child{margin-top:0}
+.trip{padding:11px 0;border-top:1px solid var(--line)}.dayH+.trip{border-top:0}
+.trip .h{display:flex;justify-content:space-between;font-weight:800;font-size:16px}.trip .h b{color:var(--green)}
+.trip .d{color:var(--dim);font-size:13px;margin-top:3px}
+.trip .bb{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:7px;position:relative;overflow:hidden}
+.trip .bb i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--green))}
+.trip.live .h span:before{content:"●";color:var(--red);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2 .btn{padding:14px 6px;font-size:14px}
+.hint{margin:0 0 10px;color:var(--dim);font-size:13px}
+.fld{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:10px 12px;border-radius:14px;border:1px solid #3a4160;background:#141826;color:#fff;font:inherit;font-size:16px}
+.fl{display:block;width:60px;height:38px;margin:0 auto 8px;border-radius:5px;border:1px solid rgba(255,255,255,.25)}
+.f0{background:linear-gradient(#fff 33.3%,#1c57a7 33.3% 66.6%,#d52b1e 66.6%)}.f1{background:linear-gradient(#0057b7 50%,#ffd700 50%)}
+.f2{background:linear-gradient(#3c3b6e,#3c3b6e) 0 0/40% 54% no-repeat,repeating-linear-gradient(#b22234 0 7.69%,#fff 7.69% 15.38%)}.f3{background:radial-gradient(circle,#8c6a3c 0 5px,transparent 6px),linear-gradient(90deg,#006847 33.3%,#fff 33.3% 66.6%,#ce1126 66.6%)}
+.hst{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border-radius:14px;background:#141826;border:1px solid #3a4160;padding:12px 14px;margin:12px 0 8px}.hst span{color:var(--dim);font-size:13px;width:100%}.hst b{font-size:18px}.hst i{font-style:normal;font-weight:700}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer}
+.chk input{width:28px;height:28px;flex:none;accent-color:#7c8cff}
+#drv{position:fixed;left:0;top:0;width:var(--dw,100vw);height:var(--dh,100vh);z-index:70;background:#070b18;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-sizing:border-box;grid-template:44px minmax(0,1fr)/34fr 42fr 24fr;gap:8px 10px;padding:8px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#drv.on{display:grid}
+#drv.rot{width:var(--dh,100vh);height:var(--dw,100vw);transform-origin:0 0;transform:translateX(var(--dw,100vw)) rotate(90deg);padding:8px max(10px,env(safe-area-inset-bottom)) 10px max(10px,env(safe-area-inset-top))}
+#drv .pad{position:relative;min-width:0;min-height:0;border-radius:24px;background:#111729;border:2px solid #2a3350;overflow:hidden}
+#drv svg{display:block;pointer-events:none}#drv .ar{position:absolute;color:#39456e;pointer-events:none}#drv .ar svg{width:44px;height:44px}.ar.l{left:8px;top:50%;margin-top:-22px}.ar.r{right:8px;top:50%;margin-top:-22px}.ar.u{left:50%;top:6px;margin-left:-22px}.ar.d{left:50%;bottom:6px;margin-left:-22px}
+#dM{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+#drv .kn{position:absolute;width:92px;height:92px;margin:-46px;border-radius:50%;left:50%;top:50%;background:#7c8cff;color:#0b1020;pointer-events:none;display:grid;place-items:center}#drv .kn svg{width:66px;height:66px}
+#dG .kn{background:#2ee59d}#dG .kn.r{background:#ffb547}
+#dC{flex:1;display:grid;place-items:center;min-height:0}#dGo{height:min(112px,100%);aspect-ratio:1;border:0;border-radius:50%;background:#e02a4f;color:#fff;display:grid;place-items:center;touch-action:none}#dGo svg{width:52%;height:52%}#dGo.go{background:#17a26a}#dGo:disabled{background:#2b3148;color:#8e9ac4}
+#dMd,#dLg{display:grid;gap:6px;flex:0 0 clamp(38px,22%,64px)}#dMd{grid-template-columns:repeat(4,1fr)}#dLg{grid-template-columns:repeat(3,1fr)}#dMd button.on{background:#7c8cff;border-color:#7c8cff}#dMd button,#dLg button{border:2px solid #2a3350;background:#111729;color:#dfe5ff;border-radius:16px;min-height:0;height:100%;display:grid;place-items:center;padding:0}#dMd svg,#dLg svg{width:36px;height:36px}#dLg button.on{background:#ffb547;color:#1d0f00;border-color:#ffb547}
+#dT{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700}
+#dT b{font-size:26px}#dT span{color:#8e9ac4}#dT #dSt{flex:1;text-align:center;color:#fff}#dX{border:0;background:#2b3148;color:#fff;border-radius:12px;width:52px;height:44px;display:grid;place-items:center;padding:0}#dX svg{width:26px;height:26px}
+#wiz{position:fixed;inset:0;z-index:60;background:#070b18;overflow:auto;padding:16px 12px calc(96px + env(safe-area-inset-bottom));display:none}
+#wiz.on{display:block}#wiz>div{max-width:560px;margin:0 auto}
+#wiz h2{margin:0;font-size:24px;line-height:1.15}#wzN{color:var(--dim);font-size:14px}
+#wzP{display:flex;gap:5px;margin:12px 0 14px}#wzP i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}#wzP i.d{background:#2ee59d}#wzP i.c{background:#7c8cff}
+#wzF{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:8px;z-index:61}
+#wiz .card{animation:none!important}
+.btn.sel{background:linear-gradient(135deg,#7c8cff,#ff5fd2)}
+.btn.busy{background:linear-gradient(135deg,#ffb547,#ff7a1f);color:#1d0f00}
+.pin{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;animation:cardIn .3s backwards}
+.pin span{text-align:right;font-weight:700}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-size:14px}
+.k{min-width:46px;text-align:center;font-weight:800;font-size:12px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold.spinning{background:linear-gradient(135deg,#2ee59d,#1fb87a)!important;color:#06140d!important;box-shadow:0 0 20px rgba(46,229,157,.5)}
+.foot{font-size:12px;color:var(--dim);text-align:center;padding:4px 0 8px}
+a.btn{display:block;text-align:center;text-decoration:none;font-size:17px;padding:17px}
+/* тост и конфетти */
+#toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-90px);background:rgba(28,36,69,.95);border:1px solid var(--line);padding:11px 18px;border-radius:14px;
+font-weight:700;transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+.cf{position:fixed;width:9px;height:14px;top:-20px;z-index:10;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));}}
+</style></head><body>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header><div class="brand">BabyCar<small id="ver">…</small></div><div class="link"><span class="dot" id="dot"></span><span id="linkT">связь…</span></div></header>
+
+<!-- ===== ПАНЕЛЬ ===== -->
+<section class="tab on" id="t0">
+ <div class="card hero">
+  <div class="pill" id="pill">…</div>
+  <div class="speedo">
+   <svg viewBox="0 0 300 250" id="spSvg">
+    <defs>
+     <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#2ee59d"/><stop offset=".5" stop-color="#4c9dff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient>
+     <filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="150" cy="150" r="110" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14" stroke-linecap="round" stroke-dasharray="460.8 691.2" transform="rotate(150 150 150)"/>
+    <circle id="arcF" cx="150" cy="150" r="110" fill="none" stroke="url(#gA)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 691.2" transform="rotate(150 150 150)" filter="url(#glw)"/>
+    <g id="ticks"></g>
+    <g id="needle" style="transform:rotate(150deg)"><path d="M150 147 L238 150 L150 153 Z" fill="#fff" filter="url(#glw)"/><circle cx="150" cy="150" r="10" fill="#1b2140" stroke="#fff" stroke-width="3"/><circle cx="150" cy="150" r="3" fill="#ff5fd2"/></g>
+   </svg>
+   <div class="num"><b id="kmh">0.0</b><span>КМ/Ч · РАСЧЁТ</span></div>
+  </div>
+  <div class="bars">
+   <div class="bar"><label>Левое <b id="loV">0%</b></label><div class="track"><div class="mid"></div><div class="fill" id="loF"></div></div></div>
+   <div class="bar"><label>Правое <b id="roV">0%</b></label><div class="track"><div class="mid"></div><div class="fill" id="roF"></div></div></div>
+  </div>
+  <div class="hill" id="hill">
+   <svg viewBox="0 0 56 40"><path d="M2 38 L54 38 L54 8 Z" fill="currentColor" opacity=".25"/><path d="M2 38 L54 8" stroke="currentColor" stroke-width="3" fill="none"/>
+    <g class="arr"><path d="M22 26 l10 -6 M32 20 l-1 6 M32 20 l-6 -1" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" id="hArr"/></g></svg>
+   <div><b id="hT">ПОДЪЁМ</b><span id="hS">↑ на геймпаде — выкл</span></div>
+   <div class="tm" id="hTm">30</div>
+  </div>
+ </div>
+ <button class="btn sel" id="dOpen" style="display:none;margin-top:10px;font-size:18px">Поехали с телефона</button>
+ <button class="btn ghost" id="brk" style="display:none;margin-top:10px">Колёса на тормозе · ОТПУСТИТЬ (катать руками)</button>
+ <div class="card">
+  <h3>Машинка</h3>
+  <div class="carBox">
+   <div class="lbtns">
+    <button class="btn ghost lb" data-l="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h7M4 13h7M4 17h7"/><path d="M14 6c4 0 7 3 7 7s-3 7-7 7z"/></svg>ДХО</button>
+    <button class="btn ghost lb" data-l="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/></svg>Аварийка</button>
+    <button class="btn ghost lb" data-l="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l7 2M3 14l7 1M3 18l7 0"/><path d="M14 6c4 0 7 3 7 7s-3 7-7 7z"/></svg>Всё выкл</button>
+    <button class="btn ghost lb" data-l="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h9M2 12h9M2 16h9"/><path d="M14 6c4 0 7 3 7 7s-3 7-7 7z"/></svg>Дальний</button>
+   </div>
+   <div class="car"><svg viewBox="0 0 200 400">
+    <defs>
+     <linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff8d0" stop-opacity=".85"/><stop offset="1" stop-color="#fff8d0" stop-opacity="0"/></linearGradient>
+     <linearGradient id="bodyG" x1="0" x2="1"><stop offset="0" stop-color="#2f3a7a"/><stop offset=".5" stop-color="#5664c8"/><stop offset="1" stop-color="#2f3a7a"/></linearGradient>
+     <pattern id="tread" width="20" height="8" patternUnits="userSpaceOnUse"><rect width="20" height="8" fill="#15182a"/><rect y="0" width="20" height="3" fill="#3a3f5c"/></pattern>
+     <pattern id="trL" width="20" height="8" patternUnits="userSpaceOnUse"><rect width="20" height="8" fill="#15182a"/><rect y="0" width="20" height="3" fill="#4a5080"/></pattern>
+     <pattern id="trR" width="20" height="8" patternUnits="userSpaceOnUse"><rect width="20" height="8" fill="#15182a"/><rect y="0" width="20" height="3" fill="#4a5080"/></pattern>
+    </defs>
+    <path class="beam" id="bmLo" d="M52 118 L20 20 L90 20 L72 118Z M128 118 L110 20 L180 20 L148 118Z" fill="url(#beamG)" opacity="0"/>
+    <path class="beam" id="bmHi" d="M52 118 L0 -60 L95 -60 L72 118Z M128 118 L105 -60 L200 -60 L148 118Z" fill="url(#beamG)" opacity="0"/>
+    <g id="fwL"><rect x="26" y="128" width="22" height="50" rx="7" fill="url(#tread)"/></g>
+    <g id="fwR"><rect x="152" y="128" width="22" height="50" rx="7" fill="url(#tread)"/></g>
+    <g><rect x="26" y="262" width="22" height="54" rx="7" fill="#15182a"/><rect id="rwL" x="26" y="262" width="22" height="54" rx="7" fill="url(#trL)"/></g>
+    <g><rect x="152" y="262" width="22" height="54" rx="7" fill="#15182a"/><rect id="rwR" x="152" y="262" width="22" height="54" rx="7" fill="url(#trR)"/></g>
+    <rect x="44" y="110" width="112" height="230" rx="30" fill="url(#bodyG)" stroke="#8d9bff" stroke-width="2"/>
+    <rect x="54" y="122" width="92" height="60" rx="16" fill="#3d4aa0" opacity=".7"/>
+    <path d="M58 190 L142 190 L136 212 L64 212Z" fill="#0d1230" stroke="#9fb0ff" stroke-width="1.5"/>
+    <rect x="60" y="214" width="80" height="92" rx="12" fill="#22296a"/>
+    <rect x="54" y="222" width="92" height="10" rx="5" fill="#a8b4ff" opacity=".8"/>
+    <circle cx="100" cy="258" r="12" fill="none" stroke="#a8b4ff" stroke-width="3"/>
+    <rect class="lamp" id="hlL" x="50" y="112" width="24" height="9" rx="4" fill="#4a4f6a"/>
+    <rect class="lamp" id="hlR" x="126" y="112" width="24" height="9" rx="4" fill="#4a4f6a"/>
+    <rect class="lamp" id="drlL" x="76" y="114" width="14" height="4" rx="2" fill="#4a4f6a"/>
+    <rect class="lamp" id="drlR" x="110" y="114" width="14" height="4" rx="2" fill="#4a4f6a"/>
+    <rect class="lamp" id="tlL" x="52" y="330" width="22" height="8" rx="4" fill="#5a2230"/>
+    <rect class="lamp" id="tlR" x="126" y="330" width="22" height="8" rx="4" fill="#5a2230"/>
+    <g class="hz" id="hz"><circle cx="46" cy="118" r="7" fill="#ffb020"/><circle cx="154" cy="118" r="7" fill="#ffb020"/>
+     <circle cx="46" cy="334" r="7" fill="#ffb020"/><circle cx="154" cy="334" r="7" fill="#ffb020"/></g>
+   </svg></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card mini">
+   <svg class="batt" viewBox="0 0 34 58"><defs><clipPath id="bc"><rect x="3" y="7" width="28" height="48" rx="5"/></clipPath></defs>
+    <rect x="11" y="1" width="12" height="5" rx="2" fill="rgba(255,255,255,.35)"/>
+    <rect x="2" y="6" width="30" height="50" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+    <g clip-path="url(#bc)"><g id="bLvl" style="transition:transform .8s"><path id="wave" d="M0 0 Q5 -3 10 0 T20 0 T30 0 T40 0 T50 0 T60 0 T70 0 T80 0 V60 H0Z" fill="#2ee59d"/></g></g></svg>
+   <div><div class="t">АКБ</div><div class="v" id="batV">—</div><div class="s" id="batS">нет делителя</div></div>
+  </div>
+  <div class="card mini">
+   <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/>
+    <circle id="padR" cx="20" cy="20" r="16" fill="none" stroke="#4c9dff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 101"/></svg><i id="padP">🎮</i></div>
+   <div><div class="t">Геймпад</div><div class="v" id="padV">нет</div><div class="s" id="padS">Create + PS</div></div>
+  </div>
+ </div>
+ <div class="foot" id="upT"></div><div class="foot">BabyCar · matviipng</div>
+</section>
+
+<!-- ===== НАСТРОЙКИ ===== -->
+<section class="tab" id="t1">
+ <div class="card" id="lgCard"><h3>Язык</h3><div class="g2" id="lgB"></div></div>
+ <div class="card" id="ctCard"><h3>Чем управлять</h3><div class="g2"><button class="btn ghost" id="ct0">Геймпад</button><button class="btn ghost" id="ct1">Телефон</button></div>
+  <p class="hint" id="ctT" style="margin:10px 0 0"></p></div>
+ <div class="card" id="inCard" style="display:none"><h3>Заставка при запуске</h3><div class="g2" id="inB"></div>
+  <p style="margin:10px 0 0;color:var(--dim);font-size:13px">Тапни — выберу и сразу покажу на дисплее. Машинка в СТОПе — заиграет и светом</p></div>
+ <div class="card"><h3>Скорость</h3>
+  <div class="set"><div class="row"><span>Макс. скорость</span><b><i id="v_max"></i>%</b></div><input type="range" id="max" min="10" max="100" step="5"><p>Предел R2 при обычной езде</p></div>
+  <div class="set"><div class="row"><span>Автопилот</span><b><i id="v_cru"></i>%</b></div><input type="range" id="cru" min="10" max="60" step="5"><p>Постоянная скорость, как ни жми R2</p></div>
+  <div class="set"><div class="row"><span>Задний ход</span><b><i id="v_rev"></i>%</b></div><input type="range" id="rev" min="30" max="100" step="5"><p>От скорости вперёд. На горке (↑/↓) не урезается</p></div>
+ </div>
+ <div class="card"><h3>Плавность</h3>
+  <div class="set"><div class="row"><span>Разгон</span><b><i id="v_acc"></i> с</b></div><input type="range" id="acc" min="10" max="60" step="5" data-d="10"><p>Секунд до макс. скорости. Больше — мягче. Назад — в 1.5 раза дольше</p></div>
+  <div class="set"><div class="row"><span>Старт моторов</span><b><i id="v_kck"></i>%</b></div><input type="range" id="kck" min="0" max="40" step="1"><p>Ниже этого колёса не крутятся. Входит плавно, без рывка</p></div>
+  <div class="set"><div class="row"><span>Остановка, когда отпустил газ</span><b><i id="v_cst"></i> с</b></div><input type="range" id="cst" min="5" max="50" step="5" data-d="10"><p>L2 на ходу вперёд — тормоз быстрее</p></div>
+ </div>
+ <div class="card"><h3>Руль</h3>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_str"></i>%</b></div><input type="range" id="str" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_ast"></i>%</b></div><input type="range" id="ast" min="0" max="50" step="5"><p>Внутреннее колесо слабее, внешнее чуть сильнее. 0 — выкл</p></div>
+  <div class="set"><div class="row"><span>Защита руля: через</span><b><i id="v_sht"></i> с</b></div><input type="range" id="sht" min="10" max="60" step="5" data-d="10"><p>Чуть больше, чем руль идёт от края до края</p></div>
+  <div class="set"><div class="row"><span>Защита руля: сила в упоре</span><b><i id="v_shp"></i>%</b></div><input type="range" id="shp" min="20" max="80" step="5"><p>Мотор руля не греется в упоре</p></div>
+ </div>
+ <div class="card"><h3>Свет</h3>
+  <div class="set"><div class="row"><span>ДХО (ленты спереди)</span><b><i id="v_ldr"></i>%</b></div><input type="range" id="ldr" min="0" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Дальний (лампы спереди)</span><b><i id="v_lhi"></i>%</b></div><input type="range" id="lhi" min="0" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Поворотники / аварийка</span><b><i id="v_lhz"></i>%</b></div><input type="range" id="lhz" min="0" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Габарит сзади</span><b><i id="v_ltl"></i>%</b></div><input type="range" id="ltl" min="0" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Задние: тормоз / стоим</span><b><i id="v_lbr"></i>%</b></div><input type="range" id="lbr" min="0" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Задние с дальним</span><b><i id="v_lth"></i>%</b></div><input type="range" id="lth" min="0" max="100" step="5"><p>С дальним и тормозом — 100%</p></div>
+  <div class="set"><div class="row"><span>Аварийка сама, если стоим</span><b><i id="v_hzm"></i> мин</b></div><input type="range" id="hzm" min="0" max="15" step="1"><p>0 — выкл. Тронул геймпад — гаснет через 5 с, ← — сразу</p></div>
+  <div class="set"><div class="row"><span>Стоп ярче через</span><b><i id="v_lbn"></i> с</b></div><input type="range" id="lbn" min="0" max="50" step="1" data-d="10"><p>после остановки. L1 и обратный курок — сразу. Стоп горит только с ДХО</p></div>
+  <div class="set"><div class="row"><span>Стоп тусклее через</span><b><i id="v_lbo"></i> с</b></div><input type="range" id="lbo" min="0" max="50" step="1" data-d="10"><p>после того как тронулся. 0 — сразу</p></div>
+ </div>
+</section>
+
+<!-- ===== КАЛИБРОВКА ===== -->
+<section class="tab" id="t2">
+ <div class="warnBox" id="cWarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/></svg>Подними машинку: колёса не должны касаться пола! Машинка в СТОПе.</div>
+ <div class="card"><h3>Проверка колёс</h3>
+  <div class="g2"><button class="btn ghost hold" id="tL">← Левое</button><button class="btn ghost hold" id="tR">Правое →</button></div>
+  <div class="msg warn" id="twMsg" style="display:block">Зажми — колесо крутится вперёд, пока держишь</div>
+ </div>
+ <div class="card" id="cWheel"><h3>Колёса и руль</h3>
+  <div id="mView">
+   <p style="margin:0 0 6px;color:var(--dim);font-size:13px">Тапни, что проверить или исправить. «Проверить» крутит 1.5 с.</p>
+   <div id="mParts"></div>
+   <button class="btn save" id="mSave2" style="display:none">СОХРАНИТЬ</button><div class="msg" id="mMsg2"></div>
+   <div style="height:8px"></div><button class="btn ghost" id="mRedo">Пройти заново все 6 проводов</button>
+  </div>
+  <div id="mWiz" style="display:none">
+   <div class="msg warn" id="mFirst" style="display:none">Первая калибровка: подними машинку, колёса не должны касаться пола.</div>
+   <p style="margin:0 0 6px;color:var(--dim);font-size:13px">Жми «Крутить» — крутится только этот провод, 1.5 с. Сразу жми ответ.</p>
+   <div id="mL"></div>
+   <button class="btn save" id="mSave" disabled>СОХРАНИТЬ</button><div class="msg" id="mMsg"></div>
+   <div style="height:8px"></div><button class="btn ghost" id="mBackV">← К тому, что записано</button>
+  </div>
+ </div>
+ <div class="card" id="cLight"><h3>Свет — по одному выходу</h3>
+  <p style="margin:0 0 6px;color:var(--dim);font-size:13px">«Мигнуть» — мигает только этот выход, 4 с. Жми, что мигает.</p>
+  <div id="lL"></div>
+  <button class="btn save" id="lSave" disabled>СОХРАНИТЬ</button><div class="msg" id="lMsg"></div>
+ </div>
+</section>
+
+<!-- ===== СЕРВИС ===== -->
+<section class="tab" id="t3">
+ <div class="card"><h3>Состояние</h3><div id="dInfo">Загрузка…</div></div>
+ <div class="card"><h3>Журнал — что случилось</h3><div id="lg">Загрузка…</div><div style="height:8px"></div>
+  <div class="g2"><button class="btn ghost" id="lgR">Обновить</button><button class="btn ghost" id="lgC">Очистить</button></div></div>
+ <div class="card"><h3>Провода от ESP</h3><div id="dPins"></div><div id="dPairs"></div><div style="height:8px"></div><button class="btn ghost" id="dRe">Проверить ещё раз</button></div>
+ <div class="card"><h3>Каждый провод мотора — 1.5 с</h3><div class="g2" id="dW"></div><div class="msg" id="dWm"></div></div>
+ <div class="card"><h3>Моторы по ролям — 1.5 с</h3><div class="g2" id="dR"></div><div class="msg" id="dRm"></div></div>
+ <div class="card"><h3>Выходы света — горит 1 с, потом мигает</h3><div class="g2" id="dL"></div><div class="msg" id="dLm"></div></div>
+ <div class="card"><h3>Для мультиметра</h3><div class="g2"><button class="btn ghost" id="en1">EN = 3.3 В, 30 с</button><button class="btn ghost" id="en0">Выключить</button></div><div class="msg" id="dEm"></div></div>
+ <div class="card"><h3>Геймпад</h3>
+  <div class="keys">
+   <span class="k">R2</span><span>Газ вперёд</span><span class="k">L2</span><span>Назад. На ходу вперёд — тормоз: глубже курок — сильнее</span>
+   <span class="k">L-стик</span><span>Руль</span><span class="k">L1</span><span>Резкий тормоз в любую сторону (без СТОПа)</span>
+   <span class="k">Options</span><span>СТОП → СТАРТ. Из режима → обычный СТАРТ. В СТАРТе → СТОП</span><span class="k" style="color:#ff4d6a">○</span><span>Свободна</span>
+   <span class="k" style="color:#2ee59d">△</span><span>Автопилот</span><span class="k" style="color:#4c9dff">✕</span><span>В СТОПе — отпустить тормоз колёс</span>
+   <span class="k">↑</span><span>ПОДЪЁМ: мощность ×2, мигает красным, 30 с</span><span class="k">↓</span><span>СПУСК: тихо и плавно, мигает зелёным, 90 с</span>
+   <span class="k">↑ 5 с</span><span>SUPER SPEED — только пустая машинка!</span><span class="k">R1</span><span>Моргнуть дальним. Держать 2 с — дальний вкл/выкл</span>
+   <span class="k">→</span><span>ДХО вкл / выкл (на СТАРТе включается само)</span><span class="k">←</span><span>Аварийка вкл / выкл. Держать 1 с — весь свет выкл</span>
+   <span class="k">□ 2 с</span><span>Wi-Fi вкл / выкл</span><span class="k">Сама</span><span>Стоишь 5 мин (в Настройках) — аварийка. Тронул геймпад — гаснет через 5 с, ← — сразу</span>
+  </div>
+  <div style="height:14px"></div><button class="btn ghost" id="pair">Привязать новый геймпад</button>
+  <div style="height:8px"></div><button class="btn ghost" id="wifioff">Выключить Wi-Fi</button>
+ </div>
+ <div class="card"><h3>Прошивка</h3><a class="btn ghost" href="/update">⬆ Обновить прошивку</a></div>
+ <div class="card" id="homeCard" style="display:none"><h3>Автообновление</h3>
+  <p class="hint">Впиши домашний Wi-Fi (2.4 ГГц). Завёл машинку — дисплей сам проверит, скачает новое и спросит «Обновить?»</p>
+  <label class="chk"><span>Искать обновления при запуске</span><input type="checkbox" id="upA"></label>
+  <div class="set"><div class="row"><span>И ночью, тихо</span><b id="niV"></b></div><input type="range" id="niT" min="0" max="24" step="1"><p>Дисплей проснётся в этот час, не включая экран, и скачает новое. Поставить предложит, когда заведёшь машинку. До упора влево — не проверять</p></div>
+  <label class="chk"><span>Раздавать Wi-Fi при запуске</span><input type="checkbox" id="apA"></label>
+  <div class="set"><div class="row"><span>Сколько раздавать</span><b><i id="apMv"></i> мин</b></div><input type="range" id="apM" min="5" max="60" step="5"></div>
+  <div class="hst" id="hSt" style="display:none"><span>Домашний Wi-Fi</span><b id="hSn"></b><i id="hSx"></i></div>
+  <select id="homeS" class="fld" aria-label="Домашний Wi-Fi"></select>
+  <input id="hP" class="fld" type="password" autocomplete="off" maxlength="63" placeholder="Пароль от домашнего Wi-Fi" aria-label="Пароль от домашнего Wi-Fi">
+  <button class="btn sel" id="hB">Запомнить</button><div style="height:8px"></div>
+  <button class="btn ghost" id="hC">Проверить обновление сейчас</button>
+  <div class="msg" id="hM"></div>
+ </div>
+ <div class="card" id="nameCard" style="display:none"><h3>Имя и пароль</h3>
+  <p class="hint">Имя ребёнка на экране: до <i id="nX">10</i> знаков — буквы, цифры, пробел, дефис</p>
+  <input id="nI" class="fld" type="text" autocomplete="off" maxlength="10" aria-label="Имя на экране">
+  <button class="btn sel" id="nB">Показать на экране</button>
+  <p class="hint" style="margin-top:16px">Имя сети Wi-Fi машинки: до 32 знаков, латиница и цифры</p>
+  <input id="aI" class="fld" type="text" autocomplete="off" maxlength="32" aria-label="Имя сети машинки">
+  <p class="hint">Новый пароль: от 8 знаков, латиница и цифры. Пусто — останется прежний</p>
+  <input id="pI" class="fld" type="password" autocomplete="new-password" maxlength="32" aria-label="Новый пароль сети машинки">
+  <button class="btn ghost" id="pB">Поменять имя и пароль Wi-Fi</button>
+  <div class="msg" id="nM"></div>
+ </div>
+ <div class="card" id="dispCard" style="display:none"><h3>Дисплей</h3>
+  <button class="btn ghost" id="dTc">✛ Калибровка касаний (крестики на дисплее)</button>
+  <div style="height:8px"></div><button class="btn ghost" id="dRb">⟳ Перезапустить дисплей</button>
+  <div style="height:8px"></div><button class="btn ghost" id="dRs">Сбросить настройки дисплея</button>
+  <div class="msg" id="dDm"></div>
+ </div>
+ <div class="card"><h3>Перенос настроек</h3>
+  <p class="hint">Один файл: езда, режимы, свет, калибровка колёс и света, имя, экран, Wi-Fi. Геймпад на новой машинке привязывается заново.</p>
+  <label class="chk" id="exW" style="display:none"><span>Вместе с паролем домашнего Wi-Fi (спросит логин)</span><input type="checkbox" id="exP"></label>
+  <button class="btn ghost" id="exB">Скачать настройки в файл</button><div style="height:8px"></div>
+  <button class="btn ghost" id="imB">Загрузить настройки из файла</button><input type="file" id="imF" accept=".json,application/json" style="display:none" aria-label="Файл с настройками">
+  <div class="msg" id="exM"></div></div>
+ <div class="card"><h3>О проекте</h3>
+  <p class="hint" style="font-size:15px;color:var(--txt)">BabyCar. Сделал <a href="https://github.com/matviipng/babycar" style="color:#ff5fd2">matviipng</a></p>
+  <p class="hint">github.com/matviipng/babycar · открытый проект, GPL-3.0. Имя автора убирать нельзя.</p>
+  <div id="facB" style="display:none"><button class="btn ghost" id="wzA">Пройти настройку заново</button><div style="height:8px"></div>
+  <button class="btn ghost" id="fac" style="color:#ff4d6a">Сбросить всё, как новая</button><div class="msg" id="facM"></div></div></div>
+ <div class="card"><h3>Машинка</h3>
+  <button class="btn ghost" id="cRb">⟳ Перезапустить машинку</button>
+  <div style="height:8px"></div><button class="btn ghost" id="cRs">Сбросить настройки машинки</button>
+  <p style="margin:8px 0 0;color:var(--dim);font-size:13px">Сброс: езда, свет и режимы — по умолчанию. Калибровка колёс, света и привязка геймпада остаются.</p>
+  <div class="msg" id="cDm"></div>
+ </div>
+</section>
+<!-- ===== ВОЖДЕНИЕ С ТЕЛЕФОНА (телефон боком) ===== -->
+<div id="drv"><div id="dT"><b id="dK">0.0</b><span>км/ч</span><svg id="dBi" viewBox="0 0 40 20" width="40" height="20" fill="none" stroke="#8e9ac4" stroke-width="2"><rect x="1" y="2" width="33" height="16" rx="4"/><path d="M38 7v6"/><rect id="dBf" x="4" y="5" width="0" height="10" rx="2" fill="#2ee59d" stroke="none"/></svg><span id="dB"></span><span id="dSt"></span><button id="dX" aria-label="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="pad" id="dS" aria-label="Руль"><i class="ar l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></i><i class="ar r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i><div class="kn" id="dSk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.3 10.5c5-1.600 12.400-1.600 17.400 0M12 14.200V21"/></svg></div></div>
+ <div id="dM"><div id="dC"><button id="dGo" aria-label="СТАРТ"></button></div>
+  <div id="dMd"><button data-m="0" aria-label="Обычный"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.3 10.5c5-1.600 12.400-1.600 17.400 0M12 14.200V21"/></svg></button><button data-m="1" aria-label="Автопилот"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8.500 8.500 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.300"/><path d="M8 21h8"/></svg></button><button data-m="3" aria-label="С горки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l20 12"/><path d="M8 5.500l5 3M13 8.500l-3.500.4M13 8.500l-1.300-3.200"/><path d="M2 21h20"/></svg></button><button data-m="2" aria-label="На горку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19L22 7"/><path d="M8.500 10.500l5-3M13.500 7.500l-1.300 3.200M13.500 7.500l-3.500-.4"/><path d="M2 21h20"/></svg></button></div>
+  <div id="dLg"><button data-k="l0" aria-label="ДХО"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h7M4 13h7M4 17h7"/><path d="M14 6c4 0 7 3 7 7s-3 7-7 7z"/></svg></button><button data-k="l1" aria-label="Аварийка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 20H2z"/><path d="M12 9.500 16 16.500H8z"/></svg></button><button data-k="l3" aria-label="Дальний"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h9M2 11h9M2 15h9M2 19h9"/><path d="M14 6c4 0 7 3 7 7s-3 7-7 7z" fill="currentColor"/></svg></button></div></div>
+ <div class="pad" id="dG" aria-label="Газ"><i class="ar u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></i><i class="ar d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></i><div class="kn" id="dGk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></div></div></div>
+<!-- ===== ПЕРВАЯ НАСТРОЙКА: карточки берутся со страницы и потом возвращаются на место ===== -->
+<div id="wiz"><div><h2 id="wzT"></h2><span id="wzN"></span><div id="wzP"></div><div id="wzB"></div></div>
+ <div id="wzF"><button class="btn ghost" id="wzBk">Назад</button><button class="btn sel" id="wzNx">Дальше</button></div></div>
+<div style="display:none">
+ <div class="card" id="wzWake"><div class="msg warn" style="display:block">Машинка спит, а для этого шага она нужна.</div><div style="height:8px"></div><button class="btn sel" id="wzWk">Разбудить машинку</button></div>
+ <div class="card" id="wzPad"><h3>Геймпад</h3><p class="hint">Нужен DualSense от PS5. Нажми «Привязать», потом зажми на геймпаде Create + PS и держи, пока он не замигает.</p>
+  <button class="btn sel" id="wzPr">Привязать</button><div class="msg" id="wzPm"></div></div>
+ <div class="card" id="wzEnd"><h3>Проверь до первой поездки</h3><p class="hint" style="font-size:15px;color:var(--txt)">Не опускай машинку. СТОП (Options на геймпаде или красная кнопка на телефоне) должен остановить колёса.</p>
+  <p class="hint" style="font-size:15px;color:var(--txt)">Выключи на ходу геймпад или Wi-Fi на телефоне: колёса тоже должны встать. Ребёнка сажать только после этого.</p></div>
+</div>
+<!-- ===== ПОЕЗДКИ (только с дисплеем) ===== -->
+<section class="tab" id="t4">
+ <div class="card"><h3>Всего</h3>
+  <div class="trS"><div><b id="trN">0</b><span>поездок</span></div><div><b id="trKm">0</b><span>км ≈</span></div><div><b id="trH">0</b><span>в движении</span></div></div>
+  <div class="msg warn" id="trNoT">Дисплей не знает время — поездки без даты. Открой сайт с телефона, время возьмётся с него.</div>
+ </div>
+ <div class="card"><h3>Поездки</h3><div id="trList"></div></div>
+ <div class="card"><p style="margin:0 0 10px;color:var(--dim);font-size:13px">Путь и скорость примерные — по газу (датчика скорости нет). Поездка — от первого газа до 5 минут стоянки. Хранятся последние 60.</p>
+  <button class="btn ghost" id="trClr">Очистить поездки</button></div>
+</section>
+</div>
+
+<div id="bar"><button id="eng">ЗАГЛУШИТЬ</button><button id="stop">СТОП</button></div>
+<nav><div class="in"><div class="ind" id="ind"></div>
+ <button class="on" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>Панель</button>
+ <button data-t="4" id="trB" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>Поездки</button>
+ <button data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Настройки</button>
+ <button data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg>Калибровка</button>
+ <button data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg>Сервис</button>
+</div></nav>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEMO=location.protocol=='file:'||location.search.includes('demo');
+/* ---------- демо-режим для проверки без машинки ---------- */
+if(DEMO){let hl0=0;const t0=Date.now(),q0=new URLSearchParams(location.search);let cfg={max:30,cru:30,rev:50,str:80,ast:25,acc:20,cst:20,sht:30,shp:50,kck:15,ldr:35,ltl:20,lbr:50,lth:75,lhi:100,lhz:100,hzm:5,lbn:20,lbo:0,ctl:q0.has('phone')?1:0},run=5,e=0,w=[0,1,2,3,4,5],lm=228,brk=0,
+  lg=[[7,2710,1,'СТОП кнопкой Options',0,0,1,1,0,125,121],[7,2650,7,'АКБ просела ниже 9.5 В на ходу',72,2,1,9,0,106,63],[7,2380,13,'Режим ПОДЪЁМ',0,0,1,1,0,124,124],
+      [7,60,9,'СТАРТ',0,0,1,1,0,127,127],[7,8,17,'Геймпад подключился',0,0,1,1,0,128,128],[7,0,10,'Машинка включилась',0,0,0,1,0,0,0],
+      [6,412,4,'СБОЙ ПРОГРАММЫ, ESP перезагрузилась',62,2,1,1,0,118,91]];
+ const J=o=>Promise.resolve({ok:true,json:()=>Promise.resolve(o),text:()=>Promise.resolve(typeof o=='string'?o:'ok')});
+ let off=0;window.fetch=(u,o)=>{if(u.startsWith('/doff')){off=1;return J('Машинка заглушена');}if(u.startsWith('/dwake')){off=0;e=1;return J('Машинка заведена');}if(off&&u.startsWith('/s'))return Promise.reject();const t=(Date.now()-t0)/1000,q=new URLSearchParams(u.split('?')[1]||'');
+  if(u.startsWith('/dinfo'))return J({d:'demo',in:0,inn:['Глазки','Сердце','Стартёр','3-2-1, поехали','Волна','По очереди'],hst:q0.has('home')?2:0,name:'МАША',nmax:10,ap:'BabyCar',home:q0.get('home')||'',net:'Всё свежее',setup:q0.has('setup')?0:1,night:3,lang:0,apa:1,upa:1,apm:5});
+  if(u.startsWith('/dexport'))return J({scrOff:1,bright:3,name:'МАША',home:'Дом',lang:0,...(u.includes('pw=1')?{homePass:'12345678'}:{})});
+  if(u.startsWith('/dimport')){window._imp=o&&String(o.body);return J('Сохранено');}
+  if(u.startsWith('/dwset')||u.startsWith('/dlang')||u.startsWith('/dsetup'))return J('Сохранено');
+  if(u.startsWith('/dscan'))return Promise.resolve({ok:true,status:200,json:()=>Promise.resolve(['Дом','Сосед'])});
+  if(u.startsWith('/dname'))return J('Имя на экране сохранено');if(u.startsWith('/dpass'))return J('Запомнил');
+  if(u.startsWith('/dhome'))return J('Запомнил. Теперь нажми «Проверить обновление»');
+  if(u.startsWith('/dcheck'))return J('Проверяю. Wi-Fi BabyCar пропадёт на минуту, итог — на дисплее');
+  if(u.startsWith('/dintro'))return J('Выбрано, смотри на машинку');
+  if(u.startsWith('/set')){for(const[k,v]of q)cfg[k]=+v;}
+  if(u.startsWith('/drv')){window._drv=u;const T=+q.get('t');return J({on:1,e,ctl:cfg.ctl,thr:e?0:T*.3,h:hl0,ht:0,lt:run,kmh:e?0:Math.abs(T)*.015,pct:78});}
+  if(u.startsWith('/mode')){const m=+q.get('m');hl0=m==2?2:m==3?1:0;return J('ok');}
+  if(u.startsWith('/light')){run^=1<<+q.get('t');}
+  if(u.startsWith('/stop')){if(!e)brk=1;e=1;}if(u.startsWith('/arm'))e=0;if(u.startsWith('/brake'))brk=0;
+  if(u.startsWith('/logclr'))lg=[];
+  if(u.startsWith('/dtrips')){const n=Math.floor(Date.now()/1000);return J({now:n,cur:[n-400,400,350,40,46,1258,1236,1170,74,72,0,1],
+   t:u.includes('clr')?[]:[[n-7200,1260,840,95,48,1262,1218,1161,82,74,1,2],[n-18000,900,600,60,45,1270,1240,1180,90,84,0,1],
+   [n-90000,2400,1500,180,50,1255,1190,1130,78,60,2,3],[n-260000,600,400,30,40,1260,1250,1200,85,82,0,0]]});}
+  if(u.startsWith('/log'))return J({boot:7,crash:lg.length?'запуск 6 · задача loopTask · причина 28 · адрес 0x400d5a1c · прошивка c4153177 · цепочка: 400d5a19 400d6b02 400e1234':'',ev:lg});
+  if(u.startsWith('/mstate'))return J({w,c:1});
+  if(u.startsWith('/lstate'))return J({m:lm});
+  if(u.startsWith('/msave'))return new Promise(r=>setTimeout(()=>r({ok:true,json:()=>Promise.resolve({ok:1,msg:'Сохранено! Не найдено: Руль влево.',w})}),300));
+  if(u.startsWith('/lsave'))return J({ok:1,msg:'Сохранено!',m:lm});
+  if(u.startsWith('/dspin')||u.startsWith('/dlight'))return new Promise(r=>setTimeout(()=>r({ok:true,json:()=>Promise.resolve({c:'ok',msg:'Мотор тянет ток: АКБ просела на 0.4 В — провод живой'})}),1800));
+  if(u.startsWith('/den'))return J({c:'warn',msg:'EN = 3.3 В на 30 с'});
+  if(u.startsWith('/dpins'))return J({v:12.4,pct:78,pad:1,rst:'включение',badr:1,last:'ПРОСАДКА ПИТАНИЯ',p:{bad:0,pins:[{n:'EN драйверов D4',v:'OK',c:'ok'},{n:'Моторы, пара 1: D26',v:'OK',c:'ok'},{n:'Моторы, пара 1: D25',v:'OK',c:'ok'},{n:'Свет, выход 1: D23',v:'no module?',c:'warn'}],pairs:[]}});
+  const thr=e?0:Math.round(Math.max(0,Math.sin(t/3))*60*(Math.sin(t/11)>-.3?1:-1)),str=Math.round(Math.sin(t/1.7)*80);
+  return J({ver:'v0.9.11 демо',e,a:0,upd:0,thr,str,kmh:Math.abs(thr)/100*5,v:12.3,pct:Math.round(60+20*Math.sin(t/20)),pad:1,pb:70,up:Math.round(t)+3600,rr:'включение',bad:0,lb:'нет',
+   run,sup:0,tw:'0',h:Math.floor(t/12)%3,ht:30-Math.floor(t%12),lo:Math.round(thr*(1+str/400)),ro:Math.round(thr*(1-str/400)),brk,cfg});};}
+
+/* ---------- общее ---------- */
+let toastT;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1500);}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),i=document.createElement('span');
+ i.className='rip';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(i);setTimeout(()=>i.remove(),600);});
+function confetti(){const C=['#2ee59d','#4c9dff','#ff5fd2','#ffb547','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';
+ c.style.cssText=`left:${Math.random()*100}vw;background:${C[i%5]};--dx:${(Math.random()-.5)*200}px;--r:${Math.random()*900}deg;animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.3}s`;
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}
+ if(navigator.vibrate)navigator.vibrate(40);}
+const getJ=u=>fetch(u).then(r=>r.json());
+
+/* ---------- вкладки ---------- */
+let tab=0;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(t==tab)return;tab=t;
+ const vb=[...document.querySelectorAll('nav button')].filter(x=>x.style.display!='none');vb.forEach(x=>x.classList.toggle('on',x==b));$('ind').style.transform=`translateX(${vb.indexOf(b)*100}%)`;
+ document.querySelectorAll('.tab').forEach((s,i)=>s.classList.toggle('on',i==t));window.scrollTo({top:0});
+ if(t==2){fetch('/stop');loadCal();}if(t==3){fetch('/stop');pins();logLoad();}if(t==4)trLoad();});
+
+/* ---------- спидометр ---------- */
+(()=>{let h='';for(let i=0;i<=10;i++){const a=(150+24*i)*Math.PI/180,maj=i%2==0,r1=maj?88:93,r2=100;
+ h+=`<line x1="${150+r1*Math.cos(a)}" y1="${150+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${150+r2*Math.sin(a)}" stroke="rgba(255,255,255,${maj?.6:.3})" stroke-width="${maj?3:2}" stroke-linecap="round"/>`;
+ if(maj)h+=`<text class="tickL" x="${150+74*Math.cos(a)}" y="${154+74*Math.sin(a)}">${i*10}</text>`;}$('ticks').innerHTML=h;})();
+let kmhShown=0,kmhTarget=0;
+function setSpeed(pct,kmh){const f=Math.min(1,Math.abs(pct)/100);$('arcF').setAttribute('stroke-dasharray',`${f*460.8} 691.2`);
+ $('needle').style.transform=`rotate(${150+240*f}deg)`;kmhTarget=kmh;
+ $('arcF').setAttribute('stroke',pct<0?'#ffb547':'url(#gA)');}
+/* колёса: протектор едет со скоростью мотора */
+let wL=0,wR=0,offL=0,offR=0,last=performance.now();
+function anim(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ offL=(offL-wL*dt*.9+8000)%8;offR=(offR-wR*dt*.9+8000)%8;
+ $('trL').setAttribute('y',offL.toFixed(2));$('trR').setAttribute('y',offR.toFixed(2));
+ kmhShown+=(kmhTarget-kmhShown)*Math.min(1,dt*6);$('kmh').textContent=kmhShown.toFixed(1);
+ requestAnimationFrame(anim);}
+requestAnimationFrame(anim);
+function bar(id,v){const w=Math.min(50,Math.abs(v)/2),f=$(id+'F');f.style.width=w+'%';f.style.left=(v<0?50-w:50)+'%';
+ f.style.background=v<0?'linear-gradient(90deg,#ff4d6a,#ffb547)':'linear-gradient(90deg,#2ee59d,#4c9dff)';$(id+'V').textContent=(v>0?'+':'')+v+'%';}
+
+/* ---------- свет и машинка ---------- */
+document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>fetch('/light?t='+b.dataset.l).then(r=>r.json()).then(show).catch(()=>toast('Нет связи')));
+function car(j){const r=j.run|0,drl=r&1,hz=r&2||j.h,hd=r&4,hi=r&8;
+ const on='#fff6c8';$('hlL').setAttribute('fill',hd||hi?on:'#4a4f6a');$('hlR').setAttribute('fill',hd||hi?on:'#4a4f6a');
+ $('drlL').setAttribute('fill',drl?'#e8f4ff':'#4a4f6a');$('drlR').setAttribute('fill',drl?'#e8f4ff':'#4a4f6a');
+ $('tlL').setAttribute('fill',hd?'#ff2244':'#5a2230');$('tlR').setAttribute('fill',hd?'#ff2244':'#5a2230');
+ $('bmLo').style.opacity=hd?.55:0;$('bmHi').style.opacity=hi?.6:0;$('hz').classList.toggle('on',!!hz);
+ const a=(j.str||0)*.3;$('fwL').style.transform=`rotate(${a}deg)`;$('fwR').style.transform=`rotate(${a}deg)`;
+ document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',!!(r&(1<<b.dataset.l))));}
+
+/* ---------- состояние ---------- */
+let loaded=false,drag={};
+const KEYS=['max','cru','rev','acc','kck','cst','str','ast','sht','shp','ldr','lhi','lhz','ltl','lbr','lth','hzm','lbn','lbo'];
+function paint(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%');
+ const d=+el.dataset.d||1,v=$('v_'+el.id);v.textContent=d>1?(el.value/d).toFixed(1):el.value;}
+for(const k of KEYS){const el=$(k);
+ el.addEventListener('input',()=>{drag[k]=1;paint(el);const b=$('v_'+k).parentNode;b.classList.add('bump');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('bump'),180);});
+ el.addEventListener('change',()=>{fetch(`/set?${k}=${el.value}`).then(r=>{drag[k]=0;toast(r.ok?'Сохранено ✓':'Ошибка');if(navigator.vibrate)navigator.vibrate(15);}).catch(()=>{drag[k]=0;toast('Нет связи');});});}
+function hms(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' ч '+m+' мин':m+' мин';}
+let padNow=0;
+/* ---------- чем управлять: геймпад или телефон ---------- */
+let ctl=-1,ctlHold=0;
+function ctlUI(v){if(v===ctl)return;ctl=v;$('ct0').className='btn '+(v==1?'ghost':'sel');$('ct1').className='btn '+(v==1?'sel':'ghost');
+ $('ctT').textContent=v==1?'Держи телефон боком: слева руль, справа газ. Скорость с телефона — не больше половины. Пропал Wi-Fi — машинка сама тормозит. Далеко от машинки не отходи.':'Сигнал у геймпада надёжнее, чем Wi-Fi телефона. Если он есть, выбирай его.';
+ $('dOpen').style.display=v==1?'':'none';}
+[0,1].forEach(v=>$('ct'+v).onclick=()=>{ctlHold=Date.now()+1500;ctlUI(v);fetch('/set?ctl='+v).then(r=>{if(!r.ok)throw 0;toast('Сохранено ✓');}).catch(()=>{ctlHold=0;toast('Нет связи с машинкой');});});
+/* ---------- вождение с телефона ----------
+   10 раз в секунду шлём газ и руль. Отпустил палец — ноль. Нет ответа, погас экран, ушёл со страницы — машинка встаёт сама. */
+const drv={on:false,t:0,s:0,m:0,mAt:0,e:1,id:1+Math.floor(Math.random()*2e9),ok:0,fly:false,goAt:0,tm:0};
+const dRot=()=>$('drv').classList.contains('rot');
+function dLay(){const v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight,st=$('drv').style;   // видимая часть экрана: без строк браузера
+ st.setProperty('--dw',w+'px');st.setProperty('--dh',h+'px');$('drv').classList.toggle('rot',h>w);if(drv.on)scrollTo(0,0);}
+if(window.visualViewport)visualViewport.addEventListener('resize',dLay);
+function dPos(el,ev){const b=el.getBoundingClientRect();              // куда нажали внутри площадки, -1..1 (с учётом поворота)
+ const x=(ev.clientX-b.left)/b.width*2-1,y=(ev.clientY-b.top)/b.height*2-1;return dRot()?[y,-x]:[x,y];}
+const dCurve=v=>{const a=Math.min(1,Math.max(0,(Math.abs(v)-.08)/.82));return Math.sign(v)*a;};
+function dKnob(){$('dSk').style.left=50+drv.s*32+'%';$('dSk').style.transform='rotate('+drv.s*95+'deg)';$('dGk').style.top=50-drv.t*33+'%';$('dGk').classList.toggle('r',drv.t<0);}
+const dFing=new Set();
+function dStick(el,set,hold){let id=null;const mv=e=>{set(dPos(el,e));dKnob();};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null)return;id=e.pointerId;dFing.add(el);try{el.setPointerCapture(id);}catch(_){}mv(e);});
+ el.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e);});
+ const up=e=>{if(e.pointerId!==id)return;id=null;dFing.delete(el);if(!(hold&&drv.m==1))set([0,0]);if(!dFing.size)drv.t=0;dKnob();dSend();};for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,up);
+ el._drop=()=>{id=null;dFing.delete(el);set([0,0]);};}
+dStick($('dS'),([x])=>{drv.s=dCurve(x);});dStick($('dG'),([,y])=>{drv.t=-dCurve(y);},1);
+function dSend(){if(!drv.on||drv.fly)return;drv.fly=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),400);
+ fetch(`/drv?c=${drv.id}&t=${Math.round(drv.t*100)}&s=${Math.round(drv.s*100)}`,{signal:ac.signal}).then(r=>r.json().catch(()=>({on:r.ok?1:0}))).then(j=>{if(j.on){drv.ok=Date.now();lastOk=drv.ok;}dShow(j);}).catch(()=>{}).finally(()=>{clearTimeout(tm);drv.fly=false;dLink();});}
+function dLink(){const bad=Date.now()-drv.ok>600;if(bad){$('dGo').disabled=true;$('dSt').textContent='Нет связи: машинка тормозит';$('dSt').style.color='#ff4d6a';}return bad;}
+function dShow(j){if(!j.on)return;const e=j.e===undefined?drv.e:j.e;if(e&&!drv.goAt)drv.goAt=Date.now();if(!e)drv.goAt=0;const started=drv.e&&!e;drv.e=e;if(started)dModeSend();
+ const b=$('dGo');b.disabled=false;b.className=e?'go':'';const T=e?'СТАРТ':'СТОП';if(b._t!=T){b._t=T;b.setAttribute('aria-label',T);b.innerHTML=e?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.500"/></svg>';}
+ if(j.kmh!==undefined)$('dK').textContent=j.kmh.toFixed(1);if(j.pct!==undefined){$('dB').textContent=j.pct>=0?j.pct+'%':'';$('dBf').setAttribute('width',Math.max(0,j.pct)*.27);$('dBf').setAttribute('fill',j.pct<=20?'#ff4d6a':j.pct<=40?'#ffb547':'#2ee59d');}
+ const S=j.ctl===0?'Выбери в настройках управление с телефона':e?'СТОП. Нажми СТАРТ':j.h==2?'ПОДЪЁМ':j.h==1?'СПУСК':drv.m==1?(dFing.size?'АВТОПИЛОТ':'Автопилот: поставь газ и держи палец на экране'):'Готова';if($('dSt')._t!=S){$('dSt')._t=S;$('dSt').textContent=S;}$('dSt').style.color=e?'#ffb547':'#2ee59d';
+ if(j.lt!==undefined)document.querySelectorAll('#dLg button').forEach(x=>{const k=x.dataset.k;x.classList.toggle('on',!!(j.lt&(k=='l0'?1:k=='l1'?2:8)));});
+ if(j.h!==undefined){drv.h=j.h;if(!e&&Date.now()-drv.mAt>1500&&drv.m>1&&!j.h){drv.m=0;dModeUI();}}}   // горка выключилась сама по времени
+let dTap=false;
+$('dGo').addEventListener('pointerdown',e=>{e.preventDefault();if(drv.e&&drv.goAt){dTap=Date.now()-drv.goAt>1200;return;}dTap=false;$('dS')._drop();$('dG')._drop();dKnob();sendStop();});
+$('dGo').onclick=()=>{if(!dTap)return;dTap=false;fetch('/arm').then(r=>{if(!r.ok)r.text().then(toast);}).catch(()=>toast('Нет связи'));};
+document.querySelectorAll('#dLg button').forEach(b=>b.onclick=()=>fetch('/light?t='+b.dataset.k[1]).catch(()=>toast('Нет связи')));
+/* режимы: 0 обычный, 1 автопилот (газ держится сам, пока палец на экране), 2 на горку, 3 с горки. Выбрал до СТАРТа — включится со СТАРТом. */
+function dModeUI(){document.querySelectorAll('#dMd button').forEach(x=>x.classList.toggle('on',+x.dataset.m==drv.m));}
+function dModeSend(){drv.mAt=Date.now();const want=drv.m==2?2:drv.m==3?1:0;if(drv.e||want==(drv.h|0))return;       // h: 2 подъём, 1 спуск
+ fetch('/mode?m='+(want==2?2:want==1?3:0)).catch(()=>{});}
+document.querySelectorAll('#dMd button').forEach(b=>b.onclick=()=>{drv.m=+b.dataset.m;if(!dFing.has($('dG')))drv.t=0;dKnob();dModeUI();dModeSend();});
+function dOpen(){$('drv').classList.add('on');document.body.style.overflow='hidden';dLay();drv.on=true;drv.t=drv.s=0;drv.ok=Date.now();drv.goAt=0;drv.e=1;drv.m=0;drv.h=0;dFing.clear();dModeUI();dKnob();dShow({on:1,e:1});clearInterval(drv.tm);drv.tm=setInterval(()=>{dSend();dLink();},100);
+ const R=document.documentElement;if(R.requestFullscreen)R.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).then(dLay).catch(()=>{});}
+function dClose(){if(!drv.on)return;drv.on=false;clearInterval(drv.tm);$('dS')._drop();$('dG')._drop();fetch('/stop',{keepalive:true}).catch(()=>{});$('drv').classList.remove('on');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+$('dOpen').onclick=dOpen;$('dX').onclick=dClose;addEventListener('resize',dLay);document.addEventListener('visibilitychange',()=>{if(document.hidden)dClose();});addEventListener('pagehide',dClose);
+$('drv').addEventListener('contextmenu',e=>e.preventDefault());$('drv').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+function show(j){
+ if(j.ver)$('ver').textContent=j.ver;
+ padNow=j.pad;if(j.cfg&&j.cfg.ctl!==undefined&&Date.now()>ctlHold)ctlUI(j.cfg.ctl);
+ const p=$('pill');p.className='pill';
+ if(j.upd)p.textContent='⬆ ОБНОВЛЕНИЕ';
+ else if(j.e){p.classList.add('stop');p.textContent=j.pad==1?'■ СТОП · внизу СТАРТ':'■ СТОП';}
+ else if(j.sup){p.classList.add('super');p.textContent='⚡ SUPER SPEED';}
+ else if(j.a){p.classList.add('auto');p.textContent='◉ АВТОПИЛОТ';}
+ else{p.classList.add('go');p.textContent=j.thr?(j.thr<0?'◀ НАЗАД':'▶ ЕДЕТ'):'● ГОТОВ';}
+ $('brk').style.display=j.e&&j.brk?'':'none';
+ setSpeed(j.thr,j.kmh);
+ const lo=j.lo!=null?j.lo:j.thr,ro=j.ro!=null?j.ro:j.thr;bar('lo',lo);bar('ro',ro);wL=lo;wR=ro;
+ const hl=$('hill');hl.className='hill'+(j.h==2?' up':j.h==1?' dn':'');
+ if(j.h){$('hT').textContent=j.h==2?'ПОМОЩЬ НА ПОДЪЁМЕ':'ПОМОЩЬ НА СПУСКЕ';$('hS').textContent=(j.h==2?'↑':'↓')+' на геймпаде — выкл';
+  $('hTm').textContent=(j.ht|0)+' с';$('hArr').setAttribute('d',j.h==2?'M22 26 l10 -6 M32 20 l-1 6 M32 20 l-6 -1':'M22 18 l10 6 M32 24 l-6 1 M32 24 l-1 -6');}
+ car(j);
+ if(j.pct<0){$('batV').textContent=j.v>6?(+j.v).toFixed(1)+' В':'—';$('batS').textContent=j.v>6?(j.v>13.2?'заряжается / после зарядки':'считаю…'):'нет делителя';$('batS').className='s';$('bLvl').style.transform='translateY(60px)';}
+ else{const col=j.pct<=10?'#ff4d6a':j.pct<=20?'#ffb547':'#2ee59d';$('wave').setAttribute('fill',col);
+  $('bLvl').style.transform=`translateY(${7+48*(1-j.pct/100)}px)`;$('batV').textContent=j.pct+'% · '+j.v.toFixed(1)+' В';
+  $('batS').textContent=j.pct<=10?'скорость /2':j.pct<=20?'заряди':'норма';$('batS').className='s'+(j.pct<=10?' bad':j.pct<=20?' warn':'');}
+ const pr=$('padR');
+ if(j.pad==1){$('padV').textContent='на связи';$('padS').textContent=j.pb>=0?'заряд '+j.pb+'%':'';$('padP').textContent=j.pb>=0?j.pb+'%':'🎮';
+  pr.setAttribute('stroke-dasharray',`${(j.pb>=0?j.pb/100:1)*100.5} 101`);}
+ else{$('padV').textContent=j.pad==2?'жду новый':j.pad==3?'выкл (прошивка)':'нет';$('padS').textContent='Create + PS';$('padP').textContent='🎮';pr.setAttribute('stroke-dasharray','0 101');}
+ for(const k of KEYS){if(drag[k])continue;const el=$(k);if(+el.value!==j.cfg[k]||!loaded){el.value=j.cfg[k];paint(el);}}
+ $('upT').textContent='работает '+hms(j.up)+' · старт: '+j.rr+(j.bad?' · сбоев: '+j.bad+' ('+j.lb+')':'');
+ loaded=true;}
+let busy=false,hasDisp=false;
+// v1.3.25: внизу одна полоса, половины всегда на месте. Слева — завести/заглушить (с дисплеем), справа — СТАРТ/СТОП.
+let engOn=true,lastOk=Date.now(),offUntil=0,goAt=0;      // goAt — с какого момента справа показан СТАРТ (0 — показан СТОП)
+function engUI(on){engOn=on;const e=$('eng');e.style.display=hasDisp?'block':'none';if(e.disabled)return;
+ e.className=on?'':'go';e.textContent=on?'ЗАГЛУШИТЬ':'ЗАВЕСТИ';}
+function runUI(stopped,online){const b=$('stop'),go=stopped&&online;
+ if(!go)goAt=0;else if(!goAt)goAt=Date.now();
+ b.className=go?'go':online?'':'off';b.textContent=go?'СТАРТ':'СТОП';}
+function sendStop(){fetch('/stop').catch(()=>toast('Нет связи'));toast('■ СТОП');if(navigator.vibrate)navigator.vibrate(80);}
+// СТОП — сразу по касанию. СТАРТ — только если он показан уже 1.5 с: двойной тап по СТОПу не заведёт машинку обратно.
+let tapGo=false;
+$('stop').addEventListener('pointerdown',()=>{tapGo=goAt>0&&Date.now()-goAt>1500;if(!tapGo)sendStop();});
+$('stop').onclick=()=>{if(tapGo&&goAt){tapGo=false;if(ctl==1){dOpen();return;}fetch('/arm').catch(()=>toast('Нет связи'));toast('▶ СТАРТ');}};
+$('eng').onclick=()=>{const e=$('eng');
+ if(engOn){if(!confirm('Заглушить машинку? Она остановится и уснёт.'))return;
+  e.disabled=true;e.textContent='ГЛУШУ…';
+  fetch('/doff').then(r=>r.text()).then(t=>{offUntil=Date.now()+4000;toast(t);engOn=false;}).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}
+ else{e.disabled=true;e.textContent='ЗАВОЖУ…';offUntil=0;
+  const wake=q=>fetch('/dwake'+q).then(r=>r.status==409&&!q&&confirm('Дисплей думает, что машинка на зарядке. Зарядку снял?')?wake('?chg=off'):r.text());
+  wake('').then(t=>toast(t)).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}};
+setInterval(()=>{if(busy||document.hidden||drv.on)return;busy=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),1500);
+ fetch('/s',{signal:ac.signal}).then(r=>r.json()).then(j=>{lastOk=Date.now();const on=lastOk>offUntil;engUI(on);runUI(!!j.e,on);show(j);$('dot').className='dot on';$('linkT').textContent='на связи';})
+ .catch(()=>{$('dot').className='dot off';$('linkT').textContent='нет связи';if(Date.now()-lastOk>3000){engUI(false);runUI(false,false);}}).finally(()=>{clearTimeout(tm);busy=false;});},300);
+$('brk').onclick=()=>{if(confirm('Колёса станут свободными. Машинка не на горке?'))fetch('/brake').then(()=>toast('Тормоз отпущен'));};
+
+/* ---------- проверка колёс ---------- */
+let twT=null,twW=null;
+function twMsg(t,c){const m=$('twMsg');m.textContent=t;m.className='msg '+(c||'warn');m.style.display='block';}
+function twSend(){fetch('/test?w='+twW).then(r=>r.text()).then(t=>{if(t!=='ok'){twEnd(true);twMsg(t,'bad');}}).catch(()=>{twEnd(true);twMsg('Нет связи','bad');});}
+function twStart(w,e){e.preventDefault();if(twT)return;twW=w;$(w=='L'?'tL':'tR').classList.add('spinning');
+ twMsg(w=='L'?'⟳ Крутится ЛЕВОЕ колесо — ВПЕРЁД':'⟳ Крутится ПРАВОЕ колесо — ВПЕРЁД','ok');twSend();twT=setInterval(twSend,150);}
+function twEnd(silent){if(!twT)return;clearInterval(twT);twT=null;$('tL').classList.remove('spinning');$('tR').classList.remove('spinning');
+ fetch('/test?w=0').catch(()=>{});if(!silent)twMsg('Стоп. Зажми — колесо крутится, пока держишь');}
+for(const[id,w]of[['tL','L'],['tR','R']]){const b=$(id);
+ b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);twStart(w,e);});
+ for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>twEnd());
+ b.addEventListener('contextmenu',e=>e.preventDefault());}
+window.addEventListener('blur',()=>twEnd());
+
+/* ---------- калибровка моторов ---------- */
+const W=['D26','D25','D33','D32','D14','D27'];
+const MA=['Руль вправо','Руль влево','Левое вперёд','Левое назад','Правое вперёд','Правое назад','Ничего'];
+const AOR=[2,3,4,5,0,1];
+const SPIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>';
+let mAns=[-1,-1,-1,-1,-1,-1],mCur=null,lAns=[-1,-1,-1,-1],lCur=null;
+function msg(id,t,c){const m=$(id);m.textContent=t;m.className='msg '+c;}
+function mNow(k){if(!mCur)return'?';for(let r=0;r<6;r++)if(mCur[r]==k)return MA[AOR[r]];return'?';}
+(()=>{let h='';for(let k=0;k<6;k++){h+=`<div class="wc" style="margin:14px 0"><h4>Провод ${W[k]}</h4><div class="now" id="mn${k}"></div>
+ <button class="btn spin" id="ms${k}">${SPIN}<span>Крутить ${W[k]}</span></button><div class="ans">`;
+ for(let a=0;a<7;a++)h+=`<button class="${a==6?'no':''}" id="ma${k}_${a}">${MA[a]}</button>`;h+='</div></div>';}
+ $('mL').innerHTML=h;
+ for(let k=0;k<6;k++){$('ms'+k).onclick=()=>{const b=$('ms'+k);if(b.classList.contains('on'))return;b.classList.add('on');b.lastChild.textContent='Крутится…';
+  fetch('/mspin?k='+k).then(r=>r.text()).then(t=>{if(t!='ok')msg('mMsg',t,'bad');}).catch(()=>msg('mMsg','Нет связи с машинкой','bad'));
+  setTimeout(()=>{b.classList.remove('on');b.lastChild.textContent='Крутить '+W[k];},1600);};
+  for(let a=0;a<7;a++)$(`ma${k}_${a}`).onclick=()=>{mAns[k]=mAns[k]==a?-1:a;mUpd();if(navigator.vibrate)navigator.vibrate(10);};}})();
+function mUpd(){for(let k=0;k<6;k++){$('mn'+k).textContent='Сейчас записано: '+mNow(k);for(let a=0;a<7;a++)$(`ma${k}_${a}`).classList.toggle('sel',mAns[k]==a);}
+ const n=mAns.filter(x=>x>=0).length;$('mSave').disabled=!n;$('mSave').textContent=`СОХРАНИТЬ (отвечено ${n} из 6)`;}
+$('mSave').onclick=()=>getJ('/msave?a='+mAns.join(',')).then(j=>{msg('mMsg',j.msg,j.ok?'ok':'bad');if(j.ok){mCur=j.w;mMap=[...j.w];mChg=false;wzDid[4]=1;mAns=mAns.map(()=>-1);mUpd();confetti();setTimeout(()=>mShow(0),1500);}}).catch(()=>msg('mMsg','Нет связи с машинкой','bad'));
+/* ---------- колёса и руль: что записано — проверить, поменять, сохранить ---------- */
+const MP=[['Левое колесо','Вперёд','Назад'],['Правое колесо','Вперёд','Назад'],['Руль','Вправо','Влево']];
+let mMap=null,mSel=-1,mChg=false;
+function mShow(wiz,first){$('mView').style.display=wiz?'none':'';$('mWiz').style.display=wiz?'':'none';$('mFirst').style.display=first?'block':'none';if(!wiz)mView();}
+function mView(){const m=mMap||[0,1,2,3,4,5];let h='';
+ for(let i=0;i<3;i++){const sel=mSel==i;
+  h+=`<div class="wc part" style="margin:10px 0;cursor:pointer;${sel?'border-color:var(--acc);box-shadow:0 0 14px rgba(124,140,255,.35)':''}" id="mp${i}"><h4>${MP[i][0]}</h4>
+   <div class="now">${MP[i][1].toLowerCase()} — ${W[m[2*i]]} · ${MP[i][2].toLowerCase()} — ${W[m[2*i+1]]}</div>`;
+  if(sel)h+=`<button class="btn spin" id="mt${i}">${SPIN}<span>Проверить</span></button>
+   <div class="now" style="margin-top:10px;font-size:14px;color:var(--txt)">${i==2?'Куда повернул руль?':'Куда поехало колесо?'}</div>
+   <div class="ans"><button id="mq${i}_0">${MP[i][1]}</button><button id="mq${i}_1">${MP[i][2]}</button></div>`;
+  h+='</div>';}
+ $('mParts').innerHTML=h;
+ for(let i=0;i<3;i++){$('mp'+i).onclick=e=>{if(e.target.tagName=='BUTTON')return;mSel=mSel==i?-1:i;mView();};
+  if(mSel==i){$('mt'+i).onclick=()=>{const b=$('mt'+i);if(b.classList.contains('on'))return;b.classList.add('on');b.lastChild.textContent='Крутится…';
+    fetch('/mspin?r=1&k='+m[2*i]).then(r=>r.text()).then(t=>{if(t!='ok')msg('mMsg2',t,'bad');}).catch(()=>msg('mMsg2','Нет связи с машинкой','bad'));
+    setTimeout(()=>{b.classList.remove('on');b.lastChild.textContent='Проверить';},1600);};
+   $(`mq${i}_0`).onclick=()=>msg('mMsg2','Верно ✓','ok');
+   $(`mq${i}_1`).onclick=()=>{const t=m[2*i];m[2*i]=m[2*i+1];m[2*i+1]=t;mMap=m;mChg=true;mView();msg('mMsg2','Запомнил. Проверь ещё раз и сохрани','warn');};}}
+ $('mSave2').style.display=mChg?'':'none';}
+$('mSave2').onclick=()=>{const a=[6,6,6,6,6,6];mMap.forEach((k,r)=>{if(k>=0&&k<6)a[k]=AOR[r];});
+ getJ('/msave?a='+a.join(',')).then(j=>{msg('mMsg2',j.ok?'Сохранено!':j.msg,j.ok?'ok':'bad');if(j.ok){mCur=j.w;mMap=[...j.w];mChg=false;mView();mUpd();}}).catch(()=>msg('mMsg2','Нет связи с машинкой','bad'));};
+$('mRedo').onclick=()=>{if(confirm('Пройти все 6 проводов заново? Подними машинку.'))mShow(1);};
+$('mBackV').onclick=()=>mShow(0);
+/* ---------- калибровка света ---------- */
+const LO=['Выход 1 — D23','Выход 2 — D19','Выход 3 — D21','Выход 4 — D22'];
+const LA=['ДХО (ленты спереди)','Поворотники / аварийка','Габарит / стоп сзади','Дальний (2 лампы спереди)','Ничего не горит'];
+function lNow(o){if(lCur==null)return'?';for(let r=0;r<4;r++)if(((lCur>>(2*r))&3)==o)return LA[r];return'?';}
+(()=>{let h='';for(let o=0;o<4;o++){h+=`<div class="wc" style="margin:14px 0"><h4>${LO[o]}</h4><div class="now" id="ln${o}"></div>
+ <button class="btn spin" id="ls${o}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/></svg><span>Мигнуть</span></button><div class="ans">`;
+ for(let a=0;a<5;a++)h+=`<button class="${a==4?'no':''}" id="la${o}_${a}">${LA[a]}</button>`;h+='</div></div>';}
+ $('lL').innerHTML=h;
+ for(let o=0;o<4;o++){$('ls'+o).onclick=()=>{const b=$('ls'+o);if(b.classList.contains('on'))return;b.classList.add('on');b.lastChild.textContent='Мигает…';
+  fetch('/lblink?k='+o).catch(()=>msg('lMsg','Нет связи с машинкой','bad'));setTimeout(()=>{b.classList.remove('on');b.lastChild.textContent='Мигнуть';},4000);};
+  for(let a=0;a<5;a++)$(`la${o}_${a}`).onclick=()=>{lAns[o]=lAns[o]==a?-1:a;lUpd();if(navigator.vibrate)navigator.vibrate(10);};}})();
+function lUpd(){for(let o=0;o<4;o++){$('ln'+o).textContent='Сейчас записано: '+lNow(o);for(let a=0;a<5;a++)$(`la${o}_${a}`).classList.toggle('sel',lAns[o]==a);}
+ const n=lAns.filter(x=>x>=0).length;$('lSave').disabled=!n;$('lSave').textContent=`СОХРАНИТЬ (отвечено ${n} из 4)`;}
+$('lSave').onclick=()=>getJ('/lsave?a='+lAns.join(',')).then(j=>{msg('lMsg',j.msg,j.ok?'ok':'bad');if(j.ok){lCur=j.m;wzDid[5]=1;lAns=lAns.map(()=>-1);lUpd();confetti();}}).catch(()=>msg('lMsg','Нет связи с машинкой','bad'));
+/* ---------- перезапуск и сброс ---------- */
+function act(u,q,m,ok){if(q&&!confirm(q))return;fetch(u).then(r=>{msg(m,r.ok?ok:'Не получилось',r.ok?'ok':'bad');}).catch(()=>msg(m,'Нет связи','bad'));}
+$('dTc').onclick=()=>act('/dtcal',null,'dDm','На дисплее крестики — тыкай в центр каждого');
+$('dRb').onclick=()=>act('/dreboot','Перезапустить дисплей?','dDm','Перезапускается… Wi-Fi пропадёт на 10 с');
+$('dRs').onclick=()=>act('/dreset','Сбросить настройки дисплея (яркость, экран, касания)? Потом будут крестики.','dDm','Сброшено, дисплей перезапускается');
+$('cRb').onclick=()=>act('/reboot','Перезапустить машинку? Встанет в СТОП.','cDm','Машинка перезапускается…');
+$('cRs').onclick=()=>act('/cfgreset','Сбросить настройки езды, света и режимов по умолчанию?','cDm','Сброшено ✓');
+fetch('/dinfo').then(r=>{if(r.ok){$('dispCard').style.display='';hasDisp=true;
+ $('trB').style.display='';document.querySelector('nav .in').style.gridTemplateColumns='repeat(5,1fr)';$('ind').style.width='20%';
+ fetch('/dtime?t='+Math.floor(Date.now()/1000)+'&tz='+-new Date().getTimezoneOffset()).catch(()=>{});
+ r.json().then(o=>{introUI(o);homeUI(o);nameUI(o);if(o.setup!==undefined){$('facB').style.display='';$('exW').style.display='';if(!o.setup)wzOpen();}if(o.lang!==undefined&&!DEMO){const c=LC[o.lang];if(c!=langNow())setLang(c).then(langUI);}}).catch(()=>{});}}).catch(()=>{});
+const post=(u,d,m,ok)=>fetch(u,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.text().then(t=>{$(m).textContent=t;if(r.ok&&ok)ok();})).catch(()=>{$(m).textContent='Нет связи с дисплеем';});
+function nameUI(o){if(o.name===undefined)return;$('nameCard').style.display='';$('nX').textContent=o.nmax;const I=$('nI');I.maxLength=o.nmax;I.value=o.name;
+ I.oninput=()=>{const v=I.value.replace(/[^A-Za-z0-9А-Яа-яЁёІіЇїЄєҐґÁÉÍÓÚÜÑáéíóúüñ -]/g,'');if(v!=I.value){I.value=v;$('nM').textContent='Только буквы, цифры, пробел и дефис';}};
+ $('nB').onclick=()=>post('/dname',{n:I.value},'nM',()=>{wzDid[1]=1;});
+ $('aI').value=o.ap||'BabyCar';$('pB').onclick=()=>post('/dpass',{s:$('aI').value,p:$('pI').value},'nM',()=>{$('pI').value='';});}
+/* ---------- перенос настроек: один файл .json ---------- */
+$('exB').onclick=async()=>{try{
+ const st=await getJ('/s'),o={format:'babycar-settings-1',saved:new Date().toISOString().slice(0,16),carVersion:st.ver,car:st.cfg};
+ if(hasDisp){let r=await fetch('/dexport'+($('exP').checked?'?pw=1':''));if(!r.ok)r=await fetch('/dexport');if(r.ok)o.display=await r.json();}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+ a.download='babycar-'+o.saved.slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+ msg('exM',o.display&&o.display.homePass?'Файл готов. В нём пароль от твоего Wi-Fi, никому не отправляй':'Файл готов','ok');
+ }catch(e){msg('exM','Не получилось: нет связи с машинкой','bad');}};
+$('imB').onclick=()=>$('imF').click();
+$('imF').onchange=async()=>{const f=$('imF').files[0];$('imF').value='';if(!f)return;let o;
+ try{o=JSON.parse(await f.text());}catch(e){o=null;}
+ if(!o||o.format!='babycar-settings-1'||typeof o.car!='object'){msg('exM','Это не файл настроек BabyCar','bad');return;}
+ try{const st=await getJ('/s');if(!st.e){msg('exM','Сначала СТОП','bad');return;}
+  if(!confirm('Заменить все настройки на те, что в файле?'))return;
+  const K=Object.keys(st.cfg).filter(k=>Number.isInteger(o.car&&o.car[k]));                 // только то, что эта машинка знает
+  for(let i=0;i<K.length;i+=10){const r=await fetch('/set?'+K.slice(i,i+10).map(k=>k+'='+o.car[k]).join('&'));if(!r.ok)throw 0;}
+  const now=(await getJ('/s')).cfg,bad=K.filter(k=>now[k]!==o.car[k]);
+  if(hasDisp&&o.display){const r=await fetch('/dimport',{method:'POST',body:new URLSearchParams(o.display)});if(!r.ok)throw 0;if(o.display.lang>=0)setLang(LC[o.display.lang]).then(langUI);}
+  msg('exM',bad.length?'Загружено, но не всё: '+bad.join(', '):'Настройки загружены. Проверь СТОП и колёса на весу',bad.length?'warn':'ok');if(!bad.length)confetti();
+ }catch(e){msg('exM','Не получилось: нет связи с машинкой','bad');}};
+/* первая настройка по шагам: после прошивки и после сброса; любой шаг, кроме языка, можно пропустить */
+const WZ=[['Выбери язык',['lgCard']],['Имя и пароль',['nameCard']],['Домашний Wi-Fi',['homeCard']],['Чем управлять',['ctCard','wzPad'],1],['Колёса и руль',['cWarn','cWheel'],1],['Свет',['cLight'],1],['Всё готово',['wzEnd']]];
+let wz=-1,wzBack=[],wzDid={},wzT0;
+function wzPut(){wzBack.forEach(([n,m])=>m.replaceWith(n));wzBack=[];}
+function wzTake(id){const n=$(id),m=document.createComment(id);n.replaceWith(m);wzBack.push([n,m]);$('wzB').appendChild(n);}
+const wzOn=()=>Date.now()-lastOk<3000;
+function wzShow(k){wzPut();wz=k;const[t,ids,car]=WZ[k],ask=car&&!wzOn();$('wzT').textContent=t;$('wzN').textContent='Шаг '+(k+1)+' из '+WZ.length;
+ $('wzP').innerHTML=WZ.map((_,i)=>`<i class="${i<k?'d':i==k?'c':''}"></i>`).join('');(ask?['wzWake']:ids).forEach(wzTake);
+ if(car&&!ask&&k>3)loadCal();$('wzBk').disabled=!k;$('wzBk').style.opacity=k?1:.4;wzNext();$('wiz').scrollTop=0;}
+function wzNext(){const k=wz;if(k<0)return;const done=k==0||k==WZ.length-1||(k==1&&wzDid[1])||(k==2&&wzDid[2])||(k==3&&(padNow==1||ctl==1))||wzDid[k];$('wzPad').style.display=ctl==1?'none':'';
+ const t=k==WZ.length-1?'Поехали':done?'Дальше':'Пропустить';if($('wzNx')._t!=t){$('wzNx')._t=t;$('wzNx').textContent=t;}$('wzNx').className='btn '+(done?'sel':'ghost');
+ if(k==3&&padNow==1)msg('wzPm','Геймпад подключён ✓','ok');if(WZ[k][2]&&wzOn()&&$('wzB').contains($('wzWake')))wzShow(k);}
+function wzOpen(){$('wiz').classList.add('on');wzShow(0);clearInterval(wzT0);wzT0=setInterval(wzNext,700);}
+function wzClose(){wzPut();wz=-1;clearInterval(wzT0);$('wiz').classList.remove('on');fetch('/dsetup',{method:'POST',body:new URLSearchParams({done:1})}).catch(()=>{});}
+$('wzBk').onclick=()=>{if(wz>0)wzShow(wz-1);};$('wzNx').onclick=()=>{if(wz==WZ.length-1)wzClose();else wzShow(wz+1);};
+$('wzWk').onclick=()=>{const b=$('wzWk');b.disabled=true;fetch('/dwake').then(r=>r.text()).then(t=>toast(t)).catch(()=>toast('Дисплей не отвечает')).finally(()=>{b.disabled=false;});};
+$('wzPr').onclick=()=>fetch('/pair').then(()=>msg('wzPm','Жду геймпад…','warn')).catch(()=>msg('wzPm','Нет связи с машинкой','bad'));
+$('wzA').onclick=()=>{wzDid={};fetch('/dsetup',{method:'POST',body:new URLSearchParams({done:0})}).then(wzOpen).catch(()=>toast('Нет связи с дисплеем'));};
+$('fac').onclick=()=>{if(confirm('Стереть ВСЁ: имя, Wi-Fi, калибровки, геймпад, настройки и поездки? Вернуть будет нельзя.'))post('/dfactory',{},'facM');};
+/* язык: общий для экрана и сайта; без дисплея — только сайт */
+const LC=['ru','uk','en','es'],LN=['Русский','Українська','English','Español'];
+function langUI(){const B=$('lgB');B.textContent='';LC.forEach((c,i)=>{const b=document.createElement('button');b.className='btn '+(c==langNow()?'sel':'ghost');const f=document.createElement('i');f.className='fl f'+i;b.append(f,LN[i]);
+ b.onclick=()=>setLang(c).then(()=>{langUI();if(hasDisp)fetch('/dlang',{method:'POST',body:new URLSearchParams({l:i})}).catch(()=>{});}).catch(()=>toast('Нет связи'));B.appendChild(b);});}
+langUI();setTimeout(langUI,2600);
+let homeAsked=0;
+// подключился домашний Wi-Fi или нет — крупно, по последней проверке
+const HST={0:['ещё не проверен','#ffb547'],1:['подключается ✓','#2ee59d'],2:['пароль не подошёл','#ff6b84'],3:['сеть не найдена','#ff6b84'],4:['не подключился','#ff6b84'],9:['проверяю…','#ffb547']};
+function homeSt(o){$('hSt').style.display=o.home?'':'none';$('hSn').textContent=o.home||'';const[t,c]=HST[o.hbusy?9:o.hst|0];$('hSx').textContent=t;$('hSx').style.color=c;}
+async function homeWait(name){homeSt({home:name,hbusy:1});for(let i=0;i<25;i++){await new Promise(r=>setTimeout(r,1500));
+ try{const o=await getJ('/dinfo');if(!o.hbusy&&o.hst){homeSt(o);$('hM').textContent=o.hst==1?'Готово, домашний Wi-Fi работает':o.hst==2?'Проверь пароль и попробуй ещё раз':'Нужна сеть 2.4 ГГц, и машинка должна её доставать';return;}}catch(e){}}
+ $('hM').textContent='Телефон отключился от машинки? Подключись снова и обнови страницу';}
+function homeUI(o){if(o.home===undefined)return;$('homeCard').style.display='';
+ if(o.night!==undefined){const N=$('niT'),L=()=>{$('niV').textContent=+N.value?String(N.value%24).padStart(2,'0')+':00':'выкл';N.style.setProperty('--p',N.value/24*100+'%');};
+  N.value=o.night;L();N.oninput=L;N.onchange=()=>post('/dwset',{night:N.value},'hM');}
+ if(o.apa!==undefined){const A=$('apA'),U=$('upA'),R=$('apM'),lab=()=>{$('apMv').textContent=R.value;R.style.setProperty('--p',(R.value-5)/55*100+'%');};
+  A.checked=!!o.apa;U.checked=!!o.upa;R.value=o.apm;lab();
+  A.onchange=()=>post('/dwset',{ap:+A.checked},'hM');U.onchange=()=>post('/dwset',{up:+U.checked},'hM');R.oninput=lab;R.onchange=()=>post('/dwset',{min:R.value},'hM');}
+ const S=$('homeS'),M=$('hM');S.textContent='';
+ const add=(v,t)=>{const p=document.createElement('option');p.value=v;p.textContent=t||v;S.appendChild(p);};
+ if(o.home)add(o.home,'Выбрать другую сеть');else add('','Нажми, чтобы найти сети');homeSt(o);
+ M.textContent=o.net?'Прошлая проверка: '+o.net:'';
+ const scan=(q,n)=>fetch('/dscan'+q).then(r=>r.status==202?(n?new Promise(k=>setTimeout(k,1500)).then(()=>scan('',n-1)):[]):r.json());
+ S.onfocus=S.onpointerdown=()=>{if(homeAsked)return;homeAsked=1;M.textContent='Ищу сети…';
+  scan('?new=1',10).then(l=>{const cur=S.value;S.textContent='';if(l.length)add('','Выбери свою сеть');else{add('','Сетей не нашёл');homeAsked=0;}
+   l.forEach(n=>add(n));if(l.includes(cur))S.value=cur;M.textContent=l.length?'Нашёл сетей: '+l.length+'. Выбери свою':'Не нашёл, нажми ещё раз';})
+  .catch(()=>{homeAsked=0;M.textContent='Не получилось, нажми ещё раз';});};
+ $('hB').onclick=()=>{if(!S.value){M.textContent='Сначала выбери сеть';return;}post('/dhome',{s:S.value,p:$('hP').value},'hM',()=>{$('hP').value='';wzDid[2]=1;homeWait(S.value);});};
+ $('hC').onclick=()=>post('/dcheck',{},'hM');}
+function introUI(o){if(!o.inn)return;const B=$('inB');$('inCard').style.display='';B.textContent='';
+ o.inn.forEach((n,i)=>{const b=document.createElement('button');b.className='btn '+(i==o.in?'sel':'ghost');b.textContent=n;b.setAttribute('aria-pressed',i==o.in);
+  b.onclick=()=>fetch('/dintro?n='+i).then(r=>r.ok?r.text():Promise.reject()).then(t=>{o.in=i;introUI(o);toast(t);}).catch(()=>toast('Не сохранилось: нет связи с дисплеем'));B.appendChild(b);});}
+
+/* ---------- мои поездки ---------- */
+const dur=s=>s<60?s+' с':s<3600?Math.round(s/60)+' мин':Math.floor(s/3600)+' ч '+Math.round(s%3600/60)+' мин';
+const hm=t=>new Date(t*1000).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+const bat=(p,v)=>p>=0?p+'%':(v/100).toFixed(1)+' В';
+function dayName(t){if(!t)return 'Без даты';const d=new Date(t*1000),n=new Date(),y=new Date(n-864e5);
+ if(d.toDateString()==n.toDateString())return 'Сегодня';if(d.toDateString()==y.toDateString())return 'Вчера';
+ return d.toLocaleDateString(langNow(),{weekday:'short',day:'numeric',month:'long'});}
+function tripRow(t,live){const[t0,du,mv,di,vx,v0,v1,vn,p0,p1,h,st]=t;
+ const when=t0?hm(t0)+(live?'':'–'+hm(t0+du)):'время неизвестно';
+ const a=p0>=0&&p1>=0?Math.min(p0,p1):0,b=p0>=0?p0:0;
+ return `<div class="trip${live?' live':''}"><div class="h"><span>${live?'Едем · ':''}${when}</span><b>${(di/100).toFixed(2)} км</b></div>
+ <div class="d">${dur(du)}${mv<du-30?' · в движении '+dur(mv):''} · макс ${(vx/10).toFixed(1)} км/ч</div>
+ <div class="d">АКБ ${bat(p0,v0)} → ${bat(p1,v1)} · мин ${(vn/100).toFixed(1)} В${h?' · горка ×'+h:''}${st?' · СТОП ×'+st:''}</div>
+ ${p0>=0&&p1>=0?`<div class="bb"><i style="left:${a}%;width:${Math.max(1,b-a)}%"></i></div>`:''}</div>`;}
+function trShow(j){const L=j.t;let km=0,mv=0;for(const t of L){km+=t[3];mv+=t[2];}
+ $('trN').textContent=L.length;$('trKm').textContent=(km/100).toFixed(1);$('trH').textContent=dur(mv);
+ $('trNoT').style.display=j.now?'none':'block';
+ let h='',last=null;if(j.cur)h+=`<div class="dayH">Сейчас</div>`+tripRow(j.cur,1);
+ for(const t of L){const d=dayName(t[0]);if(d!==last){h+=`<div class="dayH">${d}</div>`;last=d;}h+=tripRow(t);}
+ $('trList').innerHTML=h||'<p style="margin:0;color:var(--dim)">Пока нет поездок. Поехали — запишется само.</p>';}
+function trLoad(){getJ('/dtrips').then(trShow).catch(()=>{});}
+setInterval(()=>{if(tab==4&&!document.hidden)trLoad();},5000);
+$('trClr').onclick=()=>{if(confirm('Удалить все поездки?'))getJ('/dtrips?clr=1').then(j=>{trShow(j);toast('Очищено');});};
+function loadCal(){mUpd();lUpd();getJ('/mstate').then(j=>{mCur=j.w;if(!mChg){mMap=[...j.w];}mUpd();const id=j.w.every((k,i)=>k==i),cal=j.c!=null?!!j.c:!id;if(mMap&&!cal&&!mChg)mShow(1,1);else if($('mWiz').style.display=='none')mShow(0);}).catch(()=>mShow(0));getJ('/lstate').then(j=>{lCur=j.m;lUpd();}).catch(()=>{});}
+
+/* ---------- диагностика ---------- */
+const R=[['s','Руль вправо'],['S','Руль влево'],['l','Левое вперёд'],['L','Левое назад'],['r','Правое вперёд'],['R','Правое назад']];
+let dBusy=false;
+function dRun(b,url,id,txt){if(dBusy)return;dBusy=true;const t=b.textContent;b.classList.add('busy');b.textContent=txt;$(id).className='msg';
+ getJ(url).then(j=>msg(id,j.msg,j.c)).catch(()=>msg(id,'Нет связи с машинкой','bad')).finally(()=>{dBusy=false;b.classList.remove('busy');b.textContent=t;});}
+function mk(box,list,fn){list.forEach((x,i)=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=x;b.onclick=()=>fn(b,i);$(box).appendChild(b);});}
+mk('dW',W.map(w=>'Провод '+w),(b,k)=>dRun(b,'/dspin?m='+'abcdef'[k],'dWm','Крутится…'));
+mk('dR',R.map(r=>r[1]),(b,k)=>dRun(b,'/dspin?m='+R[k][0],'dRm','Крутится…'));
+mk('dL',LO,(b,k)=>dRun(b,'/dlight?k='+k,'dLm','Горит…'));
+$('en1').onclick=()=>getJ('/den?on=1').then(j=>msg('dEm',j.msg,j.c)).catch(()=>msg('dEm','Нет связи','bad'));
+$('en0').onclick=()=>getJ('/den?on=0').then(j=>msg('dEm',j.msg,j.c)).catch(()=>msg('dEm','Нет связи','bad'));
+$('dRe').onclick=pins;
+function pins(){$('dPins').innerHTML='<div class="pin">Проверяю…</div>';$('dPairs').innerHTML='';
+ getJ('/dpins').then(j=>{let i='АКБ: <b>'+j.v.toFixed(1)+' В</b> ('+(j.pct<0?'?':j.pct+'%')+')';
+  if(j.v<6)i+=' <span class="bad">— делитель D34 не подключён</span>';else if(j.v<10.5)i+=' <span class="warn">— разряжена</span>';
+  i+='<br>Геймпад: '+(j.pad?'<b class="ok">подключён</b>':'<b class="warn">не подключён</b>');
+  i+='<br>Последний запуск: <b>'+j.rst+'</b>, сбоев: '+j.badr+(j.badr?' (последний: '+j.last+')':'');$('dInfo').innerHTML=i;
+  if(j.p=='brk'){$('dPins').innerHTML='<span class="warn">Колёса на тормозе — провода не проверяю. Отпусти тормоз (кнопка на Панели или ✕) и нажми «Проверить ещё раз».</span>';return;}
+  if(!j.p){$('dPins').innerHTML='<span class="warn">Идёт обновление прошивки</span>';return;}
+  $('dPins').innerHTML=j.p.pins.map((x,n)=>`<div class="pin" style="animation-delay:${n*.04}s"><b>${x.n}</b><span class="${x.c}">${x.v}</span></div>`).join('');
+  let p=j.p.pairs.map(x=>`<div class="bad">Замкнуты: ${x}</div>`).join('');
+  p+=j.p.bad?'<div class="msg bad">Есть проблема (красное). Сними провод с этого пина и проверь ещё раз: стало OK — виноват провод/драйвер, осталось красным — сгорел пин ESP.</div>':'<div class="msg ok">Провода от ESP в порядке.</div>';
+  $('dPairs').innerHTML=p;}).catch(()=>{$('dPins').innerHTML='<span class="bad">Нет связи с машинкой</span>';});}
+
+/* ---------- журнал ---------- */
+function mmss(s){const m=Math.floor(s/60);return m?m+' мин '+(s%60)+' с':s+' с';}
+function logLoad(){getJ('/log').then(j=>{let h='';
+ if(j.crash)h+=`<div class="msg bad" style="word-break:break-all">Разбор сбоя программы (пришли скрин):<br><small>${j.crash}</small></div>`;
+ if(!j.ev.length)h+='<div class="pin">Пусто — ничего не случалось</div>';
+ let prevB=-1;
+ j.ev.forEach((e,n)=>{let b,up,t,name,thr,hl,pd,cnt=1,vd=0,v,vm;
+  if(e.length>=11)[b,up,t,name,thr,hl,pd,cnt,vd,v,vm]=e;else[b,up,t,name,thr,hl,pd,v,vm]=e;   // старый формат — без cnt/vd
+  const cls=[4,5,6,7].includes(t)?'bad':[1,2,3,8].includes(t)?'warn':[9,10,17].includes(t)?'ok':'';
+  const big=t<=8||t==19;                                   // важное — с подробностями
+  if(b!==prevB){h+=`<div class="pin" style="display:block;color:var(--dim);font-size:12px;letter-spacing:1px">${b==j.boot?'ЭТОТ ЗАПУСК':'ЗАПУСК №'+b}</div>`;prevB=b;}
+  let d=mmss(up)+' после включения';
+  if(big&&t!=4&&t!=5&&t!=6||t==7)d+=' · газ '+thr+'%'+(hl==2?' · ПОДЪЁМ':hl==1?' · СПУСК':'');
+  if(big&&v){d+=' · АКБ '+(v/10).toFixed(1)+' В'+(t==7||vm<v?', мин '+(vm/10).toFixed(1)+' В':'');
+   if(vd)d+=' · у драйверов '+(vd/10).toFixed(1)+' В'+(v>vd+5?' <span class="bad">(теряется '+((v-vd)/10).toFixed(1)+' В в проводах)</span>':'');
+   if(vm&&vm<80)d+=' <span class="bad">— очень сильная просадка</span>';}
+  if([4,5,6].includes(t)&&v)d+=' · перед сбоем: газ '+thr+'%';
+  const nm=name+(cnt>1?` <span style="opacity:.75">×${cnt}</span>`:'');
+  h+=`<div class="pin" style="display:block;animation-delay:${Math.min(n,20)*.03}s"><b class="${cls}">${nm}</b><br><small style="color:var(--dim)">${d}</small></div>`;});
+ $('lg').innerHTML=h;}).catch(()=>{$('lg').innerHTML='<span class="bad">Нет связи с машинкой</span>';});}
+$('lgR').onclick=logLoad;
+$('lgC').onclick=()=>{if(confirm('Стереть журнал и счётчик сбоев?'))getJ('/logclr').then(()=>{logLoad();pins();toast('Журнал очищен');});};
+
+/* ---------- геймпад и Wi-Fi ---------- */
+$('pair').onclick=()=>{if(confirm('Машинка встанет в СТОП. Потом зажми на новом геймпаде Create + PS. Старый отвяжется.'))fetch('/pair').then(()=>toast('Жду геймпад…'));};
+$('wifioff').onclick=()=>{if(confirm('Wi-Fi выключится, страница перестанет работать. Включить снова: с дисплеем — кнопка Wi-Fi на дисплее или коснись спящего дисплея; без дисплея — подержи □ на геймпаде 2 секунды.'))fetch('/wifioff').then(()=>toast('Wi-Fi выключен'));};
+</script></body></html>

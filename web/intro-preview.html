@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Запуск машинки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15120f;--wall:#211c18;--ink:#f6efe6;--dim:#b5a899;--line:#3a322b;--go:#f6efe6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:14px 16px 32px}
+h1{font-weight:900;font-size:clamp(24px,6vw,38px);line-height:1.05;margin:0 0 12px}
+#stage{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#stage>*{background:var(--wall);border-radius:14px;overflow:hidden;display:block;width:100%}
+#front{grid-column:1/-1}
+#rear{height:100%}
+#lcd{background:#000!important;border:5px solid #000;aspect-ratio:4/3;height:auto}
+#time{display:flex;align-items:center;gap:12px;margin:12px 0}
+#rail{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#fill{height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+#sec{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+#pick{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+button{font:700 17px/1.2 "Exo 2",system-ui,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;min-height:52px;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--go);color:#15120f;border-color:var(--go)}
+button:focus-visible{outline:3px solid #ff9a2e;outline-offset:2px}
+#about{margin:14px 0 0;min-height:4.4em;max-width:62ch}
+#note{color:var(--dim);font-size:14px;margin:10px 0 0;max-width:70ch}
+@media(min-width:680px){
+ #stage{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);grid-template-rows:auto auto}
+ #front{grid-column:1;grid-row:1/3;height:100%}
+ #pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Как машинка просыпается</h1>
+<div id="stage">
+<svg id="front" viewBox="0 0 400 262" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Джип спереди: ленты, фары и оранжевые лампы">
+ <defs>
+  <radialGradient id="gw"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#fff6dc" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gi"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d9ecff" stop-opacity=".55"/><stop offset="1" stop-color="#a8d2ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ga"><stop offset="0" stop-color="#ffd79a"/><stop offset=".25" stop-color="#ff9a2e" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gr"><stop offset="0" stop-color="#ffb0a8"/><stop offset=".25" stop-color="#ff2f2f" stop-opacity=".7"/><stop offset="1" stop-color="#e00012" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fl" x2="0" y2="1"><stop offset="0" stop-color="#1b1714"/><stop offset="1" stop-color="#383029"/></linearGradient>
+  <linearGradient id="bd" x2="0" y2="1"><stop offset="0" stop-color="#4d6fc9"/><stop offset="1" stop-color="#2a3f86"/></linearGradient>
+  <linearGradient id="gl" x2="1" y2="1"><stop offset="0" stop-color="#4a5566"/><stop offset="1" stop-color="#161a21"/></linearGradient>
+ </defs>
+ <rect width="400" height="262" fill="#211c18"/>
+ <path d="M0 40H400M0 84H400M0 128H400M70 0V40M210 0V40M330 0V40M20 40V84M140 40V84M270 40V84M390 40V84" stroke="#2a241f" stroke-width="2"/>
+ <rect y="172" width="400" height="90" fill="url(#fl)"/>
+ <ellipse cx="200" cy="232" rx="150" ry="14" fill="#0d0b09"/>
+ <!-- кузов -->
+ <path d="M122 98 134 34Q136 26 146 26H254Q264 26 266 34L278 98Z" fill="#17191d"/>
+ <path d="M134 92 143 42Q144 36 151 36H249Q256 36 257 42L266 92Z" fill="url(#gl)"/>
+ <path d="M160 36H186L168 92H146Z" fill="#fff" opacity=".07"/>
+ <rect x="64" y="146" width="48" height="90" rx="13" fill="#0e0d0c"/><rect x="288" y="146" width="48" height="90" rx="13" fill="#0e0d0c"/>
+ <path d="M68 160H108M68 176H108M68 192H108M68 208H108M292 160H332M292 176H332M292 192H332M292 208H332" stroke="#262320" stroke-width="4"/>
+ <path d="M54 152Q54 124 78 122H322Q346 124 346 152V160H54Z" fill="#14161a"/>
+ <path d="M106 118 120 92H280L294 118Z" fill="#5d80dc"/>
+ <path d="M172 92H228L236 118H164Z" fill="#4463b8"/>
+ <path d="M100 116H300Q306 116 306 124V176Q306 190 292 190H108Q94 190 94 176V124Q94 116 100 116Z" fill="url(#bd)"/>
+ <path d="M102 118H298" stroke="#8fabf2" stroke-width="2"/>
+ <g fill="#0c0e13"><rect x="160" y="130" width="7" height="46" rx="3.5"/><rect x="172" y="130" width="7" height="46" rx="3.5"/><rect x="184.500" y="130" width="7" height="46" rx="3.500"/><rect x="196.500" y="130" width="7" height="46" rx="3.500"/><rect x="208.500" y="130" width="7" height="46" rx="3.500"/><rect x="221" y="130" width="7" height="46" rx="3.500"/><rect x="233" y="130" width="7" height="46" rx="3.500"/></g>
+ <path d="M78 190H322L314 214H86Z" fill="#1d1f24"/><path d="M80 191H320" stroke="#4a4e57" stroke-width="2"/>
+ <circle cx="128" cy="147" r="22" fill="#11131a"/><circle cx="272" cy="147" r="22" fill="#11131a"/>
+ <circle cx="128" cy="147" r="18" fill="#39414d"/><circle cx="272" cy="147" r="18" fill="#39414d"/>
+ <rect x="104" y="198" width="60" height="7" rx="3.500" fill="#3a3f48"/><rect x="236" y="198" width="60" height="7" rx="3.500" fill="#3a3f48"/>
+ <circle cx="74" cy="139" r="8" fill="#5a3512"/><circle cx="326" cy="139" r="8" fill="#5a3512"/>
+ <!-- огни: роль в data-r -->
+ <g data-r="3"><ellipse cx="200" cy="246" rx="215" ry="30" fill="url(#gw)" opacity=".5"/><circle cx="128" cy="147" r="86" fill="url(#gw)"/><circle cx="272" cy="147" r="86" fill="url(#gw)"/><circle cx="128" cy="147" r="18" fill="#fffaf0"/><circle cx="272" cy="147" r="18" fill="#fffaf0"/></g>
+ <g data-r="0"><ellipse cx="200" cy="236" rx="170" ry="20" fill="url(#gi)" opacity=".4"/><ellipse cx="134" cy="201" rx="62" ry="24" fill="url(#gi)"/><ellipse cx="266" cy="201" rx="62" ry="24" fill="url(#gi)"/><rect x="104" y="198" width="60" height="7" rx="3.500" fill="#fff"/><rect x="236" y="198" width="60" height="7" rx="3.500" fill="#fff"/></g>
+ <g data-r="1"><circle cx="74" cy="139" r="46" fill="url(#ga)"/><circle cx="326" cy="139" r="46" fill="url(#ga)"/><circle cx="74" cy="139" r="8" fill="#ffc370"/><circle cx="326" cy="139" r="8" fill="#ffc370"/></g>
+</svg>
+<svg id="rear" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Джип сзади: красный габарит и оранжевые лампы">
+ <rect width="200" height="150" fill="#211c18"/><rect y="102" width="200" height="48" fill="url(#fl)"/>
+ <ellipse cx="100" cy="134" rx="74" ry="8" fill="#0d0b09"/>
+ <rect x="34" y="88" width="24" height="47" rx="7" fill="#0e0d0c"/><rect x="142" y="88" width="24" height="47" rx="7" fill="#0e0d0c"/>
+ <path d="M56 60 61 22Q62 17 68 17H132Q138 17 139 22L144 60Z" fill="#17191d"/><path d="M64 56 68 26H132L136 56Z" fill="url(#gl)"/>
+ <path d="M50 58H150Q155 58 155 64V112H45V64Q45 58 50 58Z" fill="url(#bd)"/><path d="M50 59H150" stroke="#8fabf2" stroke-width="1.500"/>
+ <rect x="38" y="111" width="124" height="11" rx="3" fill="#1d1f24"/>
+ <circle cx="100" cy="80" r="25" fill="#0e0d0c"/><circle cx="100" cy="80" r="15" fill="#2c3038"/><circle cx="100" cy="80" r="5" fill="#0e0d0c"/>
+ <rect x="50" y="68" width="13" height="18" rx="3" fill="#4a1216"/><rect x="137" y="68" width="13" height="18" rx="3" fill="#4a1216"/>
+ <circle cx="56.500" cy="96" r="5" fill="#5a3512"/><circle cx="143.500" cy="96" r="5" fill="#5a3512"/>
+ <g data-r="2"><ellipse cx="100" cy="139" rx="92" ry="12" fill="url(#gr)" opacity=".5"/><circle cx="56.500" cy="77" r="40" fill="url(#gr)"/><circle cx="143.500" cy="77" r="40" fill="url(#gr)"/><rect x="50" y="68" width="13" height="18" rx="3" fill="#ff5148"/><rect x="137" y="68" width="13" height="18" rx="3" fill="#ff5148"/></g>
+ <g data-r="1"><circle cx="56.500" cy="96" r="26" fill="url(#ga)"/><circle cx="143.500" cy="96" r="26" fill="url(#ga)"/><circle cx="56.500" cy="96" r="5" fill="#ffc370"/><circle cx="143.500" cy="96" r="5" fill="#ffc370"/></g>
+</svg>
+<canvas id="lcd" width="640" height="480" role="img" aria-label="Экран машинки"></canvas>
+</div>
+<div id="time"><div id="rail"><div id="fill"></div></div><span id="sec">0,0 с</span></div>
+<div id="pick"></div>
+<p id="about"></p>
+<p id="note">Нажми вариант ещё раз, чтобы посмотреть снова. Мигает не чаще трёх раз в секунду, чтобы не бить малышке по глазам.</p>
+</main>
+<script>
+{
+// Дорожки света: [секунда, яркость]. Роли: 0 ленты спереди, 1 четыре оранжевых, 2 красный габарит, 3 фары.
+const sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+const kf=(T,t)=>{if(!T.length||t<=T[0][0])return T.length?T[0][1]:0;for(let i=1;i<T.length;i++)if(t<T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*sm((t-a[0])/(b[0]-a[0]))}return T.at(-1)[1]};
+const flash=(...at)=>at.flatMap(t=>[[t,0],[t+.15,1],[t+.4,1],[t+.65,0]]);
+const beat=(at,a,b)=>at.flatMap(t=>[[t,0],[t+.13,a],[t+.34,a*.2],[t+.48,b],[t+1,0]]);
+// волна: огонь бегает от носа к хвосту и обратно, всё быстрее
+const run=[[],[],[],[]];{let t=.4,d=.46;for(let i=0;i<14;i++){const r=[0,1,2,1][i%4];run[r].push([t,0],[t+d*.7,1],[t+d*1.4,0]);t+=d*.8;d=Math.max(.36,d*.95)}run.end=t}
+const E=run.end+.5;
+
+const V=[
+{n:'Глазки',d:9.4,
+ a:'Машинка спит, приоткрывает фары, опять засыпает, потом просыпается, моргает два раза и радуется. На экране те же глазки. Мой выбор для малышки.',
+ L:[[[6.2,0],[6.7,1],[8.2,1],[9.3,0]],flash(6.7,7.5),[[3.4,0],[4.4,.3],[6.3,.3],[6.8,1],[8.1,1],[9.3,0]],
+  [[.6,0],[1.5,.28],[1.9,.28],[2.6,0],[3.2,0],[4,.6],[4.5,.6],[4.65,0],[4.85,.6],[5.3,.6],[5.45,0],[5.65,.6],[6.3,.6],[6.8,1],[7.8,1],[9.2,0]]]},
+{n:'Сердце',d:10,
+ a:'Весь свет бьётся как сердце: тук-тук, тук-тук, всё сильнее. Потом плавно разгорается целиком. На экране пульс превращается в машинку.',
+ L:[[...beat([.6],.35,.5),...beat([2.1],.5,.7),...beat([3.6],.75,1),[5.1,0],[6.6,1],[8.4,1],[9.8,0]],flash(6.9,7.7),
+  [...beat([.6],.25,.4),...beat([2.1],.45,.6),...beat([3.6],.7,.9),[5.3,0],[6.8,1],[8.4,1],[9.8,0]],[...beat([3.6],.3,.45),[5.6,0],[7,1],[8.2,1],[9.6,0]]]},
+{n:'Стартёр',d:8.4,
+ a:'Как настоящий мотор: стартёр крутит, свет проседает, раз — и завелась. Две перегазовки, фары вспыхивают вместе со стрелкой на экране.',
+ L:[[[.1,0],[.5,.6],[.9,.6],[1.1,.2],[1.3,.5],[1.5,.16],[1.7,.46],[1.9,.12],[2.1,.42],[2.35,.06],[2.65,.06],[2.95,1],[3.6,.55],[4.1,1],[4.7,.55],[5.3,1],[7.1,1],[8.3,0]],
+  [[2.7,0],[2.9,1],[3.2,1],[3.5,0],...flash(5.4,6.2)],
+  [[.1,0],[.5,.5],[.9,.5],[1.1,.15],[1.3,.4],[1.5,.12],[1.7,.36],[1.9,.1],[2.1,.32],[2.35,.04],[2.65,.04],[2.95,1],[3.6,.4],[5.1,.4],[5.4,1],[7.1,1],[8.3,0]],
+  [[2.7,0],[2.95,1],[3.6,.2],[4.1,1],[4.7,.2],[5.3,1],[6.9,1],[8.2,0]]]},
+{n:'3, 2, 1, поехали',d:8.8,
+ a:'Отсчёт как у ракеты: на каждую цифру мигают оранжевые и добавляется ещё один свет. Пауза в темноте — и всё разом на полную.',
+ L:[[[2,0],[2.2,.5],[4.1,.5],[4.35,0],[4.8,0],[4.95,1],[7.2,1],[8.6,0]],flash(.8,2,3.2,4.8,5.6,6.4),
+  [[.8,0],[1,.45],[4.1,.45],[4.35,0],[4.8,0],[4.95,1],[7.2,1],[8.6,0]],[[3.2,0],[3.4,.35],[4.1,.35],[4.35,0],[4.8,0],[4.95,1],[6.9,1],[8.4,0]]]},
+{n:'Волна',d:E+4.1,
+ a:'Огонь бегает от носа к хвосту и обратно, всё быстрее, потом заливает светом всю машинку. На экране видно, где он сейчас.',
+ L:[[...run[0],[E,0],[E+.9,1],[E+2.6,1],[E+4,0]],[...run[1],...flash(E+.9,E+1.7)],[...run[2],[E,0],[E+.9,1],[E+2.6,1],[E+4,0]],[[E+.2,0],[E+1.1,1],[E+2.4,1],[E+3.8,0]]]},
+{n:'Как сейчас',d:7.4,
+ a:'То, что стоит в машинке сегодня: огни загораются по очереди, потом все вместе. Для сравнения.',
+ L:[0,1,2,3].map(r=>{const s=1.6+r*.7,T=[[s,0],[s+.6,1],[s+.9,1]];if(r<3)T.push([s+1.5,0]);if(r==0)T.push([4.4,0]);
+  if(r==1)T.splice(3,1,[3.8,0],[4.4,0]);if(r==2)T.splice(3,1,[4.45,.12]);T.push([5.2,1],[5.8,1],[7,0]);return T})}
+];
+
+const $=i=>document.getElementById(i),cv=$('lcd'),c=cv.getContext('2d');
+const CY='#00c8ff',ICE='#bff6ff',AMB='#ffa02e',RED='#ff3b46',OFF='#1d2734',DIM='#7f93aa';
+const txt=(s,x,y,z,f,a=1,w=700)=>{c.globalAlpha=a;c.fillStyle=f;c.font=`${w} ${z}px "Exo 2",system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y);c.globalAlpha=1};
+const name=(y,a,z=34,g=40)=>{if(a>0)[...'BABYCAR'].forEach((l,i)=>txt(l,160+(i-3)*g*.86,y,z,ICE,a,900))};
+const line=(P,col,w,a=1)=>{c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.globalAlpha=1};
+const disc=(x,y,r,col,a=1)=>{if(r<=0||a<=0)return;c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1};
+const box=(x,y,w,h,r,col,a=1)=>{c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();c.globalAlpha=1};
+// контур машинки — те же точки, что в прошивке дисплея
+const arch=x=>[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1-i/6);return[x+Math.cos(a)*17,106-Math.sin(a)*17]});
+const CAR=[[62,104],[68,80],[106,75],[128,50],[200,50],[222,75],[256,82],[258,106],...arch(219).reverse(),...arch(105).reverse(),[62,104]];
+const part=(P,f)=>{let L=0;const S=P.slice(1).map((p,i)=>{const d=Math.hypot(p[0]-P[i][0],p[1]-P[i][1]);L+=d;return d});let w=L*Math.min(1,f);const o=[P[0]];
+ for(let i=0;i<S.length&&w>0;i++){const k=Math.min(1,w/(S[i]||1));o.push([P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]);w-=S[i]}return o};
+const car=(f,l,dy=0)=>{c.save();c.translate(0,dy);
+ if(l[3]>0){c.globalAlpha=.32*l[3];c.fillStyle=ICE;c.beginPath();c.moveTo(259,90);c.lineTo(320,62);c.lineTo(320,118);c.fill();c.globalAlpha=1}
+ if(f>0){const P=part(CAR,f);line(P,CY,6,.25);line(P,CY,2.2)}
+ const w=sm((f-.5)*2);if(w>0){for(const x of[105,219]){c.globalAlpha=w;c.strokeStyle=CY;c.lineWidth=2.5;c.beginPath();c.arc(x,108,13,0,7);c.stroke()}c.globalAlpha=1;line([[136,56],[162,56],[162,75],[118,75],[136,56]],CY,1.6,w);line([[170,56],[196,56],[212,75],[170,75],[170,56]],CY,1.6,w)}
+ if(f>=1){box(252,84,7,8,2,OFF);box(252,84,7,8,2,'#fff',l[0]);box(60,84,6,9,1,OFF);box(60,84,6,9,1,RED,l[2]);for(const x of[249,67]){disc(x,98,3,OFF);disc(x,98,3,AMB,l[1])}}
+ c.restore()};
+
+const draw=[
+ (t,l)=>{ // глазки
+  const o=kf([[.6,.04],[1.5,.42],[1.9,.42],[2.6,.04],[3.2,.04],[4,1],[4.5,1],[4.65,.04],[4.85,1],[5.3,1],[5.45,.04],[5.65,1]],t),joy=kf([[6.3,0],[6.8,1]],t),
+   look=kf([[4,0],[4.3,0],[4.9,-1],[5.3,-1],[5.7,1],[6.1,1],[6.4,0]],t),y=102-joy*12;
+  for(const x of[98,222]){const h=Math.max(5,78*o);
+   if(joy<.5){box(x-36,y-h/2,72,h,Math.min(36,h/2),ICE);if(o>.3){c.save();c.beginPath();c.roundRect(x-36,y-h/2,72,h,Math.min(36,h/2));c.clip();disc(x+look*12,y+4,21,'#0b2a44');disc(x+look*12+8,y-5,7,'#fff');c.restore()}}
+   else{const k=(joy-.5)*2;line([-1,-.6,-.2,.2,.6,1].map(u=>[x+u*34,y+14-(1-u*u)*34*k]),ICE,11)}}
+  if(joy>0){disc(58,y+38,13,'#ff7d8c',joy*.8);disc(262,y+38,13,'#ff7d8c',joy*.8)}
+  const s=.25+joy*.75;if(t>3.9)line([-1,-.6,-.2,.2,.6,1].map(u=>[160+u*26*s,y+44+(1-u*u)*17*s]),ICE,6,sm((t-3.9)*3));
+  if(t<3.4)for(let i=0;i<3;i++){const k=((t*.45+i/3)%1);txt('z',236+k*44+i*3,66-k*46,14+k*16,DIM,Math.sin(k*Math.PI)*sm((3.4-t)*2))}
+  name(208,kf([[6.8,0],[7.5,1]],t))},
+ (t,l)=>{ // сердце
+  const b=Math.max(l[0],l[2]),pre=1-sm((t-5)*2);
+  if(pre>0){const s=1+b*.22;c.save();c.translate(160,84);c.scale(s,s);c.globalAlpha=pre*(.35+.65*b);c.fillStyle=RED;c.beginPath();c.moveTo(0,34);c.bezierCurveTo(-56,-2,-40,-44,-16,-38);c.quadraticCurveTo(-4,-36,0,-22);c.quadraticCurveTo(4,-36,16,-38);c.bezierCurveTo(40,-44,56,-2,0,34);c.fill();c.restore();
+   const P=[],x1=Math.min(320,t*64);for(let x=0;x<=x1;x+=2){let y=0;for(const k of[.6,2.1,3.6]){const d=x/64-k;if(d>0&&d<.8)y+=Math.sin(d*Math.PI/.16)*(d<.16?-26:d<.32?13:d<.48?-9:0)}P.push([x,178+y])}
+   line(P,RED,6,.25*pre);line(P,RED,2.4,pre);disc(...P.at(-1),5,'#fff',pre)}
+  if(t>5)car((t-5)/1.5,l,10);
+  name(176,kf([[6.4,0],[7.3,1]],t))},
+ (t,l)=>{ // стартёр
+  const v=t<.9?kf([[.2,0],[.6,0]],t):kf([[.9,0],[1.1,.1],[1.3,.04],[1.5,.12],[1.7,.04],[1.9,.13],[2.1,.05],[2.35,.14],[2.6,.06],[3,.62],[3.6,.2],[4.1,.95],[4.7,.2],[5.3,.97],[5.9,.97],[7,.14]],t);
+  const sh=t>.9&&t<2.6?Math.sin(t*60)*1.5:0,cx=160+sh,cy=128,r=96,A=k=>Math.PI*(.8+1.4*k);
+  c.lineWidth=12;c.lineCap='round';for(const[a,b,col]of[[0,1,OFF],[0,v,v>.8?RED:CY]]){c.strokeStyle=col;c.beginPath();c.arc(cx,cy,r,A(a),A(Math.max(a+.001,b)));c.stroke()}
+  for(let i=0;i<=8;i++){const a=A(i/8);line([[cx+Math.cos(a)*76,cy+Math.sin(a)*76],[cx+Math.cos(a)*84,cy+Math.sin(a)*84]],i>6?RED:DIM,2.5);txt(i,cx+Math.cos(a)*62,cy+Math.sin(a)*62,13,DIM)}
+  const a=A(v);line([[cx,cy],[cx+Math.cos(a)*74,cy+Math.sin(a)*74]],'#fff',4.5);disc(cx,cy,9,ICE);
+  if(t<2.7)txt(t<.9?'зажигание':'кручу…',160,208,19,DIM);else txt('ЗАВЕЛАСЬ!',160,208,26,AMB,kf([[2.8,0],[3,1],[5.2,1],[5.5,0]],t),900);
+  name(212,kf([[5.6,0],[6.3,1]],t),28,34)},
+ (t,l)=>{ // отсчёт
+  const i=t<.8?-1:t<2?0:t<3.2?1:t<4.35?2:3;
+  if(i>=0&&i<3){const k=t-[.8,2,3.2][i],col=[RED,AMB,'#2ee59d'][i];c.lineWidth=9;c.strokeStyle=OFF;c.beginPath();c.arc(160,120,88,0,7);c.stroke();c.strokeStyle=col;c.beginPath();c.arc(160,120,88,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,k/1.15));c.stroke();
+   txt(3-i,160,127,150-50*sm(k/.25),col,sm(k/.12)*(1-sm((k-1)/.15)),900)}
+  if(i<0)txt('приготовились',160,120,24,DIM,sm(t*3));
+  if(t>4.8){const k=t-4.8;for(let j=0;j<22;j++){const a=j*2.4,R=20+((k*150+j*31)%190);line([[160+Math.cos(a)*R,104+Math.sin(a)*R],[160+Math.cos(a)*(R+14+k*4),104+Math.sin(a)*(R+14+k*4)]],[CY,AMB,ICE][j%3],3,(1-sm((k-2)/1.4))*.75)}
+   box(40,78,240,52,10,'#05080d',.8);txt('ПОЕХАЛИ!',160,105,24+22*sm(k/.3),'#fff',1,900);name(186,kf([[5.5,0],[6.2,1]],t))}},
+ (t,l)=>{ // волна: машинка сверху, нос вправо
+  const g=(x,col,a)=>{if(a<=0)return;const G=c.createRadialGradient(x,96,0,x,96,74);G.addColorStop(0,col);G.addColorStop(1,'transparent');c.globalAlpha=a*.75;c.fillStyle=G;c.fillRect(x-76,16,152,160);c.globalAlpha=1};
+  g(238,ICE,l[0]);g(160,AMB,l[1]);g(82,RED,l[2]);
+  if(l[3]>0){c.globalAlpha=l[3]*.4;c.fillStyle=ICE;for(const y of[72,120]){c.beginPath();c.moveTo(240,y);c.lineTo(320,y-26);c.lineTo(320,y+26);c.fill()}c.globalAlpha=1}
+  for(const x of[104,200])for(const y of[50,128])box(x,y,28,14,5,'#2c3b4f');
+  box(80,58,160,76,18,'#24407e');box(84,62,152,68,15,'#3558ad');box(116,66,60,60,9,'#152a58');box(180,66,12,60,4,'#0b1426');
+  for(const y of[66,114]){box(234,y,6,12,3,OFF);box(234,y,6,12,3,'#fff',Math.max(l[0],l[3]));box(80,y,6,12,3,OFF);box(80,y,6,12,3,RED,l[2]);for(const x of[222,92]){disc(x,y<90?61:131,4,OFF);disc(x,y<90?61:131,4,AMB,l[1])}}
+  name(204,kf([[E+.7,0],[E+1.5,1]],t))},
+ (t,l)=>{ // как сейчас
+  car(t/1.6,l);name(160,kf([[3,0],[3.9,1]],t));
+  const k=t-1.6;txt(k<0?'запуск…':k<.7?'проверка света: ДХО':k<1.4?'проверка света: поворотники':k<2.1?'проверка света: габарит':k<2.8?'проверка света: дальний':k<5.4?'всё вместе':'готово',160,196,14,DIM,1,500);
+  box(70,214,180,3,1.5,OFF);box(70,214,Math.max(3,180*Math.min(1,t/7.4)),3,1.5,CY)}
+];
+
+const lamps=[...document.querySelectorAll('[data-r]')];
+let cur=0,t0=0,raf=0;
+const show=t=>{const v=V[cur],l=v.L.map(T=>kf(T,t));
+ lamps.forEach(g=>g.setAttribute('opacity',l[g.dataset.r].toFixed(3)));
+ c.setTransform(2,0,0,2,0,0);c.fillStyle='#070a0f';c.fillRect(0,0,320,240);draw[cur](t,l);
+ $('fill').style.transform=`scaleX(${Math.min(1,t/v.d)})`;$('sec').textContent=`${Math.min(t,v.d).toFixed(1)} из ${v.d.toFixed(1)} с`.replace(/\./g,',')};
+const step=now=>{const t=(now-t0)/1000;show(t);if(t<V[cur].d)raf=requestAnimationFrame(step)};
+const play=i=>{cancelAnimationFrame(raf);cur=i;[...$('pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('about').textContent=V[i].a;t0=performance.now();raf=requestAnimationFrame(step)};
+$('pick').innerHTML=V.map((v,i)=>`<button id="v${i}" aria-pressed="false">${v.n}</button>`).join('');
+[...$('pick').children].forEach((b,i)=>b.addEventListener('click',()=>play(i)));
+// для проверки: застыть на варианте i в секунду t
+window.freeze=(i,t)=>{play(i);cancelAnimationFrame(raf);show(t)};
+window.variants=V;window.level=(i,r,t)=>kf(V[i].L[r],t);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)window.freeze(0,7.2);else play(0);
+}
+</script>
+</body>
+</html>

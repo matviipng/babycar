@@ -1,0 +1,1008 @@
+# Переводы экрана и сайта: русский|украинский|английский|испанский (Латинская Америка)
+# Новые надписи между крупными обновлениями: только "русский|английский", остальные языки покажут английский.
+# "=" — как по-русски. {} — любая вставка (число, имя). %s, %d и прочее должны идти в том же порядке.
+# Секции: [disp] — экран дисплея, [web] — сайт и страница обновления, [both] — и там и там.
+# После правки: python -X utf8 tools/i18n.py
+
+[both]
+Глазки|Оченята|Eyes|Ojitos
+Сердце|Серце|Heart|Corazón
+Стартёр|Стартер|Starter|Arranque
+3-2-1, поехали|3-2-1, поїхали|3-2-1, go|3-2-1, vamos
+Волна|Хвиля|Wave|Ola
+По очереди|По черзі|One by one|Una por una
+Домашний Wi-Fi не подключился|Домашній Wi-Fi не підключився|Home Wi-Fi did not connect|No conectó al Wi-Fi de casa
+Обновлений пока нет|Оновлень поки немає|No updates yet|Aún no hay versiones
+Интернет не отвечает|Інтернет не відповідає|No internet|Sin internet
+Подпись не наша, не беру|Підпис не наш, не беру|Wrong signature, skipped|Firma ajena, no la acepto
+Всё свежее|Усе свіже|Up to date|Todo al día
+Есть новое, но нет карты памяти|Є нове, але немає карти пам'яті|New version, but no SD card|Hay versión nueva, falta la tarjeta SD
+Новое скачано|Нове завантажено|New version downloaded|Versión nueva descargada
+Не докачал, попробую потом|Не докачав, спробую пізніше|Download failed, will retry|Descarga incompleta, reintentaré
+Мало памяти для проверки|Замало пам'яті для перевірки|Not enough memory to check|Poca memoria para revisar
+СТОП кнопкой Options|СТОП кнопкою Options|STOP with Options|STOP con Options
+СТОП с телефона|СТОП з телефону|STOP from the phone|STOP desde el teléfono
+ГЕЙМПАД ОТКЛЮЧИЛСЯ на ходу|ГЕЙМПАД ВІДКЛЮЧИВСЯ на ходу|GAMEPAD LOST while driving|CONTROL PERDIDO en marcha
+ГЕЙМПАД ЗАМОЛЧАЛ на ходу (0.5 с)|ГЕЙМПАД ЗАМОВК на ходу (0.5 с)|GAMEPAD SILENT while driving (0.5 s)|CONTROL SIN SEÑAL en marcha (0.5 s)
+СБОЙ ПРОГРАММЫ, ESP перезагрузилась|ЗБІЙ ПРОГРАМИ, ESP перезавантажилась|PROGRAM CRASH, ESP restarted|FALLA DEL PROGRAMA, ESP reiniciada
+ESP ЗАВИСЛА и перезагрузилась|ESP ЗАВИСЛА і перезавантажилась|ESP FROZE and restarted|ESP CONGELADA y reiniciada
+ПРОСАДКА ПИТАНИЯ ESP, перезагрузилась|ПРОСІДАННЯ ЖИВЛЕННЯ ESP, перезавантажилась|ESP POWER DROP, restarted|CAÍDA DE VOLTAJE, ESP reiniciada
+АКБ просела ниже 9.5 В на ходу|АКБ просіла нижче 9.5 В на ходу|Battery below 9.5 V while driving|Batería bajo 9.5 V en marcha
+Машинка включилась|Машинка увімкнулась|Car turned on|Carro encendido
+Машинку заглушили|Машинку заглушили|Car switched off|Carro apagado
+Уснула сама (дисплея нет)|Заснула сама (дисплея немає)|Fell asleep (no display)|Se durmió solo (sin pantalla)
+Режим ПОДЪЁМ|Режим ПІДЙОМ|CLIMB mode|Modo SUBIDA
+Режим СПУСК|Режим СПУСК|DESCENT mode|Modo BAJADA
+Режим SUPER|Режим SUPER|SUPER mode|Modo SUPER
+Режим АВТО|Режим АВТО|AUTO mode|Modo AUTO
+Геймпад подключился|Геймпад підключився|Gamepad connected|Control conectado
+Геймпад отключился|Геймпад відключився|Gamepad disconnected|Control desconectado
+СТАРТ|СТАРТ|START|START
+СТОП|СТОП|STOP|STOP
+Руль вправо|Кермо вправо|Steering right|Volante derecha
+Руль влево|Кермо вліво|Steering left|Volante izquierda
+Левое вперёд|Ліве вперед|Left forward|Izquierda adelante
+Левое назад|Ліве назад|Left back|Izquierda atrás
+Правое вперёд|Праве вперед|Right forward|Derecha adelante
+Правое назад|Праве назад|Right back|Derecha atrás
+Ничего|Нічого|Nothing|Nada
+Левое колесо|Ліве колесо|Left wheel|Rueda izquierda
+Правое колесо|Праве колесо|Right wheel|Rueda derecha
+Руль|Кермо|Steering|Volante
+Крутится…|Крутиться…|Spinning…|Girando…
+Куда повернул руль?|Куди повернуло кермо?|Where did it steer?|¿Hacia dónde giró?
+Куда поехало колесо?|Куди поїхало колесо?|Which way did it spin?|¿Hacia dónde rodó?
+Вправо|Вправо|Right|Derecha
+Влево|Вліво|Left|Izquierda
+Вперёд|Вперед|Forward|Adelante
+Назад|Назад|Back|Atrás
+вправо|вправо|right|derecha
+влево|вліво|left|izquierda
+вперёд|вперед|forward|adelante
+назад|назад|back|atrás
+Верно ✓|Правильно ✓|Correct ✓|Correcto ✓
+Запомнил. Проверь ещё раз и сохрани|Запам'ятав. Перевір ще раз і збережи|Got it. Check again and save|Listo. Revisa otra vez y guarda
+Машинка не отвечает|Машинка не відповідає|The car does not answer|El carro no responde
+Машинка не на связи|Машинка не на зв'язку|The car is offline|Carro sin conexión
+Сначала СТОП|Спочатку СТОП|STOP first|Primero STOP
+Готово! Машинка перезапускается|Готово! Машинка перезапускається|Done! The car is restarting|¡Listo! El carro se reinicia
+Не вышло — в машинке старая версия|Не вийшло — у машинці стара версія|Failed, the car keeps the old version|Falló: el carro sigue con la versión anterior
+Готово! Перезапуск…|Готово! Перезапуск…|Done! Restarting…|¡Listo! Reiniciando…
+Не сохранено: одна и та же роль на двух выходах.|Не збережено: та сама роль на двох виходах.|Not saved: the same light on two outputs.|No se guardó: la misma luz en dos salidas.
+Не сохранено: {}|Не збережено: {}|Not saved: {}|No se guardó: {}
+Идёт обновление|Йде оновлення|Updating|Actualizando
+Идёт обновление прошивки|Йде оновлення прошивки|Firmware update in progress|Actualizando el firmware
+ОШИБКА: это прошивка МАШИНКИ, а не дисплея. Ничего не записал.|ПОМИЛКА: це прошивка МАШИНКИ, а не дисплея. Нічого не записав.|ERROR: this is CAR firmware, not display. Nothing was written.|ERROR: es firmware del CARRO, no de la pantalla. No se grabó nada.
+ОШИБКА: это прошивка ДИСПЛЕЯ, а не машинки. Ничего не записал.|ПОМИЛКА: це прошивка ДИСПЛЕЯ, а не машинки. Нічого не записав.|ERROR: this is DISPLAY firmware, not car. Nothing was written.|ERROR: es firmware de la PANTALLA, no del carro. No se grabó nada.
+ОШИБКА: старая прошивка {} (без подписи). Ставить можно только новее. Ничего не записал.|ПОМИЛКА: стара прошивка {} (без підпису). Можна ставити лише новішу. Нічого не записав.|ERROR: old {} firmware (no signature). Only newer versions allowed. Nothing was written.|ERROR: firmware viejo {} (sin firma). Solo versiones más nuevas. No se grabó nada.
+ОШИБКА: это не прошивка {}. Ничего не записал.|ПОМИЛКА: це не прошивка {}. Нічого не записав.|ERROR: this is not {} firmware. Nothing was written.|ERROR: no es firmware {}. No se grabó nada.
+ОШИБКА: непонятная версия в файле ({}). Ничего не записал.|ПОМИЛКА: незрозуміла версія у файлі ({}). Нічого не записав.|ERROR: unknown version in the file ({}). Nothing was written.|ERROR: versión desconocida en el archivo ({}). No se grabó nada.
+ОШИБКА: {} уже стоит. Ничего не записал.|ПОМИЛКА: {} вже стоїть. Нічого не записав.|ERROR: {} is already installed. Nothing was written.|ERROR: {} ya está instalada. No se grabó nada.
+ОШИБКА: {} старее, чем стоит ({}). Откатывать нельзя. Ничего не записал.|ПОМИЛКА: {} старіша, ніж стоїть ({}). Відкочувати не можна. Нічого не записав.|ERROR: {} is older than installed ({}). No downgrades. Nothing was written.|ERROR: {} es más vieja que la instalada ({}). No se puede retroceder. No se grabó nada.
+машинки|машинки|car|del carro
+дисплея|дисплея|display|de la pantalla
+Сохранено!|Збережено!|Saved!|¡Guardado!
+Нажми СТОП.|Натисни СТОП.|Press STOP.|Oprime STOP.
+
+ТЕЛЕФОН ПРОПАЛ на ходу|PHONE LOST while driving
+Чем управлять|Control with
+Телефон|Phone
+
+Есть новая версия|New version available
+Не докачал, попробуй ещё раз|Download failed, try again
+
+И ночью, тихо|And at night, silently
+
+Домашний Wi-Fi не найден|Home Wi-Fi not found
+Пароль домашнего Wi-Fi не подошёл|Wrong home Wi-Fi password
+Домашний Wi-Fi работает|Home Wi-Fi works
+ещё не проверен|not tested yet
+пароль не подошёл|wrong password
+сеть не найдена|network not found
+не подключился|did not connect
+проверяю…|testing…
+Запомнил. Проверяю, подключается ли…|Saved. Testing the connection…
+
+[disp]
+Дом: %s|Home: %s
+работает ✓|works ✓
+выкл|вимк|off|apagado
+вкл|увімк|on|activo
+30 с|30 с|30 s|30 s
+1 мин|1 хв|1 min|1 min
+5 мин|5 хв|5 min|5 min
+10 мин|10 хв|10 min|10 min
+никогда|ніколи|never|nunca
+тихо|тихо|low|bajo
+средне|середньо|medium|medio
+громко|гучно|loud|alto
+НЕТ СВЯЗИ|НЕМА ЗВ'ЯЗКУ|OFFLINE|SIN SEÑAL
+ОБНОВЛЕНИЕ|ОНОВЛЕННЯ|UPDATE|ACTUALIZAR
+СТОП · тормоз|СТОП · гальмо|STOP · brake|STOP · freno
+АВТОПИЛОТ|АВТОПІЛОТ|AUTOPILOT|PILOTO AUTO
+ПОДЪЁМ|ПІДЙОМ|CLIMB|SUBIDA
+СПУСК|СПУСК|DESCENT|BAJADA
+  %d с|  %d с|  %d s|  %d s
+Зажми кнопку, пока не заполнится|Затисни кнопку, поки не заповниться|Hold the button until it fills up|Mantén oprimido hasta que se llene
+Выключить машинку|Вимкнути машинку|Turn the car off|Apagar el carro
+Перезапустить|Перезапустити|Restart|Reiniciar
+Отмена|Скасувати|Cancel|Cancelar
+ЕСТЬ ОБНОВЛЕНИЕ|Є ОНОВЛЕННЯ|UPDATE AVAILABLE|HAY VERSIÓN NUEVA
+Машинка: %s → %s|Машинка: %s → %s|Car: %s → %s|Carro: %s → %s
+Дисплей: %s → %s|Дисплей: %s → %s|Display: %s → %s|Pantalla: %s → %s
+Займёт около минуты. Машинку не трогай.|Займе близько хвилини. Машинку не чіпай.|Takes about a minute. Leave the car alone.|Tarda como un minuto. No toques el carro.
+Потом|Потім|Later|Después
+ОБНОВИТЬ|ОНОВИТИ|UPDATE|INSTALAR
+СКОРОСТЬ|ШВИДКІСТЬ|SPEED|VELOCIDAD
+км/ч|км/год|km/h|km/h
+%% · %.1f В|%% · %.1f В|%% · %.1f V|%% · %.1f V
+заряжается|зарядка|charging|cargando
+АКБ|АКБ|BATTERY|BATERÍA
+ГЕЙМПАД|ГЕЙМПАД|GAMEPAD|CONTROL
+нет геймпада|без геймпада|no gamepad|sin control
+ДЕМО · машинки нет|ДЕМО · машинки немає|DEMO · no car|DEMO · sin carro
+машинка не на связи|машинка не на зв'язку|the car is offline|carro sin conexión
+поездка %.1f км · %lu мин|поїздка %.1f км · %lu хв|trip %.1f km · %lu min|viaje %.1f km · %lu min
+ищу обновления…|шукаю оновлення…|looking for updates…|buscando versiones…
+качаю обновление · %d%%|качаю оновлення · %d%%|downloading update · %d%%|descargando · %d%%
+Есть обновление. Спрошу в СТОПе|Є оновлення. Спитаю у СТОПі|Update ready. Will ask in STOP|Versión lista. Preguntaré en STOP
+Настройки|Налаштування|Settings|Ajustes
+Выкл|Вимк|Off|Off
+Стоп|Стоп|Brake|Freno
+сзади, когда стоим / тормоз|ззаду, коли стоїмо / гальмо|rear, stopped or braking|atrás, parado o frenando
+Габарит|Габарит|Tail|Cola
+сзади, когда едем|ззаду, коли їдемо|rear, while driving|atrás, en marcha
+С дальним|З дальнім|With high|Con altas
+габарит, когда горит дальний|габарит, коли горить дальнє|tail, with high beam on|cola, con luces altas
+ДХО|ДХВ|DRL|Diurnas
+ленты спереди|стрічки спереду|front strips|tiras delanteras
+Дальний|Дальнє|High beam|Altas
+2 лампы спереди|2 лампи спереду|2 front lamps|2 focos delanteros
+Поворотники|Поворотники|Signals|Intermit.
+все 4 оранжевых|усі 4 помаранчеві|all 4 orange|las 4 naranjas
+СВЕТ|СВІТЛО|LIGHTS|LUCES
+тапни по фаре|торкнись фари|tap a light|toca una luz
+Яркость|Яскравість|Brightness|Brillo
+Аварийка|Аварійка|Hazard|Emergenc.
+Задержки|Затримки|Delays|Tiempos
+СВЕТ · ЗАДЕРЖКИ|СВІТЛО · ЗАТРИМКИ|LIGHTS · DELAYS|LUCES · TIEMPOS
+встал|став|stopped|paró
+тронулся|рушив|moving|arrancó
+стоп|стоп|brake|freno
+Стоп ярче через|Стоп яскравіше через|Brake light on in|Freno enciende en
+Стоп тусклее через|Стоп тьмяніше через|Brake light off in|Freno apaga en
+Аварийка сама|Аварійка сама|Auto hazard|Emergencia auto
+ с| с| s| s
+ мин| хв| min| min
+ км/ч| км/год| km/h| km/h
+Стоп горит только с ДХО. L1 и обратный курок — сразу.|Стоп горить лише з ДХВ. L1 і зворотний курок — одразу.|Brake light needs DRL on. L1 and reverse: at once.|El freno luce solo con diurnas. L1 y reversa: al instante.
+Аварийка сама: стоим без касаний N минут (0 — выкл).|Аварійка сама: стоїмо без дотиків N хвилин (0 — вимк).|Auto hazard: idle for N minutes (0 = off).|Emergencia auto: parado N minutos (0 = no).
+НАСТРОЙКИ|НАЛАШТУВАННЯ|SETTINGS|AJUSTES
+Езда|Їзда|Driving|Manejo
+Режимы|Режими|Modes|Modos
+Геймпад|Геймпад|Gamepad|Control
+Калибровка|Калібрування|Calibration|Calibración
+Экран|Екран|Screen|Pantalla
+Свет|Світло|Lights|Luces
+Сервис|Сервіс|Service|Servicio
+макс %d%%|макс %d%%|max %d%%|máx %d%%
+разгон %d.%d с|розгін %d.%d с|accel %d.%d s|acel. %d.%d s
+подъём, спуск|підйом, спуск|climb, desc.|subir, bajar
+SUPER, авто|SUPER, авто|SUPER, auto|SUPER, auto
+сила %d%%|сила %d%%|force %d%%|fuerza %d%%
+помощь %d%%|допом. %d%%|assist %d%%|ayuda %d%%
+заряд %d%%|заряд %d%%|charge %d%%|carga %d%%
+подключён|підключений|connected|conectado
+нет|немає|none|no hay
+кнопки|кнопки|buttons|botones
+колёса, руль|колеса, кермо|wheels, steer|ruedas, giro
+свет|світло|lights|luces
+Wi-Fi %s|Wi-Fi %s|Wi-Fi %s|Wi-Fi %s
+сон %d мин|сон %d хв|sleep %d min|sueño %d min
+без сна|без сну|no sleep|sin dormir
+яркость|яскравість|brightness|brillo
+задержки|затримки|delays|tiempos
+журнал|журнал|event log|historial
+обновление|оновлення|update|versión
+ЕЗДА|ЇЗДА|DRIVING|MANEJO
+Макс. скорость|Макс. швидкість|Top speed|Vel. máxima
+Разгон|Розгін|Acceleration|Aceleración
+Остановка|Зупинка|Stopping|Detención
+Старт моторов|Старт моторів|Motor start|Inicio motores
+газ до упора: %.1f км/ч за %.1f с · стоп за %.1f с|газ до упору: %.1f км/год за %.1f с · стоп за %.1f с|full throttle: %.1f km/h in %.1f s · stop in %.1f s|a fondo: %.1f km/h en %.1f s · para en %.1f s
+РЕЖИМЫ|РЕЖИМИ|MODES|MODOS
+Подъём|Підйом|Climb|Subida
+Спуск|Спуск|Descent|Bajada
+Авто|Авто|Auto|Auto
+↑ на геймпаде. Больше силы в горку, мягкий разгон.|↑ на геймпаді. Більше сили на гірку, м'який розгін.|↑ on the gamepad. More power uphill, soft start.|↑ en el control. Más fuerza en subida, arranque suave.
+Мощность|Потужність|Power|Potencia
+Сам выкл через|Сам вимк через|Auto off in|Se apaga en
+Мигать аварийкой|Блимати аварійкою|Flash hazard lights|Encender emergencia
+Мощность — потолок газа на подъёме (обычный тоже,|Потужність — межа газу на підйомі (звичайна теж є,|Power is the throttle limit uphill (the normal limit applies|Potencia: límite del acelerador en subida (el normal también
+если он выше). Повторное ↑ или СТОП — выключить.|якщо вона вища). Ще раз ↑ або СТОП — вимкнути.|if it is higher). Press ↑ again or STOP to exit.|vale si es mayor). Otra vez ↑ o STOP: apagar.
+↓ на геймпаде. Медленно вниз, отпустил газ — тормозит.|↓ на геймпаді. Повільно вниз, відпустив газ — гальмує.|↓ on the gamepad. Slow downhill, brakes when released.|↓ en el control. Baja lento, frena al soltar.
+Скорость|Швидкість|Speed|Velocidad
+Назад разгон|Назад розгін|Reverse accel.|Acel. reversa
+Держи ↑ 5 секунд. Полная сила, руль сразу на полную.|Тримай ↑ 5 секунд. Повна сила, кермо одразу на повну.|Hold ↑ for 5 seconds. Full power, full steering.|Mantén ↑ 5 segundos. Toda la fuerza y el volante.
+Помощь в повороте|Допомога в повороті|Turn assist|Ayuda al girar
+Только для папы! Выключается тем же ↑ 5 с или СТОПом.|Лише для тата! Вимикається тим самим ↑ 5 с або СТОПом.|Parents only! Exit with ↑ 5 s or STOP.|¡Solo para papás! Sal con ↑ 5 s o STOP.
+△ на геймпаде. Едет сам, курок — только вперёд или назад.|△ на геймпаді. Їде сам, курок — лише вперед або назад.|△ on the gamepad. Constant speed, trigger sets direction.|△ en el control. Velocidad fija, el gatillo da la dirección.
+РУЛЬ|КЕРМО|STEERING|VOLANTE
+Сила руля|Сила керма|Steering force|Fuerza volante
+Защита через|Захист через|Protect after|Proteger tras
+Сила в упоре|Сила в упорі|Hold force|Fuerza al tope
+Держишь руль в упор дольше %.1f с —|Тримаєш кермо в упор довше %.1f с —|Held at full lock for over %.1f s,|Al tope por más de %.1f s,
+сила падает до %d%%: мотор руля не греется.|сила падає до %d%%: мотор керма не гріється.|force drops to %d%% so the motor stays cool.|la fuerza baja a %d%%: el motor no se calienta.
+Помощь в повороте: внутреннее колесо|Допомога в повороті: внутрішнє колесо|Turn assist: the inner wheel gets|Ayuda al girar: la rueda interior
+слабее, машинка поворачивает круче.|слабше, машинка повертає крутіше.|less power, the car turns tighter.|va más lenta y el carro gira más.
+жду новый|чекаю новий|waiting for new|esperando uno nuevo
+не подключён|не підключений|not connected|no conectado
+заряд --|заряд --|charge --|carga --
+Привязать новый|Прив'язати новий|Pair a new one|Vincular nuevo
+Options — СТОП / СТАРТ|Options — СТОП / СТАРТ|Options: STOP / START|Options: STOP / START
+✕ — отпустить тормоз|✕ — відпустити гальмо|✕: release brake|✕: soltar freno
+↑ — подъём · 5 с — SUPER|↑ — підйом · 5 с — SUPER|↑: climb · 5 s: SUPER|↑: subida · 5 s: SUPER
+↓ — спуск|↓ — спуск|↓: descent|↓: bajada
+△ — автопилот|△ — автопілот|△: autopilot|△: piloto auto
+→ — ДХО|→ — ДХВ|→: DRL|→: diurnas
+← — аварийка · 1 с — выкл|← — аварійка · 1 с — вимк|←: hazard · 1 s: all off|←: emergencia · 1 s: todo off
+R1 — моргнуть дальним|R1 — блимнути дальнім|R1: flash high beam|R1: destello de altas
+L1 — резкий тормоз|L1 — різке гальмо|L1: hard brake|L1: freno fuerte
+L2 — тормоз / назад|L2 — гальмо / назад|L2: brake / reverse|L2: freno / reversa
+Новый геймпад: зажми «Привязать», потом Create + PS.|Новий геймпад: затисни «Прив'язати», потім Create + PS.|New gamepad: hold Pair, then Create + PS.|Control nuevo: mantén Vincular, luego Create + PS.
+ЭКРАН, ЗВУК, WI-FI|ЕКРАН, ЗВУК, WI-FI|SCREEN, SOUND, WI-FI|PANTALLA, SONIDO, WI-FI
+Wi-Fi и обновления|Wi-Fi та оновлення|Wi-Fi and updates|Wi-Fi y versiones
+Экран гаснет|Екран гасне|Screen off after|Apagar pantalla
+Сон машинки|Сон машинки|Car sleeps after|Dormir el carro
+Громкость|Гучність|Volume|Volumen
+Щелчки|Клацання|Click sounds|Sonido al tocar
+100% газа =|100% газу =|100% throttle =|100% acelerador =
+Касания|Дотики|Touch|Táctil
+Заставка|Заставка|Intro|Inicio
+Язык|Мова|Language|Idioma
+WI-FI И ОБНОВЛЕНИЯ|WI-FI ТА ОНОВЛЕННЯ|WI-FI AND UPDATES|WI-FI Y VERSIONES
+Wi-Fi BabyCar · после проверки|Wi-Fi BabyCar · після перевірки|BabyCar Wi-Fi · after the check|Wi-Fi BabyCar · tras revisar
+Wi-Fi BabyCar сейчас|Wi-Fi BabyCar зараз|BabyCar Wi-Fi now|Wi-Fi BabyCar ahora
+Включать сам при запуске|Вмикати сам при запуску|Turn on at start-up|Encender al arrancar
+Сколько раздавать|Скільки роздавати|Keep it on for|Dejarlo encendido
+Искать обновления при запуске|Шукати оновлення при запуску|Check for updates at start-up|Buscar versiones al arrancar
+Домашний Wi-Fi: %s|Домашній Wi-Fi: %s|Home Wi-Fi: %s|Wi-Fi de casa: %s
+Домашний Wi-Fi не вписан: сайт → Сервис|Домашній Wi-Fi не вписаний: сайт → Сервіс|No home Wi-Fi set: phone page → Service|Falta el Wi-Fi de casa: página → Servicio
+Проверяю…|Перевіряю…|Checking…|Revisando…
+Качаю · %d%%|Качаю · %d%%|Downloading · %d%%|Descargando · %d%%
+Прошлая проверка: %s|Минула перевірка: %s|Last check: %s|Última revisión: %s
+Машинка %s · дисплей %s|Машинка %s · дисплей %s|Car %s · display %s|Carro %s · pantalla %s
+Пароль BabyCar: %s · адрес 192.168.4.1|Пароль BabyCar: %s · адреса 192.168.4.1|BabyCar password: %s · open 192.168.4.1|Clave BabyCar: %s · abre 192.168.4.1
+Проверить|Перевірити|Check|Revisar
+Установить|Встановити|Install|Instalar
+Обновление|Оновлення|Update|Versión
+ЗАСТАВКА ПРИ ЗАПУСКЕ|ЗАСТАВКА ПРИ ЗАПУСКУ|START-UP ANIMATION|ANIMACIÓN DE INICIO
+Тапни — выберу и покажу|Торкнись — виберу і покажу|Tap to choose and preview|Toca para elegir y ver
+свет на машинке тоже заиграет|світло на машинці теж заграє|the car lights will play too|las luces del carro también
+свет на машинке — только когда она в СТОПе|світло на машинці — лише коли вона у СТОПі|car lights play only in STOP|las luces solo en STOP
+%s · %d.%d В|%s · %d.%d В|%s · %d.%d V|%s · %d.%d V
+СЕРВИС|СЕРВІС|SERVICE|SERVICIO
+Машинка|Машинка|Car|Carro
+Дисплей|Дисплей|Display|Pantalla
+Работает|Працює|Uptime|Encendido
+Сбоев|Збоїв|Crashes|Fallas
+%lu мин|%lu хв|%lu min|%lu min
+%.2f В|%.2f В|%.2f V|%.2f V
+ЖУРНАЛ (сохранён)|ЖУРНАЛ (збережений)|LOG (saved)|HISTORIAL (guardado)
+ЖУРНАЛ|ЖУРНАЛ|EVENT LOG|HISTORIAL
+пусто|порожньо|empty|vacío
+нет связи|немає зв'язку|offline|sin conexión
+Очистить журнал|Очистити журнал|Clear the log|Borrar historial
+КАЛИБРОВКА|КАЛІБРУВАННЯ|CALIBRATION|CALIBRACIÓN
+Колёса и руль|Колеса і кермо|Wheels, steering|Ruedas y volante
+6 проводов по очереди|6 дротів по черзі|6 wires one by one|6 cables uno a uno
+4 выхода, что мигает|4 виходи, що блимає|4 outputs, what blinks|4 salidas, cuál destella
+Подними машинку: колёса не должны|Підніми машинку: колеса не повинні|Lift the car: the wheels must not|Levanta el carro: las ruedas no deben
+касаться пола. Машинка встанет в СТОП.|торкатися підлоги. Стане у СТОП.|touch the floor. The car goes to STOP.|tocar el piso. El carro queda en STOP.
+Провода можно перепутать как угодно — запомнит.|Дроти можна переплутати як завгодно — запам'ятає.|Wires can go in any order, it learns them.|Los cables van en cualquier orden: los aprende.
+руль вправо|кермо вправо|steer right|volante der.
+руль влево|кермо вліво|steer left|volante izq.
+левое вперёд|ліве вперед|left forward|izq. adelante
+левое назад|ліве назад|left back|izq. atrás
+правое вперёд|праве вперед|right forward|der. adelante
+правое назад|праве назад|right back|der. atrás
+ничего|нічого|nothing|nada
+КОЛЁСА И РУЛЬ|КОЛЕСА І КЕРМО|WHEELS, STEERING|RUEDAS Y VOLANTE
+не сохранено|не збережено|not saved|sin guardar
+записано|записано|saved|guardado
+ПЕРЕД|ПЕРЕД|FRONT|FRENTE
+руль|кермо|steer|volante
+Л|Л|L|I
+П|П|R|D
+Тапни колесо|Торкнись колеса|Tap a wheel or|Toca una rueda
+или руль на схеме|або керма на схемі|the steering|o el volante
+Левое|Ліве|Left|Izquierda
+Правое|Праве|Right|Derecha
+▶ Проверить|▶ Перевірити|▶ Test|▶ Probar
+Заново всё|Усе заново|Start over|Desde cero
+Сохранить|Зберегти|Save|Guardar
+сохранено|збережено|saved|guardado
+Подними машинку!|Підніми машинку!|Lift the car!|¡Levanta el carro!
+Колёса не должны касаться пола.|Колеса не повинні торкатися підлоги.|The wheels must not touch the floor.|Las ruedas no deben tocar el piso.
+Каждый из 6 проводов покрутится 1.5 с,|Кожен із 6 дротів покрутиться 1.5 с,|Each of the 6 wires runs for 1.5 s,|Cada uno de los 6 cables gira 1.5 s,
+тапнешь на схеме, что крутилось и куда.|торкнешся на схемі, що крутилося і куди.|then tap what moved and which way.|luego toca qué se movió y hacia dónde.
+Машинка встанет в СТОП.|Машинка стане у СТОП.|The car goes to STOP.|El carro queda en STOP.
+Начать|Почати|Start|Empezar
+провод %d из 6|дріт %d із 6|wire %d of 6|cable %d de 6
+готово|готово|done|listo
+крутится…|крутиться…|spinning…|girando…
+— крутился 1.5 с|— крутився 1.5 с|— ran for 1.5 s|— giró 1.5 s
+Что крутилось?|Що крутилося?|What moved?|¿Qué se movió?
+Руль — куда?|Кермо — куди?|Steering: where?|Volante: ¿dónde?
+Левое — куда?|Ліве — куди?|Left: which way?|Izquierda: ¿cómo?
+Правое — куда?|Праве — куди?|Right: which way?|Derecha: ¿cómo?
+тапни колесо на схеме|торкнись колеса на схемі|tap it on the picture|tócalo en el dibujo
+Ничего не крутилось|Нічого не крутилося|Nothing moved|No se movió nada
+Ещё раз|Ще раз|Again|Otra vez
+‹ Назад|‹ Назад|‹ Back|‹ Atrás
+Заново|Заново|Restart|De nuevo
+ДХО спереди|ДХВ спереду|Front DRL|Diurnas
+Габарит сзади|Габарит ззаду|Tail lights|Luces de cola
+выход %d из 4|вихід %d із 4|output %d of 4|salida %d de 4
+КАЛИБРОВКА СВЕТА|КАЛІБРУВАННЯ СВІТЛА|LIGHT CALIBRATION|CALIBRAR LUCES
+Мигает выход %d (%s)|Блимає вихід %d (%s)|Output %d (%s) is blinking|Destella la salida %d (%s)
+Что мигает на машинке?|Що блимає на машинці?|What blinks on the car?|¿Qué destella en el carro?
+Мигнуть ещё|Блимнути ще|Blink again|Otra vez
+Выход %d (%s) → %s|Вихід %d (%s) → %s|Output %d (%s) → %s|Salida %d (%s) → %s
+качаю из интернета…|качаю з інтернету…|downloading…|descargando…
+нет карты памяти|немає карти пам'яті|no SD card|sin tarjeta SD
+на карте нет %s|на карті немає %s|no %s on the card|falta %s en la SD
+На карте: %s%s|На карті: %s%s|On the card: %s%s|En la SD: %s%s
+ — новее| — новіша|, newer|, más nueva
+SD: %s  %u КБ|SD: %s  %u КБ|SD: %s  %u KB|SD: %s  %u KB
+Не открыть файл|Не відкрити файл|Cannot open the file|No se abre el archivo
+Проверяю файл…|Перевіряю файл…|Checking the file…|Revisando archivo…
+Заливаю в машинку…|Заливаю в машинку…|Sending to the car…|Enviando al carro…
+Записываю…|Записую…|Writing…|Grabando…
+Ошибка: %s|Помилка: %s|Error: %s|Error: %s
+Сейчас: %s|Зараз: %s|Now: %s|Actual: %s
+телефон: %s · %s · 192.168.4.1|телефон: %s · %s · 192.168.4.1|phone: %s · %s · 192.168.4.1|teléfono: %s · %s · 192.168.4.1
+Машинка в СТОПе — можно|Машинка у СТОПі — можна|The car is in STOP, ready|Carro en STOP: se puede
+ОШИБКА: |ПОМИЛКА: |ERROR: |ERROR:
+ Ничего не записал| Нічого не записав| Nothing was written| No se grabó nada
+Готово|Готово|Done|Listo
+Уже стоит|Вже стоїть|Installed|Ya instalada
+Обновить|Оновити|Update|Instalar
+Нельзя|Не можна|Not now|No se puede
+Не выключай!|Не вимикай!|Do not turn off!|¡No lo apagues!
+зажигание|запалювання|ignition|encendido
+кручу…|кручу…|cranking…|arrancando…
+ЗАВЕЛАСЬ!|ЗАВЕЛАСЯ!|IT'S ALIVE!|¡PRENDIÓ!
+приготовились|приготувалися|get ready|prepárate
+ПОЕХАЛИ!|ПОЇХАЛИ!|LET'S GO!|¡VAMOS!
+проверка света: ДХО|перевірка світла: ДХВ|light check: DRL|prueba de luces: diurnas
+проверка света: поворотники|перевірка світла: поворотники|light check: signals|prueba de luces: intermitentes
+проверка света: габарит|перевірка світла: габарит|light check: tail|prueba de luces: cola
+проверка света: дальний|перевірка світла: дальнє|light check: high beam|prueba de luces: altas
+всё вместе|усе разом|all together|todas juntas
+запуск…|запуск…|starting…|arrancando…
+бужу машинку…|буджу машинку…|waking the car…|despertando el carro…
+тапни — пропустить|торкнись — пропустити|tap to skip|toca para saltar
+держи 2 секунды · экран погаснет через %ld с|тримай 2 секунди · екран згасне через %ld с|hold for 2 seconds · screen off in %ld s|mantén 2 segundos · se apaga en %ld s
+смотрю, работает ли машинка…|дивлюсь, чи працює машинка…|looking for the car…|buscando el carro…
+ДЕМО|ДЕМО|DEMO|DEMO
+ЗАРЯДКУ СНЯЛИ|ЗАРЯДКУ ЗНЯЛИ|CHARGER REMOVED|CARGADOR QUITADO
+АКБ ЗАРЯЖЕН|АКБ ЗАРЯДЖЕНО|BATTERY FULL|BATERÍA LLENA
+ЗАРЯЖАЕТСЯ|ЗАРЯДЖАЄТЬСЯ|CHARGING|CARGANDO
+В|В|V|V
+идёт %lu ч %02lu мин|йде %lu год %02lu хв|%lu h %02lu min so far|lleva %lu h %02lu min
+идёт %lu мин|йде %lu хв|%lu min so far|lleva %lu min
+СНЯЛ ЗАРЯДКУ|ЗНЯВ ЗАРЯДКУ|I UNPLUGGED IT|YA LO DESCONECTÉ
+Выкл · %s|Вимк · %s|Off · %s|Off · %s
+Журнал|Журнал|Event log|Historial
+Убери палец с экрана|Прибери палець з екрана|Lift your finger|Quita el dedo
+Ткни в крестик (лучше стилусом)|Торкнись хрестика (краще стилусом)|Tap the cross (stylus is best)|Toca la cruz (mejor con lápiz)
+Касания откалиброваны|Дотики відкалібровано|Touch calibrated|Táctil calibrado
+Выключаю всё|Вимикаю все|Turning everything off|Apagando todo
+Машинка не ответила|Машинка не відповіла|No answer from the car|El carro no respondió
+СТОП…|СТОП…|STOP…|STOP…
+Перезапуск…|Перезапуск…|Restarting…|Reiniciando…
+Впиши домашний Wi-Fi: сайт → Сервис|Впиши домашній Wi-Fi: сайт → Сервіс|Set home Wi-Fi: phone page → Service|Pon el Wi-Fi de casa: página → Servicio
+Спрошу, когда заведёшь снова|Спитаю, коли заведеш знову|I will ask at the next start|Preguntaré al próximo arranque
+Запомнил. Покажу при запуске|Запам'ятав. Покажу при запуску|Saved. You will see it at start-up|Guardado. Lo verás al arrancar
+Жду новый геймпад: Create + PS|Чекаю новий геймпад: Create + PS|Waiting: hold Create + PS|Esperando: Create + PS
+Журнал очищен|Журнал очищено|Log cleared|Historial borrado
+Проверю обновления и включу|Перевірю оновлення і ввімкну|Will turn on after the check|Lo enciendo tras revisar
+Wi-Fi не включу|Wi-Fi не вмикатиму|Wi-Fi stays off|Wi-Fi queda apagado
+Wi-Fi выключен|Wi-Fi вимкнено|Wi-Fi is off|Wi-Fi apagado
+%s · пароль %s|%s · пароль %s|%s · password %s|%s · clave %s
+ДЕМО: машинки нет, ничего не сохранится|ДЕМО: машинки немає, нічого не збережеться|DEMO: no car, nothing is saved|DEMO: sin carro, nada se guarda
+Не сохранилось: нет связи|Не збереглося: немає зв'язку|Not saved: no connection|No se guardó: sin conexión
+СТОП не дошёл: нет связи|СТОП не дійшов: немає зв'язку|STOP not delivered: no link|STOP no llegó: sin conexión
+Машинка обновлена: %s|Машинку оновлено: %s|Car updated: %s|Carro actualizado: %s
+Сохраняю прошивку на карту…|Зберігаю прошивку на карту…|Saving firmware to the card…|Guardando en la tarjeta…
+Прошивка машинки на карте|Прошивка машинки на карті|Car firmware is on the card|Firmware del carro en la SD
+Не сохранилось на карту|Не збереглося на карту|Not saved to the card|No se guardó en la SD
+Загрузка прервалась|Завантаження перервалося|Upload interrupted|Carga interrumpida
+Обновление с телефона…|Оновлення з телефону…|Updating from the phone…|Actualizando desde el teléfono…
+АКБ разряжен — скоро сон|АКБ розряджено — скоро сон|Battery low, going to sleep|Batería baja: a dormir pronto
+
+О проекте|About
+О ПРОЕКТЕ|ABOUT
+Сделал matviipng|Made by matviipng
+Проект открытый, GPL-3.0|Open source, GPL-3.0
+Автора не убирать|Keep the author's name
+Пройти настройку заново|Run the setup again
+Сбросить всё, как новая (держи)|Erase everything (hold)
+Сбрасываю всё…|Erasing everything…
+Готово. Перезапуск…|Done. Restarting…
+Машинка не ответила: сброшен только дисплей|No answer from the car: only the display was reset
+Выбери язык|Choose a language
+Телефон и имя|Phone and name
+Всё готово|All set
+шаг %d из %d|step %d of %d
+Включить Wi-Fi|Turn Wi-Fi on
+Телефон подключён ✓|Phone connected ✓
+Наведи камеру|Point your phone
+Теперь этот код:|Now this code:
+телефона на код|camera at the code
+пароль: %s|password: %s
+Там впиши имя ребёнка|Then enter the child's
+и домашний Wi-Fi|name and home Wi-Fi
+Wi-Fi пока нет|no home Wi-Fi yet
+Проверь питание и провод к дисплею|Check the power and the display cable
+Геймпад подключён ✓|Gamepad connected ✓
+Зажми на геймпаде|On the gamepad hold
+и держи, пока он не замигает|until it starts flashing
+Нужен DualSense от PS5|You need a PS5 DualSense
+Привязать|Pair
+Потом можно: Настройки → Геймпад|Later: Settings → Gamepad
+Смотри на машинку|Watch the car
+Лампы мигнут по очереди, ответишь — какая.|Lamps blink one by one, you say which.
+Пройти ещё раз|Do it again
+Сохранено ✓|Saved ✓
+Потом можно: Настройки → Калибровка|Later: Settings → Calibration
+Не опускай машинку, сначала проверь:|Keep the car lifted and check first:
+1. Options на геймпаде останавливает колёса|1. Options on the gamepad stops the wheels
+2. Выключи геймпад на ходу — колёса встали|2. Switch the gamepad off while driving: it stops
+Ребёнка сажать только после этого.|Only then put the child in.
+Поехали|Let's go
+Дальше|Next
+Пропустить|Skip
+
+ТЕЛЕФОН|PHONE
+Управлять с телефона, без геймпада|Drive from the phone, no gamepad
+Сайт → «Поехали с телефона»|Phone page → Drive from the phone
+Держи телефон боком: слева руль, справа газ.|Hold the phone sideways: steer left, throttle right.
+Пропал Wi-Fi — машинка сама тормозит.|If Wi-Fi drops, the car brakes by itself.
+
+Где настраивать?|Where to set up?
+Продолжить на дисплее|Continue here
+Продолжить на телефоне|Continue on the phone
+Продолжить здесь|Continue here
+Можно начать здесь, а закончить там|You can start here and finish there
+1. Наведи камеру на код|1. Point your camera
+и подключись к Wi-Fi|at the code, join Wi-Fi
+Сеть: %s|Network: %s
+2. Код сменится — наведи|2. The code changes: scan
+ещё раз, откроется сайт|it again to open the page
+или набери 192.168.4.1|or open 192.168.4.1
+3. Дальше всё в телефоне|3. Continue on the phone
+Имя ребёнка|Child's name
+ИМЯ РЕБЁНКА|CHILD'S NAME
+ПАРОЛЬ WI-FI|WI-FI PASSWORD
+ДОМАШНИЙ WI-FI|HOME WI-FI
+Домашний Wi-Fi|Home Wi-Fi
+Имя будет на экране при запуске|Shown on the screen at start-up
+Ввести имя|Enter a name
+Изменить|Change
+Выбрать|Choose
+Выбрать сеть|Choose a network
+По нему машинка сама качает обновления|The car uses it to download updates
+пока не выбран|not chosen yet
+до 10 букв|up to 10 letters
+нет пароля — просто «Готово»|no password? just press Done
+пробел|space
+Впиши хотя бы одну букву|Enter at least one letter
+Пароль Wi-Fi — от 8 знаков|At least 8 characters
+Запомнил домашний Wi-Fi|Home Wi-Fi saved
+Подожди, качаю обновление…|Wait, downloading an update…
+Ищу сети…|Looking for networks…
+Сетей не нашёл|No networks found
+Нужен Wi-Fi 2.4 ГГц|2.4 GHz Wi-Fi is needed
+Искать снова|Search again
+Ещё сети|More networks
+Имя|Name
+Домашний Wi-Fi не выбран|Home Wi-Fi not chosen
+Сначала выбери домашний Wi-Fi|Choose home Wi-Fi first
+
+Скачаю и поставлю, это пара минут.|Download and install, takes a few minutes.
+Подключаюсь к интернету…|Connecting to the internet…
+Качаю из интернета…|Downloading…
+В интернете: %s|Online: %s
+Сеть машинки: %s · %s|Car network: %s · %s
+ИМЯ СЕТИ МАШИНКИ|CAR NETWORK NAME
+латиница и цифры|letters and digits
+Впиши имя сети|Enter a network name
+Пароль: 8–32 знака без пробелов|Password: 8 to 32, no spaces
+Сеть изменена. Подключи телефон заново|Network changed. Reconnect the phone
+
+Обновление отложено|Update saved for later
+
+Машинка на зарядке|The car is charging
+Машинка спит: разбужу, обновлю и заглушу|The car is asleep: will wake, update, switch off
+Обновлено. Машинка снова спит|Updated. The car is asleep again
+
+[web]
+связь…|зв'язок…|connecting…|conectando…
+на связи|на зв'язку|online|conectado
+нет связи|немає зв'язку|offline|sin conexión
+Нет связи|Немає зв'язку|No connection|Sin conexión
+Нет связи с машинкой|Немає зв'язку з машинкою|No connection to the car|Sin conexión con el carro
+Нет связи с дисплеем|Немає зв'язку з дисплеєм|No connection to the display|Sin conexión con la pantalla
+Дисплей не отвечает|Дисплей не відповідає|The display does not answer|La pantalla no responde
+КМ/Ч · РАСЧЁТ|КМ/ГОД · РОЗРАХУНОК|KM/H · ESTIMATE|KM/H · ESTIMADO
+Левое|Ліве|Left|Izquierda
+Правое|Праве|Right|Derecha
+ПОДЪЁМ|ПІДЙОМ|CLIMB|SUBIDA
+СПУСК|СПУСК|DESCENT|BAJADA
+{} на геймпаде — выкл|{} на геймпаді — вимк|{} on the gamepad to exit|{} en el control para salir
+Колёса на тормозе · ОТПУСТИТЬ (катать руками)|Колеса на гальмі · ВІДПУСТИТИ (котити руками)|Wheels are braked · RELEASE (to push by hand)|Ruedas frenadas · SOLTAR (para empujar)
+Машинка|Машинка|Car|Carro
+ДХО|ДХВ|DRL|Diurnas
+Аварийка|Аварійка|Hazard|Emergencia
+Всё выкл|Усе вимк|All off|Apagar todo
+Дальний|Дальнє|High beam|Altas
+АКБ|АКБ|Battery|Batería
+нет делителя|немає дільника|no voltage divider|sin divisor
+Геймпад|Геймпад|Gamepad|Control
+нет|немає|none|no
+Заставка при запуске|Заставка при запуску|Start-up animation|Animación de inicio
+Тапни — выберу и сразу покажу на дисплее. Машинка в СТОПе — заиграет и светом|Торкнись — виберу й одразу покажу на дисплеї. Машинка у СТОПі — заграє і світлом|Tap to choose and preview on the display. In STOP the car lights play too|Toca para elegir y verla en la pantalla. En STOP también se encienden las luces
+Скорость|Швидкість|Speed|Velocidad
+Макс. скорость|Макс. швидкість|Top speed|Velocidad máxima
+Предел R2 при обычной езде|Межа R2 при звичайній їзді|R2 limit in normal driving|Límite de R2 en manejo normal
+Автопилот|Автопілот|Autopilot|Piloto automático
+Постоянная скорость, как ни жми R2|Постійна швидкість, як не тисни R2|Constant speed, however hard you press R2|Velocidad fija, sin importar cuánto oprimas R2
+Задний ход|Задній хід|Reverse|Reversa
+От скорости вперёд. На горке (↑/↓) не урезается|Від швидкості вперед. На гірці (↑/↓) не урізається|Share of forward speed. Not reduced on hills (↑/↓)|Parte de la velocidad adelante. En subidas (↑/↓) no se reduce
+Плавность|Плавність|Smoothness|Suavidad
+Разгон|Розгін|Acceleration|Aceleración
+с|с|s|s
+мин|хв|min|min
+Секунд до макс. скорости. Больше — мягче. Назад — в 1.5 раза дольше|Секунд до макс. швидкості. Більше — м'якше. Назад — у 1.5 раза довше|Seconds to top speed. More is softer. Reverse takes 1.5 times longer|Segundos hasta la velocidad máxima. Más es más suave. En reversa tarda 1.5 veces más
+Старт моторов|Старт моторів|Motor start|Inicio de motores
+Ниже этого колёса не крутятся. Входит плавно, без рывка|Нижче цього колеса не крутяться. Входить плавно, без ривка|Below this the wheels do not turn. Blends in smoothly|Por debajo las ruedas no giran. Entra suave, sin tirón
+Остановка, когда отпустил газ|Зупинка, коли відпустив газ|Stopping after you release the throttle|Detención al soltar el acelerador
+L2 на ходу вперёд — тормоз быстрее|L2 на ходу вперед — гальмо швидше|L2 while moving forward brakes faster|L2 en marcha frena más rápido
+Сила руля|Сила керма|Steering force|Fuerza del volante
+Помощь в повороте|Допомога в повороті|Turn assist|Ayuda al girar
+Внутреннее колесо слабее, внешнее чуть сильнее. 0 — выкл|Внутрішнє колесо слабше, зовнішнє трохи сильніше. 0 — вимк|Inner wheel slower, outer a bit faster. 0 = off|Rueda interior más lenta, exterior un poco más rápida. 0 = no
+Защита руля: через|Захист керма: через|Steering protection after|Protección del volante tras
+Чуть больше, чем руль идёт от края до края|Трохи більше, ніж кермо йде від краю до краю|Slightly longer than full lock to lock|Un poco más que de tope a tope
+Защита руля: сила в упоре|Захист керма: сила в упорі|Steering force at full lock|Fuerza del volante al tope
+Мотор руля не греется в упоре|Мотор керма не гріється в упорі|Keeps the steering motor cool|Así no se calienta el motor
+Свет|Світло|Lights|Luces
+ДХО (ленты спереди)|ДХВ (стрічки спереду)|DRL (front strips)|Diurnas (tiras delanteras)
+Дальний (лампы спереди)|Дальнє (лампи спереду)|High beam (front lamps)|Altas (focos delanteros)
+Поворотники / аварийка|Поворотники / аварійка|Turn signals / hazard|Intermitentes / emergencia
+Габарит сзади|Габарит ззаду|Tail lights|Luces de cola
+Задние: тормоз / стоим|Задні: гальмо / стоїмо|Rear: braking / stopped|Traseras: frenando / parado
+Задние с дальним|Задні з дальнім|Rear with high beam|Traseras con altas
+С дальним и тормозом — 100%|З дальнім і гальмом — 100%|100% with high beam and brake|100% con altas y freno
+Аварийка сама, если стоим|Аварійка сама, якщо стоїмо|Auto hazard when parked|Emergencia automática parado
+0 — выкл. Тронул геймпад — гаснет через 5 с, ← — сразу|0 — вимк. Торкнувся геймпада — гасне через 5 с, ← — одразу|0 = off. Touch the gamepad: off in 5 s, ← at once|0 = no. Toca el control: se apaga en 5 s, ← al instante
+Стоп ярче через|Стоп яскравіше через|Brake light on after|Luz de freno tras
+после остановки. L1 и обратный курок — сразу. Стоп горит только с ДХО|після зупинки. L1 і зворотний курок — одразу. Стоп горить лише з ДХВ|after stopping. L1 and reverse: at once. Works only with DRL on|de parar. L1 y reversa: al instante. Solo con diurnas encendidas
+Стоп тусклее через|Стоп тьмяніше через|Brake light off after|Freno se apaga tras
+после того как тронулся. 0 — сразу|після того як рушив. 0 — одразу|after moving off. 0 = at once|de arrancar. 0 = al instante
+Подними машинку: колёса не должны касаться пола! Машинка в СТОПе.|Підніми машинку: колеса не повинні торкатися підлоги! Машинка у СТОПі.|Lift the car: the wheels must not touch the floor! The car must be in STOP.|Levanta el carro: ¡las ruedas no deben tocar el piso! El carro en STOP.
+Проверка колёс|Перевірка коліс|Wheel test|Prueba de ruedas
+← Левое|← Ліве|← Left|← Izquierda
+Правое →|Праве →|Right →|Derecha →
+Зажми — колесо крутится вперёд, пока держишь|Затисни — колесо крутиться вперед, поки тримаєш|Hold: the wheel spins forward while you hold|Mantén oprimido: la rueda gira adelante
+Стоп. Зажми — колесо крутится, пока держишь|Стоп. Затисни — колесо крутиться, поки тримаєш|Stopped. Hold to spin the wheel|Parado. Mantén oprimido para girar la rueda
+⟳ Крутится ЛЕВОЕ колесо — ВПЕРЁД|⟳ Крутиться ЛІВЕ колесо — ВПЕРЕД|⟳ LEFT wheel spinning FORWARD|⟳ Gira la rueda IZQUIERDA ADELANTE
+⟳ Крутится ПРАВОЕ колесо — ВПЕРЁД|⟳ Крутиться ПРАВЕ колесо — ВПЕРЕД|⟳ RIGHT wheel spinning FORWARD|⟳ Gira la rueda DERECHA ADELANTE
+Колёса и руль|Колеса і кермо|Wheels and steering|Ruedas y volante
+Тапни, что проверить или исправить. «Проверить» крутит 1.5 с.|Торкнись, що перевірити або виправити. «Перевірити» крутить 1.5 с.|Tap what to test or fix. Test runs for 1.5 s.|Toca lo que quieras probar o corregir. Probar gira 1.5 s.
+СОХРАНИТЬ|ЗБЕРЕГТИ|SAVE|GUARDAR
+СОХРАНИТЬ (отвечено {} из {})|ЗБЕРЕГТИ (відповідей {} із {})|SAVE ({} of {} answered)|GUARDAR ({} de {} respuestas)
+Пройти заново все 6 проводов|Пройти заново всі 6 дротів|Redo all 6 wires|Repetir los 6 cables
+Первая калибровка: подними машинку, колёса не должны касаться пола.|Перше калібрування: підніми машинку, колеса не повинні торкатися підлоги.|First calibration: lift the car, the wheels must not touch the floor.|Primera calibración: levanta el carro, las ruedas no deben tocar el piso.
+Жми «Крутить» — крутится только этот провод, 1.5 с. Сразу жми ответ.|Тисни «Крутити» — крутиться лише цей дріт, 1.5 с. Одразу тисни відповідь.|Press Spin: only this wire runs, 1.5 s. Then press the answer.|Oprime Girar: solo gira este cable, 1.5 s. Luego oprime la respuesta.
+← К тому, что записано|← До того, що записано|← Back to the saved map|← A lo guardado
+Свет — по одному выходу|Світло — по одному виходу|Lights, one output at a time|Luces, una salida a la vez
+«Мигнуть» — мигает только этот выход, 4 с. Жми, что мигает.|«Блимнути» — блимає лише цей вихід, 4 с. Тисни, що блимає.|Blink: only this output blinks, 4 s. Press what blinks.|Destellar: solo esta salida, 4 s. Oprime lo que destella.
+Провод {}|Дріт {}|Wire {}|Cable {}
+Крутить {}|Крутити {}|Spin {}|Girar {}
+Сейчас записано: {}|Зараз записано: {}|Saved now: {}|Guardado: {}
+вперёд — {}|вперед — {}|forward: {}|adelante: {}
+назад — {}|назад — {}|back: {}|atrás: {}
+вправо — {}|вправо — {}|right: {}|derecha: {}
+влево — {}|вліво — {}|left: {}|izquierda: {}
+Проверить|Перевірити|Test|Probar
+Сохранено|Збережено|Saved|Guardado
+Сохранено ✓|Збережено ✓|Saved ✓|Guardado ✓
+Ошибка|Помилка|Error|Error
+Пройти все 6 проводов заново? Подними машинку.|Пройти всі 6 дротів заново? Підніми машинку.|Redo all 6 wires? Lift the car first.|¿Repetir los 6 cables? Levanta el carro.
+Выход 1 — D23|Вихід 1 — D23|Output 1: D23|Salida 1: D23
+Выход 2 — D19|Вихід 2 — D19|Output 2: D19|Salida 2: D19
+Выход 3 — D21|Вихід 3 — D21|Output 3: D21|Salida 3: D21
+Выход 4 — D22|Вихід 4 — D22|Output 4: D22|Salida 4: D22
+Габарит / стоп сзади|Габарит / стоп ззаду|Tail / brake, rear|Cola / freno atrás
+Дальний (2 лампы спереди)|Дальнє (2 лампи спереду)|High beam (2 front lamps)|Altas (2 focos delanteros)
+Ничего не горит|Нічого не горить|Nothing lights up|No enciende nada
+Мигнуть|Блимнути|Blink|Destellar
+Мигает…|Блимає…|Blinking…|Destellando…
+Состояние|Стан|Status|Estado
+Загрузка…|Завантаження…|Loading…|Cargando…
+Журнал — что случилось|Журнал — що сталося|Event log|Historial
+Обновить|Оновити|Refresh|Actualizar
+Очистить|Очистити|Clear|Borrar
+Провода от ESP|Дроти від ESP|Wires from the ESP|Cables del ESP
+Проверить ещё раз|Перевірити ще раз|Check again|Revisar otra vez
+Каждый провод мотора — 1.5 с|Кожен дріт мотора — 1.5 с|Each motor wire, 1.5 s|Cada cable de motor, 1.5 s
+Моторы по ролям — 1.5 с|Мотори за ролями — 1.5 с|Motors by role, 1.5 s|Motores por función, 1.5 s
+Выходы света — горит 1 с, потом мигает|Виходи світла — горить 1 с, потім блимає|Light outputs: on for 1 s, then blinks|Salidas de luz: 1 s fija, luego destella
+Для мультиметра|Для мультиметра|For a multimeter|Para multímetro
+EN = 3.3 В, 30 с|EN = 3.3 В, 30 с|EN = 3.3 V, 30 s|EN = 3.3 V, 30 s
+Выключить|Вимкнути|Turn off|Apagar
+Газ вперёд|Газ вперед|Forward|Acelerar
+Назад. На ходу вперёд — тормоз: глубже курок — сильнее|Назад. На ходу вперед — гальмо: глибше курок — сильніше|Reverse. While moving forward it brakes: deeper is stronger|Reversa. En marcha frena: más a fondo, más fuerte
+L-стик|L-стік|L stick|Palanca izq.
+Резкий тормоз в любую сторону (без СТОПа)|Різке гальмо в будь-який бік (без СТОПа)|Hard brake in any direction (no STOP)|Freno fuerte en cualquier dirección (sin STOP)
+СТОП → СТАРТ. Из режима → обычный СТАРТ. В СТАРТе → СТОП|СТОП → СТАРТ. З режиму → звичайний СТАРТ. У СТАРТі → СТОП|STOP → START. In a mode → normal START. In START → STOP|STOP → START. En un modo → START normal. En START → STOP
+Свободна|Вільна|Not used|Sin uso
+В СТОПе — отпустить тормоз колёс|У СТОПі — відпустити гальмо коліс|In STOP: release the wheel brake|En STOP: soltar el freno
+ПОДЪЁМ: мощность ×2, мигает красным, 30 с|ПІДЙОМ: потужність ×2, блимає червоним, 30 с|CLIMB: double power, red blinking, 30 s|SUBIDA: doble fuerza, destella rojo, 30 s
+СПУСК: тихо и плавно, мигает зелёным, 90 с|СПУСК: тихо і плавно, блимає зеленим, 90 с|DESCENT: slow and smooth, green blinking, 90 s|BAJADA: lento y suave, destella verde, 90 s
+↑ 5 с|↑ 5 с|↑ 5 s|↑ 5 s
+SUPER SPEED — только пустая машинка!|SUPER SPEED — лише порожня машинка!|SUPER SPEED: empty car only!|SUPER SPEED: ¡solo con el carro vacío!
+Моргнуть дальним. Держать 2 с — дальний вкл/выкл|Блимнути дальнім. Тримати 2 с — дальнє увімк/вимк|Flash the high beam. Hold 2 s to toggle it|Destello de altas. Mantén 2 s: encender/apagar
+ДХО вкл / выкл (на СТАРТе включается само)|ДХВ увімк / вимк (на СТАРТі вмикається само)|DRL on / off (turns on by itself at START)|Diurnas sí / no (en START se encienden solas)
+Аварийка вкл / выкл. Держать 1 с — весь свет выкл|Аварійка увімк / вимк. Тримати 1 с — усе світло вимк|Hazard on / off. Hold 1 s: all lights off|Emergencia sí / no. Mantén 1 s: apagar todo
+□ 2 с|□ 2 с|□ 2 s|□ 2 s
+Wi-Fi вкл / выкл|Wi-Fi увімк / вимк|Wi-Fi on / off|Wi-Fi sí / no
+Сама|Сама|Auto|Auto
+Стоишь 5 мин (в Настройках) — аварийка. Тронул геймпад — гаснет через 5 с, ← — сразу|Стоїш 5 хв (в Опціях) — аварійка. Торкнувся геймпада — гасне через 5 с, ← — одразу|Parked for 5 min (see Settings): hazard lights. Touch the gamepad: off in 5 s, ← at once|Parado 5 min (en Ajustes): emergencia. Toca el control: se apaga en 5 s, ← al instante
+Привязать новый геймпад|Прив'язати новий геймпад|Pair a new gamepad|Vincular otro control
+Выключить Wi-Fi|Вимкнути Wi-Fi|Turn Wi-Fi off|Apagar Wi-Fi
+Прошивка|Прошивка|Firmware|Firmware
+⬆ Обновить прошивку|⬆ Оновити прошивку|⬆ Update firmware|⬆ Actualizar firmware
+Автообновление|Автооновлення|Automatic updates|Actualización automática
+Впиши домашний Wi-Fi (2.4 ГГц). Завёл машинку — дисплей сам проверит, скачает новое и спросит «Обновить?»|Впиши домашній Wi-Fi (2.4 ГГц). Завів машинку — дисплей сам перевірить, завантажить нове і спитає «Оновити?»|Enter your home Wi-Fi (2.4 GHz). When the car starts, the display checks, downloads the new version and asks before installing|Pon tu Wi-Fi de casa (2.4 GHz). Al arrancar, la pantalla revisa, descarga lo nuevo y pregunta antes de instalar
+Искать обновления при запуске|Шукати оновлення при запуску|Check for updates at start-up|Buscar versiones al arrancar
+Раздавать Wi-Fi при запуске|Роздавати Wi-Fi при запуску|Turn on car Wi-Fi at start-up|Encender el Wi-Fi del carro al arrancar
+Сколько раздавать|Скільки роздавати|Keep it on for|Dejarlo encendido
+Домашний Wi-Fi|Домашній Wi-Fi|Home Wi-Fi|Wi-Fi de casa
+Пароль от домашнего Wi-Fi|Пароль від домашнього Wi-Fi|Home Wi-Fi password|Clave del Wi-Fi de casa
+Запомнить|Запам'ятати|Save|Guardar
+Проверить обновление сейчас|Перевірити оновлення зараз|Check for updates now|Buscar versión ahora
+Имя и пароль|Ім'я та пароль|Name and password|Nombre y clave
+Имя ребёнка на экране: до|Ім'я дитини на екрані: до|Child's name on the screen: up to|Nombre en la pantalla: hasta
+знаков — буквы, цифры, пробел, дефис|знаків — літери, цифри, пробіл, дефіс|characters: letters, digits, space, hyphen|caracteres: letras, números, espacio, guion
+Имя на экране|Ім'я на екрані|Name on the screen|Nombre en la pantalla
+Показать на экране|Показати на екрані|Show on the screen|Mostrar en la pantalla
+Новый пароль для сети BabyCar: от 8 знаков, латиница и цифры|Новий пароль для мережі BabyCar: від 8 знаків, латиниця і цифри|New password for the BabyCar network: at least 8 letters or digits|Clave nueva para la red BabyCar: mínimo 8 letras o números
+Новый пароль сети BabyCar|Новий пароль мережі BabyCar|New BabyCar network password|Clave nueva de la red BabyCar
+Поменять пароль Wi-Fi|Змінити пароль Wi-Fi|Change the Wi-Fi password|Cambiar la clave del Wi-Fi
+Дисплей|Дисплей|Display|Pantalla
+Язык|Мова|Language|Idioma
+✛ Калибровка касаний (крестики на дисплее)|✛ Калібрування дотиків (хрестики на дисплеї)|✛ Touch calibration (crosses on the display)|✛ Calibrar táctil (cruces en la pantalla)
+⟳ Перезапустить дисплей|⟳ Перезапустити дисплей|⟳ Restart the display|⟳ Reiniciar la pantalla
+Сбросить настройки дисплея|Скинути налаштування дисплея|Reset display settings|Restablecer la pantalla
+⟳ Перезапустить машинку|⟳ Перезапустити машинку|⟳ Restart the car|⟳ Reiniciar el carro
+Сбросить настройки машинки|Скинути налаштування машинки|Reset car settings|Restablecer el carro
+Сброс: езда, свет и режимы — по умолчанию. Калибровка колёс, света и привязка геймпада остаются.|Скидання: їзда, світло і режими — за замовчуванням. Калібрування коліс, світла і прив'язка геймпада лишаються.|Reset: driving, lights and modes go to defaults. Wheel and light calibration and the paired gamepad stay.|Restablece manejo, luces y modos. La calibración y el control vinculado se conservan.
+Всего|Усього|Total|Total
+поездок|поїздок|trips|viajes
+км ≈|км ≈|km ≈|km ≈
+в движении|в русі|moving|en marcha
+Дисплей не знает время — поездки без даты. Открой сайт с телефона, время возьмётся с него.|Дисплей не знає часу — поїздки без дати. Відкрий сайт з телефону, час візьметься з нього.|The display does not know the time, so trips have no date. Open this page on a phone to set it.|La pantalla no sabe la hora, los viajes van sin fecha. Abre esta página en un teléfono para ponerla.
+Поездки|Поїздки|Trips|Viajes
+Путь и скорость примерные — по газу (датчика скорости нет). Поездка — от первого газа до 5 минут стоянки. Хранятся последние 60.|Шлях і швидкість приблизні — за газом (датчика швидкості немає). Поїздка — від першого газу до 5 хвилин стоянки. Зберігаються останні 60.|Distance and speed are estimates from the throttle (no speed sensor). A trip ends after 5 minutes parked. The last 60 are kept.|Distancia y velocidad son estimadas por el acelerador (no hay sensor). Un viaje termina tras 5 minutos parado. Se guardan los últimos 60.
+Очистить поездки|Очистити поїздки|Clear trips|Borrar viajes
+ЗАГЛУШИТЬ|ЗАГЛУШИТИ|ENGINE OFF|APAGAR
+ЗАВЕСТИ|ЗАВЕСТИ|ENGINE ON|ENCENDER
+ГЛУШУ…|ГЛУШУ…|STOPPING…|APAGANDO…
+ЗАВОЖУ…|ЗАВОДЖУ…|STARTING…|ENCENDIENDO…
+Панель|Панель|Panel|Panel
+Настройки|Опції|Settings|Ajustes
+Калибровка|Калібрування|Calibration|Calibración
+Сервис|Сервіс|Service|Servicio
+⬆ ОБНОВЛЕНИЕ|⬆ ОНОВЛЕННЯ|⬆ UPDATE|⬆ ACTUALIZANDO
+■ СТОП · внизу СТАРТ|■ СТОП · внизу СТАРТ|■ STOP · START below|■ STOP · START abajo
+■ СТОП|■ СТОП|■ STOP|■ STOP
+▶ СТАРТ|▶ СТАРТ|▶ START|▶ START
+◉ АВТОПИЛОТ|◉ АВТОПІЛОТ|◉ AUTOPILOT|◉ PILOTO AUTOMÁTICO
+◀ НАЗАД|◀ НАЗАД|◀ REVERSE|◀ REVERSA
+▶ ЕДЕТ|▶ ЇДЕ|▶ DRIVING|▶ EN MARCHA
+● ГОТОВ|● ГОТОВИЙ|● READY|● LISTO
+ПОМОЩЬ НА ПОДЪЁМЕ|ДОПОМОГА НА ПІДЙОМІ|HILL CLIMB|AYUDA EN SUBIDA
+ПОМОЩЬ НА СПУСКЕ|ДОПОМОГА НА СПУСКУ|HILL DESCENT|AYUDA EN BAJADA
+заряжается / после зарядки|заряджається / після зарядки|charging / just charged|cargando / recién cargada
+считаю…|рахую…|measuring…|midiendo…
+скорость /2|швидкість /2|half speed|media velocidad
+заряди|заряди|charge it|cárgala
+норма|норма|OK|bien
+заряд {}|заряд {}|charge {}|carga {}
+жду новый|чекаю новий|waiting|esperando
+выкл (прошивка)|вимк (прошивка)|off (updating)|apagado (firmware)
+работает {}|працює {}|up {}|encendido {}
+старт: {}|старт: {}|start: {}|inicio: {}
+сбоев: {} ({})|збоїв: {} ({})|crashes: {} ({})|fallas: {} ({})
+сбоев: {}|збоїв: {}|crashes: {}|fallas: {}
+включение|увімкнення|power on|encendido
+перезапуск|перезапуск|restart|reinicio
+ПРОСАДКА ПИТАНИЯ|ПРОСІДАННЯ ЖИВЛЕННЯ|POWER DROP|CAÍDA DE VOLTAJE
+СБОЙ ПРОГРАММЫ|ЗБІЙ ПРОГРАМИ|PROGRAM CRASH|FALLA DEL PROGRAMA
+ЗАВИСЛА|ЗАВИСЛА|FROZE|CONGELADA
+кнопка RST|кнопка RST|RST button|botón RST
+другое|інше|other|otro
+Заглушить машинку? Она остановится и уснёт.|Заглушити машинку? Вона зупиниться і засне.|Switch the car off? It will stop and go to sleep.|¿Apagar el carro? Se detendrá y dormirá.
+Дисплей думает, что машинка на зарядке. Зарядку снял?|Дисплей думає, що машинка на зарядці. Зарядку зняв?|The display thinks the car is charging. Did you unplug it?|La pantalla cree que el carro está cargando. ¿Ya lo desconectaste?
+Колёса станут свободными. Машинка не на горке?|Колеса стануть вільними. Машинка не на гірці?|The wheels will roll freely. Is the car on level ground?|Las ruedas quedarán libres. ¿El carro está en plano?
+Тормоз отпущен|Гальмо відпущено|Brake released|Freno suelto
+Не получилось|Не вийшло|It did not work|No se pudo
+На дисплее крестики — тыкай в центр каждого|На дисплеї хрестики — торкайся центру кожного|Crosses on the display: tap the centre of each|Cruces en la pantalla: toca el centro de cada una
+Перезапустить дисплей?|Перезапустити дисплей?|Restart the display?|¿Reiniciar la pantalla?
+Перезапускается… Wi-Fi пропадёт на 10 с|Перезапускається… Wi-Fi зникне на 10 с|Restarting… Wi-Fi drops for 10 s|Reiniciando… el Wi-Fi se va 10 s
+Сбросить настройки дисплея (яркость, экран, касания)? Потом будут крестики.|Скинути налаштування дисплея (яскравість, екран, дотики)? Потім будуть хрестики.|Reset display settings (brightness, screen, touch)? Crosses will appear next.|¿Restablecer la pantalla (brillo, pantalla, táctil)? Luego saldrán las cruces.
+Сброшено, дисплей перезапускается|Скинуто, дисплей перезапускається|Reset, the display is restarting|Restablecido, la pantalla se reinicia
+Перезапустить машинку? Встанет в СТОП.|Перезапустити машинку? Стане у СТОП.|Restart the car? It goes to STOP.|¿Reiniciar el carro? Quedará en STOP.
+Машинка перезапускается…|Машинка перезапускається…|The car is restarting…|El carro se reinicia…
+Сбросить настройки езды, света и режимов по умолчанию?|Скинути налаштування їзди, світла і режимів?|Reset driving, light and mode settings to defaults?|¿Restablecer manejo, luces y modos?
+Сброшено ✓|Скинуто ✓|Reset ✓|Restablecido ✓
+Только буквы, цифры, пробел и дефис|Лише літери, цифри, пробіл і дефіс|Letters, digits, space and hyphen only|Solo letras, números, espacio y guion
+{} — запомнен|{} — запам'ятано|{} (saved)|{} (guardada)
+Нажми, чтобы найти сети|Натисни, щоб знайти мережі|Tap to find networks|Toca para buscar redes
+Прошлая проверка: {}|Минула перевірка: {}|Last check: {}|Última revisión: {}
+Ищу сети…|Шукаю мережі…|Looking for networks…|Buscando redes…
+Выбери свою сеть|Вибери свою мережу|Choose your network|Elige tu red
+Сетей не нашёл|Мереж не знайшов|No networks found|No encontré redes
+Нашёл сетей: {}. Выбери свою|Знайшов мереж: {}. Вибери свою|Networks found: {}. Choose yours|Redes encontradas: {}. Elige la tuya
+Не нашёл, нажми ещё раз|Не знайшов, натисни ще раз|Nothing found, tap again|Nada, toca otra vez
+Не получилось, нажми ещё раз|Не вийшло, натисни ще раз|Failed, tap again|Falló, toca otra vez
+Сначала выбери сеть|Спочатку вибери мережу|Choose a network first|Primero elige una red
+Не сохранилось: нет связи с дисплеем|Не збереглося: немає зв'язку з дисплеєм|Not saved: no connection to the display|No se guardó: sin conexión con la pantalla
+Без даты|Без дати|No date|Sin fecha
+Сегодня|Сьогодні|Today|Hoy
+Вчера|Вчора|Yesterday|Ayer
+Сейчас|Зараз|Now|Ahora
+время неизвестно|час невідомий|time unknown|hora desconocida
+Едем|Їдемо|Driving|En marcha
+в движении {}|в русі {}|moving {}|en marcha {}
+макс {}|макс {}|max {}|máx {}
+АКБ {} → {}|АКБ {} → {}|Battery {} → {}|Batería {} → {}
+АКБ {}, мин {}|АКБ {}, мін {}|battery {}, min {}|batería {}, mín {}
+АКБ {}|АКБ {}|battery {}|batería {}
+мин {}|мін {}|min {}|mín {}
+горка ×{}|гірка ×{}|hill ×{}|subida ×{}
+СТОП ×{}|СТОП ×{}|STOP ×{}|STOP ×{}
+Пока нет поездок. Поехали — запишется само.|Поки немає поїздок. Поїхали — запишеться само.|No trips yet. Just drive, they are recorded.|Aún no hay viajes. Maneja y se guardan solos.
+Удалить все поездки?|Видалити всі поїздки?|Delete all trips?|¿Borrar todos los viajes?
+Очищено|Очищено|Cleared|Borrado
+Горит…|Горить…|On…|Encendida…
+Проверяю…|Перевіряю…|Checking…|Revisando…
+АКБ:|АКБ:|Battery:|Batería:
+— делитель D34 не подключён|— дільник D34 не підключено|— divider D34 not connected|— divisor D34 sin conectar
+— разряжена|— розряджена|— low|— descargada
+Геймпад:|Геймпад:|Gamepad:|Control:
+подключён|підключений|connected|conectado
+не подключён|не підключений|not connected|no conectado
+Последний запуск:|Останній запуск:|Last start:|Último arranque:
+, сбоев: {} (последний: {})|, збоїв: {} (останній: {})|, crashes: {} (last: {})|, fallas: {} (última: {})
+, сбоев: {}|, збоїв: {}|, crashes: {}|, fallas: {}
+Колёса на тормозе — провода не проверяю. Отпусти тормоз (кнопка на Панели или ✕) и нажми «Проверить ещё раз».|Колеса на гальмі — дроти не перевіряю. Відпусти гальмо (кнопка на Панелі або ✕) і натисни «Перевірити ще раз».|The wheels are braked, so wires are not checked. Release the brake (button on the Panel or ✕) and press Check again.|Las ruedas están frenadas, no reviso los cables. Suelta el freno (botón en Panel o ✕) y oprime Revisar otra vez.
+Замкнуты: {}|Замкнені: {}|Shorted: {}|En corto: {}
+Есть проблема (красное). Сними провод с этого пина и проверь ещё раз: стало OK — виноват провод/драйвер, осталось красным — сгорел пин ESP.|Є проблема (червоне). Зніми дріт з цього піна і перевір ще раз: стало OK — винен дріт/драйвер, лишилося червоним — згорів пін ESP.|There is a problem (red). Remove the wire from this pin and check again: OK means a bad wire or driver, still red means a dead ESP pin.|Hay un problema (rojo). Quita el cable de ese pin y revisa otra vez: si queda OK, falla el cable o el driver; si sigue rojo, se quemó el pin.
+Провода от ESP в порядке.|Дроти від ESP в порядку.|The wires from the ESP are fine.|Los cables del ESP están bien.
+EN драйверов D4|EN драйверів D4|Driver EN, D4|EN de drivers, D4
+EN драйверов (R_EN+L_EN) D4|EN драйверів (R_EN+L_EN) D4|Driver EN (R_EN+L_EN), D4|EN de drivers (R_EN+L_EN), D4
+Моторы, пара {}: {}|Мотори, пара {}: {}|Motors, pair {}: {}|Motores, par {}: {}
+Свет, выход {}: {}|Світло, вихід {}: {}|Lights, output {}: {}|Luces, salida {}: {}
+Замкнут на минус или пин сгорел|Замкнений на мінус або пін згорів|Shorted to ground or the pin is dead|En corto a tierra o pin quemado
+Замкнут на плюс|Замкнений на плюс|Shorted to plus|En corto a positivo
+Что-то тянет вверх|Щось тягне вгору|Something pulls it up|Algo lo sube
+Резистор 10к на минус не найден (или провод EN оторван)|Резистор 10к на мінус не знайдено (або дріт EN відірваний)|10k resistor to ground not found (or the EN wire is broken)|No hay resistencia de 10k a tierra (o el cable EN está suelto)
+OK, резистор 10к на месте|OK, резистор 10к на місці|OK, 10k resistor found|OK, resistencia de 10k
+OK, модуль света виден|OK, модуль світла видно|OK, light module found|OK, módulo de luz detectado
+Модуль света не виден: провод не подключён?|Модуль світла не видно: дріт не підключений?|Light module not found: wire not connected?|No detecto el módulo de luz: ¿cable suelto?
+Тянет вниз: у драйвера нет 3.3 В на VCC|Тягне вниз: у драйвера немає 3.3 В на VCC|Pulled down: no 3.3 V on the driver VCC|Baja: el driver no tiene 3.3 V en VCC
+{} и {}|{} і {}|{} and {}|{} y {}
+Ток не измерить: делитель АКБ (D34) не подключён. Смотри глазами.|Струм не виміряти: дільник АКБ (D34) не підключено. Дивись очима.|Cannot measure current: battery divider (D34) not connected. Check by eye.|No puedo medir corriente: falta el divisor (D34). Míralo tú.
+Ток пошёл: АКБ {}. Драйвер и мотор работают.|Струм пішов: АКБ {}. Драйвер і мотор працюють.|Current flows: battery {}. Driver and motor work.|Hay corriente: batería {}. Driver y motor funcionan.
+Ток не пошёл ({}). Нет EN, нет 12 В на B+/B−, обрыв провода мотора или драйвер мёртв. Если колесо всё же крутилось — мотор просто лёгкий.|Струм не пішов ({}). Немає EN, немає 12 В на B+/B−, обрив дроту мотора або драйвер мертвий. Якщо колесо все ж крутилося — мотор просто легкий.|No current ({}). No EN, no 12 V on B+/B−, a broken motor wire or a dead driver. If the wheel did spin, the motor is just light.|Sin corriente ({}). Falta EN, faltan 12 V en B+/B−, cable de motor roto o driver quemado. Si la rueda giró, el motor es liviano.
+Ток не измерить: делитель АКБ (D34) не подключён. Смотри глазами — загорелось?|Струм не виміряти: дільник АКБ (D34) не підключено. Дивись очима — загорілося?|Cannot measure current: battery divider (D34) not connected. Did it light up?|No puedo medir corriente: falta el divisor (D34). ¿Encendió?
+Свет потянул ток: {}. Модуль и лента работают.|Світло потягнуло струм: {}. Модуль і стрічка працюють.|The light draws current: {}. Module and strip work.|La luz consume: {}. Módulo y tira funcionan.
+Тока почти нет ({}). Не загорелось — нет 12 В на DC+/DC−, лента не на OUT, не тот провод или модуль мёртв. Загорелось — лента слабая, всё ок.|Струму майже немає ({}). Не загорілося — немає 12 В на DC+/DC−, стрічка не на OUT, не той дріт або модуль мертвий. Загорілося — стрічка слабка, все ок.|Almost no current ({}). If it did not light up: no 12 V on DC+/DC−, strip not on OUT, wrong wire or a dead module. If it did, the strip is just weak.|Casi sin corriente ({}). Si no encendió: faltan 12 V en DC+/DC−, la tira no está en OUT, cable equivocado o módulo quemado. Si encendió, la tira es débil, todo bien.
+EN = 3.3 В на 30 с. Меряй на R_EN / L_EN.|EN = 3.3 В на 30 с. Міряй на R_EN / L_EN.|EN = 3.3 V for 30 s. Measure at R_EN / L_EN.|EN = 3.3 V por 30 s. Mide en R_EN / L_EN.
+EN = 3.3 В на 30 с|EN = 3.3 В на 30 с|EN = 3.3 V for 30 s|EN = 3.3 V por 30 s
+Выключено.|Вимкнено.|Turned off.|Apagado.
+Разбор сбоя программы (пришли скрин):|Розбір збою програми (надішли скрін):|Crash details (send a screenshot):|Detalle de la falla (manda captura):
+Пусто — ничего не случалось|Порожньо — нічого не траплялося|Empty, nothing happened|Vacío, no ha pasado nada
+ЭТОТ ЗАПУСК|ЦЕЙ ЗАПУСК|THIS START|ESTE ARRANQUE
+ЗАПУСК №{}|ЗАПУСК №{}|START No. {}|ARRANQUE N.º {}
+{} после включения|{} після увімкнення|{} after power-on|{} tras encender
+газ {}|газ {}|throttle {}|acelerador {}
+перед сбоем: газ {}|перед збоєм: газ {}|before the crash: throttle {}|antes de la falla: acelerador {}
+у драйверов {}|у драйверів {}|at the drivers {}|en los drivers {}
+(теряется {} в проводах)|(втрачається {} у дротах)|({} lost in the wires)|(se pierden {} en los cables)
+— очень сильная просадка|— дуже сильне просідання|— very deep drop|— caída muy fuerte
+Стереть журнал и счётчик сбоев?|Стерти журнал і лічильник збоїв?|Clear the log and the crash counter?|¿Borrar el historial y el contador de fallas?
+Журнал очищен|Журнал очищено|Log cleared|Historial borrado
+Машинка встанет в СТОП. Потом зажми на новом геймпаде Create + PS. Старый отвяжется.|Машинка стане у СТОП. Потім затисни на новому геймпаді Create + PS. Старий відв'яжеться.|The car goes to STOP. Then hold Create + PS on the new gamepad. The old one is unpaired.|El carro queda en STOP. Luego mantén Create + PS en el control nuevo. El anterior se desvincula.
+Жду геймпад…|Чекаю геймпад…|Waiting for the gamepad…|Esperando el control…
+Wi-Fi выключится, страница перестанет работать. Включить снова: с дисплеем — кнопка Wi-Fi на дисплее или коснись спящего дисплея; без дисплея — подержи □ на геймпаде 2 секунды.|Wi-Fi вимкнеться, сторінка перестане працювати. Увімкнути знову: з дисплеєм — кнопка Wi-Fi на дисплеї; без дисплея — потримай □ на геймпаді 2 секунди.|Wi-Fi turns off and this page stops working. To turn it on again: the Wi-Fi button on the display, or hold □ on the gamepad for 2 seconds if there is no display.|El Wi-Fi se apaga y esta página deja de funcionar. Para encenderlo: botón Wi-Fi en la pantalla, o mantén □ en el control 2 segundos si no hay pantalla.
+Wi-Fi выключен|Wi-Fi вимкнено|Wi-Fi is off|Wi-Fi apagado
+Машинка заглушена|Машинку заглушено|The car is off|Carro apagado
+Машинка заведена|Машинку заведено|The car is on|Carro encendido
+Машинка уже спит|Машинка вже спить|The car is already asleep|El carro ya está dormido
+Машинка на зарядке — спит, будить нельзя|Машинка на зарядці — спить, будити не можна|The car is charging and asleep, do not wake it|El carro está cargando y dormido, no lo despiertes
+Машинка выключена|Машинку вимкнено|The car is off|Carro apagado
+Нужен пароль|Потрібен пароль|Password needed|Falta la clave
+Неверный пароль|Невірний пароль|Wrong password|Clave incorrecta
+Машинки нет на связи, а карты памяти в дисплее нет — некуда сохранить.|Машинки немає на зв'язку, а карти пам'яті в дисплеї немає — нікуди зберегти.|The car is offline and the display has no SD card, nowhere to save.|Carro sin conexión y sin tarjeta SD: no hay dónde guardar.
+Не получилось записать на карту.|Не вийшло записати на карту.|Could not write to the card.|No se pudo escribir en la tarjeta.
+Карта не записала файл.|Карта не записала файл.|The card did not save the file.|La tarjeta no guardó el archivo.
+{} Старая на карте осталась.|{} Стара на карті лишилася.|{} The old one stays on the card.|{} La anterior sigue en la tarjeta.
+Сохранено на карту: {}. Включишь машинку — дисплей предложит обновить (только в СТОПе).|Збережено на карту: {}. Увімкнеш машинку — дисплей запропонує оновити (лише у СТОПі).|Saved to the card: {}. Start the car and the display will offer to install it (in STOP only).|Guardado en la tarjeta: {}. Al encender el carro, la pantalla ofrecerá instalarlo (solo en STOP).
+Не получилось переименовать файл на карте.|Не вийшло перейменувати файл на карті.|Could not rename the file on the card.|No se pudo renombrar el archivo.
+Загрузка прервалась, на карте осталась прежняя прошивка.|Завантаження перервалося, на карті лишилася попередня прошивка.|Upload interrupted, the card keeps the previous firmware.|Carga interrumpida, la tarjeta conserva la versión anterior.
+Готово! Машинка перезапускается с новой версией.|Готово! Машинка перезапускається з новою версією.|Done! The car is restarting with the new version.|¡Listo! El carro se reinicia con la versión nueva.
+Загрузка прервалась, прошивка машинки не изменилась.|Завантаження перервалося, прошивка машинки не змінилася.|Upload interrupted, the car firmware is unchanged.|Carga interrumpida, el carro sigue igual.
+Загрузка прервалась, прошивка экрана не изменилась.|Завантаження перервалося, прошивка екрана не змінилася.|Upload interrupted, the display firmware is unchanged.|Carga interrumpida, la pantalla sigue igual.
+Загрузка прервалась, прошивка не изменилась.|Завантаження перервалося, прошивка не змінилася.|Upload interrupted, the firmware is unchanged.|Carga interrumpida, el firmware sigue igual.
+Ошибка: {}|Помилка: {}|Error: {}|Error: {}
+Ошибка записи: {}|Помилка запису: {}|Write error: {}|Error de escritura: {}
+Готово! Экран перезапускается. Через 10 секунд подключись к Wi-Fi BabyCar.|Готово! Екран перезапускається. Через 10 секунд підключись до Wi-Fi BabyCar.|Done! The display is restarting. Reconnect to BabyCar Wi-Fi in 10 seconds.|¡Listo! La pantalla se reinicia. En 10 segundos conéctate al Wi-Fi BabyCar.
+Готово! Машинка перезагружается. Через 10 секунд подключись к Wi-Fi BabyCar.|Готово! Машинка перезавантажується. Через 10 секунд підключись до Wi-Fi BabyCar.|Done! The car is restarting. Reconnect to BabyCar Wi-Fi in 10 seconds.|¡Listo! El carro se reinicia. En 10 segundos conéctate al Wi-Fi BabyCar.
+Машинка не в режиме СТОП. Нажми СТОП и попробуй снова.|Машинка не в режимі СТОП. Натисни СТОП і спробуй знову.|The car is not in STOP. Press STOP and try again.|El carro no está en STOP. Oprime STOP e intenta de nuevo.
+Машинка: {}|Машинка: {}|Car: {}|Carro: {}
+отказ|відмова|refused|rechazado
+Машинка выключена или нет провода|Машинку вимкнено або немає дроту|The car is off or the cable is disconnected|Carro apagado o cable suelto
+Машинка не приняла прошивку (файл не тот или испорчен)|Машинка не прийняла прошивку (файл не той або зіпсований)|The car refused the firmware (wrong or damaged file)|El carro rechazó el firmware (archivo equivocado o dañado)
+Помехи на проводе, обновление прервано|Завади на дроті, оновлення перервано|Noise on the cable, update cancelled|Ruido en el cable, actualización cancelada
+Машинка не подтвердила|Машинка не підтвердила|The car did not confirm|El carro no confirmó
+Не подходит: до {} знаков — буквы, цифры, пробел, дефис|Не підходить: до {} знаків — літери, цифри, пробіл, дефіс|Not valid: up to {} letters, digits, spaces, hyphens|No válido: hasta {} letras, números, espacios o guiones
+Имя на экране: {}|Ім'я на екрані: {}|Name on the screen: {}|Nombre en la pantalla: {}
+Имя на экране сохранено|Ім'я на екрані збережено|Name saved|Nombre guardado
+Не подходит: 8–32 знака, латиница и цифры, без пробелов|Не підходить: 8–32 знаки, латиниця і цифри, без пробілів|Not valid: 8 to 32 letters or digits, no spaces|No válida: de 8 a 32 letras o números, sin espacios
+Запомнил. Новый пароль — когда Wi-Fi включится в следующий раз|Запам'ятав. Новий пароль — коли Wi-Fi увімкнеться наступного разу|Saved. The new password works the next time Wi-Fi turns on|Guardado. La clave nueva vale cuando el Wi-Fi vuelva a encender
+Запомнил|Запам'ятав|Saved|Guardado
+Пароль Wi-Fi — от 8 знаков|Пароль Wi-Fi — від 8 знаків|The Wi-Fi password needs at least 8 characters|La clave del Wi-Fi lleva al menos 8 caracteres
+Запомнил. Теперь нажми «Проверить обновление»|Запам'ятав. Тепер натисни «Перевірити оновлення»|Saved. Now press Check for updates|Guardado. Ahora oprime Buscar versión
+Домашний Wi-Fi забыт|Домашній Wi-Fi забуто|Home Wi-Fi removed|Wi-Fi de casa borrado
+Сначала впиши домашний Wi-Fi|Спочатку впиши домашній Wi-Fi|Enter your home Wi-Fi first|Primero pon el Wi-Fi de casa
+Проверяю. Wi-Fi BabyCar пропадёт на минуту, итог — на дисплее|Перевіряю. Wi-Fi BabyCar зникне на хвилину, підсумок — на дисплеї|Checking. BabyCar Wi-Fi drops for a minute, see the result on the display|Revisando. El Wi-Fi BabyCar se va un minuto, el resultado sale en la pantalla
+Выбрано. Покажу при запуске — машинка сейчас не в СТОПе|Вибрано. Покажу при запуску — машинка зараз не у СТОПі|Saved. You will see it at start-up, the car is not in STOP now|Elegida. La verás al arrancar, el carro no está en STOP
+Выбрано. Покажу при следующем запуске|Вибрано. Покажу при наступному запуску|Saved. You will see it at the next start|Elegida. La verás en el próximo arranque
+Выбрано, смотри на машинку|Вибрано, дивись на машинку|Saved, watch the car|Elegida, mira el carro
+Выбрано. Машинка спит — картинка на дисплее|Вибрано. Машинка спить — картинка на дисплеї|Saved. The car is asleep, see the display|Elegida. El carro duerme, mírala en la pantalla
+ничего|нічого|nothing|nada
+Машинка на зарядке — сначала сними зарядку|Машинка на зарядці — спочатку зніми зарядку|The car is charging, unplug it first|El carro está cargando, desconéctalo primero
+Машинка не проснулась|Машинка не прокинулась|The car did not wake up|El carro no despertó
+Машинка не в СТОПе — нажми СТОП|Машинка не у СТОПі — натисни СТОП|The car is not in STOP, press STOP|El carro no está en STOP, oprime STOP
+На машинке уже {}|На машинці вже {}|The car already has {}|El carro ya tiene {}
+На карте нет файла|На карті немає файлу|No file on the card|No hay archivo en la tarjeta
+BabyCar: прошивка|BabyCar: прошивка|BabyCar: firmware|BabyCar: firmware
+Сейчас стоит|Зараз стоїть|Installed now:|Instalada ahora:
+. Машинка в СТОПе — заливается сразу.|. Машинка у СТОПі — заливається одразу.|. With the car in STOP it installs right away.|. Con el carro en STOP se instala de inmediato.
+Машинка выключена или едет — файл сохранится на карту дисплея (там сейчас:|Машинку вимкнено або вона їде — файл збережеться на карту дисплея (там зараз:|If the car is off or moving, the file is saved to the display card (now there:|Si el carro está apagado o en marcha, el archivo queda en la tarjeta de la pantalla (ahora hay:
+). Включишь машинку — дисплей предложит обновить. Новый файл заменяет старый.|). Увімкнеш машинку — дисплей запропонує оновити. Новий файл замінює старий.|). Start the car and the display offers to install it. A new file replaces the old one.|). Al encender el carro, la pantalla ofrece instalarlo. El archivo nuevo reemplaza al anterior.
+Файл|Файл|File|Archivo
+ОБНОВИТЬ МАШИНКУ|ОНОВИТИ МАШИНКУ|UPDATE THE CAR|ACTUALIZAR EL CARRO
+ОБНОВИТЬ С КАРТЫ ({})|ОНОВИТИ З КАРТИ ({})|INSTALL FROM THE CARD ({})|INSTALAR DE LA TARJETA ({})
+Экран|Екран|Display|Pantalla
+ОБНОВИТЬ ЭКРАН|ОНОВИТИ ЕКРАН|UPDATE THE DISPLAY|ACTUALIZAR LA PANTALLA
+← к настройкам|← до налаштувань|← back to settings|← volver a ajustes
+Сначала выбери файл|Спочатку вибери файл|Choose a file first|Primero elige un archivo
+Нужен файл .bin|Потрібен файл .bin|A .bin file is needed|Debe ser un archivo .bin
+Файл называется не «{}…». Точно тот?|Файл називається не «{}…». Точно той?|The file name does not start with "{}". Is it the right one?|El archivo no empieza con "{}". ¿Es el correcto?
+Заливаю... не закрывай страницу|Заливаю... не закривай сторінку|Uploading... keep this page open|Subiendo... no cierres la página
+Связь прервалась. Если экран перезагрузился — подключись к Wi-Fi BabyCar снова.|Зв'язок перервався. Якщо екран перезавантажився — підключись до Wi-Fi BabyCar знову.|Connection lost. If the display restarted, reconnect to BabyCar Wi-Fi.|Se perdió la conexión. Si la pantalla se reinició, conéctate otra vez al Wi-Fi BabyCar.
+Ставлю с карты… ~30 с, не закрывай страницу|Installing from the card… about 30 s, keep this page open
+Связь прервалась — посмотри на дисплей|Зв'язок перервався — подивись на дисплей|Connection lost, look at the display|Se perdió la conexión, mira la pantalla
+Не найдено: {}.|Не знайдено: {}.|Not found: {}.|No encontré: {}.
+Подключишь — пройди эти провода ещё раз.|Підключиш — пройди ці дроти ще раз.|Connect them and run these wires again.|Conéctalos y repite esos cables.
+Проверь с геймпада: R2 — оба колеса вперёд, стик влево — руль влево.|Перевір з геймпада: R2 — обидва колеса вперед, стік вліво — кермо вліво.|Check with the gamepad: R2, both wheels forward; stick left, steers left.|Prueba con el control: R2, ambas ruedas adelante; palanca izquierda, gira a la izquierda.
+Проверь с геймпада: → — ДХО, → ещё раз — фары, ← — аварийка, → 1 с — дальний.|Перевір з геймпада: → — ДХВ, ← — аварійка, R1 — дальнє.|Check with the gamepad: → DRL, ← hazard lights, R1 high beam.|Prueba con el control: → diurnas, ← emergencia, R1 altas.
+«{}» на двух проводах ({} и {}), взял {}.|«{}» на двох дротах ({} і {}), узяв {}.|"{}" is on two wires ({} and {}), using {}.|"{}" está en dos cables ({} y {}), uso {}.
+Выбери язык|Choose a language
+Шаг {} из {}|Step {} of {}
+Всё готово|All set
+Назад|Back
+Дальше|Next
+Пропустить|Skip
+Поехали|Let's go
+Привязать|Pair
+Геймпад подключён ✓|Gamepad connected ✓
+Машинка спит, а для этого шага она нужна.|The car is asleep, but this step needs it.
+Разбудить машинку|Wake the car
+Нужен DualSense от PS5. Нажми «Привязать», потом зажми на геймпаде Create + PS и держи, пока он не замигает.|You need a PS5 DualSense. Press Pair, then hold Create + PS on the gamepad until it starts flashing.
+Проверь до первой поездки|Check before the first ride
+Не опускай машинку. СТОП (Options на геймпаде или красная кнопка на телефоне) должен остановить колёса.|Keep the car lifted. STOP (Options on the gamepad or the red button on the phone) must stop the wheels.
+Выключи на ходу геймпад или Wi-Fi на телефоне: колёса тоже должны встать. Ребёнка сажать только после этого.|While driving, switch off the gamepad or the phone Wi-Fi: the wheels must stop too. Only then put the child in.
+О проекте|About
+BabyCar. Сделал|BabyCar. Made by
+github.com/matviipng/babycar · открытый проект, GPL-3.0. Имя автора убирать нельзя.|github.com/matviipng/babycar · open source, GPL-3.0. The author's name must stay.
+открытый проект, GPL-3.0. Имя автора убирать нельзя.|open source, GPL-3.0. The author's name must stay.
+Пройти настройку заново|Run the setup again
+Сбросить всё, как новая|Erase everything, like new
+Стереть ВСЁ: имя, Wi-Fi, калибровки, геймпад, настройки и поездки? Вернуть будет нельзя.|Erase EVERYTHING: name, Wi-Fi, calibrations, gamepad, settings and trips? This cannot be undone.
+Стираю всё. Пароль новой сети BabyCar покажет дисплей|Erasing everything. The display will show the new BabyCar password
+Поехали с телефона|Drive from the phone
+Держи телефон боком: слева руль, справа газ. Скорость с телефона — не больше половины. Пропал Wi-Fi — машинка сама тормозит. Далеко от машинки не отходи.|Hold the phone sideways: steering on the left, throttle on the right. Speed from the phone is limited to half. If Wi-Fi drops, the car brakes by itself. Stay close to the car.
+Сигнал у геймпада надёжнее, чем Wi-Fi телефона. Если он есть, выбирай его.|A gamepad has a more reliable signal than phone Wi-Fi. Use it if you have one.
+Газ|Throttle
+Подъём|Climb
+Спуск|Descent
+Выйти|Exit
+км/ч|km/h
+Готова|Ready
+СТОП. Нажми СТАРТ|STOP. Press START
+Нет связи: машинка тормозит|No connection: the car is braking
+Выбери в настройках управление с телефона|Choose phone control in settings
+Открой управление на телефоне|Open the driving screen on the phone
+Управление — с геймпада|Controlled by the gamepad
+Сначала СТАРТ|START first
+Обычный|Normal
+С горки|Downhill
+На горку|Uphill
+АВТОПИЛОТ|AUTOPILOT
+Автопилот: поставь газ и держи палец на экране|Autopilot: set the throttle, keep a finger on the screen
+Перенос настроек|Backup and transfer
+Один файл: езда, режимы, свет, калибровка колёс и света, имя, экран, Wi-Fi. Геймпад на новой машинке привязывается заново.|One file: driving, modes, lights, wheel and light calibration, name, screen, Wi-Fi. A gamepad must be paired again on a new car.
+Вместе с паролем домашнего Wi-Fi (спросит логин)|Include the home Wi-Fi password (asks for login)
+Скачать настройки в файл|Save settings to a file
+Загрузить настройки из файла|Load settings from a file
+Файл с настройками|Settings file
+Файл готов|File saved
+Файл готов. В нём пароль от твоего Wi-Fi, никому не отправляй|File saved. It contains your Wi-Fi password, do not share it
+Не получилось: нет связи с машинкой|Failed: no connection to the car
+Это не файл настроек BabyCar|This is not a BabyCar settings file
+Заменить все настройки на те, что в файле?|Replace all settings with the ones in the file?
+Загружено, но не всё: {}|Loaded, except: {}
+Настройки загружены. Проверь СТОП и колёса на весу|Settings loaded. Check STOP and the wheels with the car lifted
+Имя сети Wi-Fi машинки: до 32 знаков, латиница и цифры|Car Wi-Fi name: up to 32 letters and digits
+Имя сети машинки|Car network name
+Новый пароль: от 8 знаков, латиница и цифры. Пусто — останется прежний|New password: at least 8 letters or digits. Leave empty to keep the current one
+Новый пароль сети машинки|New car network password
+Поменять имя и пароль Wi-Fi|Change the Wi-Fi name and password
+Имя сети: до 32 знаков, латиница и цифры|Network name: up to 32 letters and digits
+Запомнил. Сейчас Wi-Fi перезапустится, подключись заново|Saved. Wi-Fi restarts now, please reconnect
+Обновление|Update
+Выбрать файлы|Choose files
+Файлы прошивок|Firmware files
+Можно сразу оба: babycar и display. Что для чего — разберусь сам.|You can pick both at once: babycar and display. I will sort out which is which.
+Обновить сейчас|Update now
+Отложить|Update later
+неизвестно|unknown
+{} · новее|{} · newer
+новее|newer
+уже стоит|already installed
+старее, не поставлю|older, will not install
+Машинка едет. Сначала нажми СТОП.|The car is driving. Press STOP first.
+Машинка на зарядке. Сними зарядку или отложи обновление.|The car is charging. Unplug it or update later.
+Машинка заглушена. «Обновить сейчас» разбудит её, поставит всё и снова усыпит. «Отложить» — сохраню на карту, и дисплей спросит, когда заведёшь.|The car is off. "Update now" wakes it, installs everything and puts it back to sleep. "Update later" saves the files to the card, and the display asks at the next start.
+Машинка заглушена. «Обновить сейчас» разбудит её, поставит всё и снова усыпит. Отложить нельзя: в дисплее нет карты памяти.|The car is off. "Update now" wakes it, installs everything and puts it back to sleep. Updating later needs an SD card in the display.
+{}: это не прошивка BabyCar|{}: not a BabyCar firmware file
+Связь прервалась|Connection lost
+Бужу машинку…|Waking the car…
+Ставлю прошивку машинки… не закрывай страницу|Updating the car… keep this page open
+Ставлю прошивку дисплея… не закрывай страницу|Updating the display… keep this page open
+Машинка не вернулась с новой версией. Дисплей не трогал, попробуй ещё раз.|The car did not come back with the new version. The display was not touched, try again.
+Дисплей перезапускается. Если телефон отключился — подключись к Wi-Fi машинки снова.|The display is restarting. If the phone disconnects, join the car Wi-Fi again.
+Не дождался дисплея. Подключись к Wi-Fi машинки и обнови страницу: там видно версию.|The display did not answer in time. Join the car Wi-Fi and reload this page to see the version.
+Готово! {}|Done! {}
+Машинка {}|Car {}
+Дисплей {}|Display {}
+на машинке уже {}|the car already has {}
+Сохраняю на карту… не закрывай страницу|Saving to the card… keep this page open
+Отложено: {}. Заведёшь машинку — дисплей спросит.|Saved for later: {}. The display will ask when you start the car.
+Отложено: {}|Saved for later: {}
+В дисплее нет карты памяти — отложить нельзя|No SD card in the display, cannot update later
+выкл|off
+Дисплей проснётся в этот час, не включая экран, и скачает новое. Поставить предложит, когда заведёшь машинку. До упора влево — не проверять|The display wakes at this hour with the screen off and downloads the new version. It asks to install when you start the car. Full left: never
+подключается ✓|connects ✓
+Выбрать другую сеть|Choose another network
+Готово, домашний Wi-Fi работает|Done, home Wi-Fi works
+Проверь пароль и попробуй ещё раз|Check the password and try again
+Нужна сеть 2.4 ГГц, и машинка должна её доставать|It must be a 2.4 GHz network within reach of the car
+Телефон отключился от машинки? Подключись снова и обнови страницу|Did the phone leave the car Wi-Fi? Reconnect and reload the page
