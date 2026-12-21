@@ -11,6 +11,8 @@ The screen and the phone page speak Russian, Ukrainian, English and Spanish. Cod
 > **The parent drives, not the child.** This is a hobby project, not a certified product. Read [Safety](#safety) first.
 > Unofficial fan project, not affiliated with Jeep, Sony or any other brand.
 
+**[Build it from scratch — step-by-step guide](docs/BUILD.md):** from a stock ride-on car to the first drive. Ready-made firmware files, no programming needed.
+
 ![Display](docs/display.png)
 
 ![Driving from the phone](docs/phone.png)
@@ -49,6 +51,8 @@ The screen and the phone page speak Russian, Ukrainian, English and Spanish. Cod
 Wiring: [docs/WIRING.ru.md](docs/WIRING.ru.md). Printable cases: [cases/](cases/).
 
 ## Build and flash
+
+Ready-made files and how to flash them without programming: see the [guide](docs/BUILD.md#step-2-flash-the-boards-on-the-table-before-installing). Below: building from source.
 
 1. Install [arduino-cli](https://arduino.github.io/arduino-cli/) and Python 3.
 2. Add these board index URLs: `https://espressif.github.io/arduino-esp32/package_esp32_index.json` and `https://raw.githubusercontent.com/ricardoquesada/esp32-arduino-lib-builder/master/bluepad32_files/package_esp32_bluepad32_index.json`.

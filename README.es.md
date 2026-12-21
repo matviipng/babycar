@@ -9,6 +9,8 @@ Cambia la electrónica original del carrito por un ESP32 y manéjalo con un cont
 > **Maneja el adulto, no el niño.** Es un proyecto casero, no un producto certificado. Lee primero [Seguridad](#seguridad).
 > Proyecto de aficionados, no oficial, sin relación con Jeep, Sony ni otras marcas.
 
+**Armarlo desde cero, paso a paso:** [English](docs/BUILD.md) · [Русский](docs/BUILD.ru.md).
+
 ![Pantalla](docs/display.png)
 
 ![Manejo desde el teléfono](docs/phone.png)

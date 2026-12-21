@@ -312,6 +312,7 @@ const LangE LANG_E[] = {
 {0x8fde0759u,{"Торкнись колеса","Tap a wheel or","Toca una rueda"}},
 {0x901de513u,{"Кермо вліво","Steering left","Volante izquierda"}},
 {0x90325acdu,{"машинки","car","del carro"}},
+{0x9050a7b9u,{"Download failed: cannot reach the server (%d, TLS %d, memory %u/%u KB)","Download failed: cannot reach the server (%d, TLS %d, memory %u/%u KB)","Download failed: cannot reach the server (%d, TLS %d, memory %u/%u KB)"}},
 {0x910c6233u,{"Shown on the screen at start-up","Shown on the screen at start-up","Shown on the screen at start-up"}},
 {0x923f96a9u,{"HOME WI-FI","HOME WI-FI","HOME WI-FI"}},
 {0x926e1bc8u,{"заряд %d%%","charge %d%%","carga %d%%"}},

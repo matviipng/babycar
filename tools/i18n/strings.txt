@@ -5,6 +5,7 @@
 # После правки: python -X utf8 tools/i18n.py
 
 [both]
+Не докачал: нет связи с сервером (%d, TLS %d, память %u/%u КБ)|Download failed: cannot reach the server (%d, TLS %d, memory %u/%u KB)
 Идёт обновление — глушить нельзя|Updating — can't switch off now
 Глазки|Оченята|Eyes|Ojitos
 Сердце|Серце|Heart|Corazón

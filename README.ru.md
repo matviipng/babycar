@@ -9,6 +9,8 @@
 > **Рулит родитель, а не ребёнок.** Это самоделка, а не сертифицированное изделие. Сначала прочитай [Безопасность](#безопасность).
 > Неофициальный любительский проект, не связан с Jeep, Sony и другими марками.
 
+**[Собрать с нуля — пошаговая инструкция](docs/BUILD.ru.md):** от машинки с родной электроникой до первой поездки. Прошивать готовыми файлами, программировать не нужно.
+
 ![Экран](docs/display.png)
 
 ![Вождение с телефона](docs/phone.png)
@@ -48,6 +50,8 @@
 Схема: [docs/WIRING.ru.md](docs/WIRING.ru.md). Корпуса для печати: [cases/](cases/).
 
 ## Собрать и прошить
+
+Готовые файлы и как их залить без программирования — в [инструкции](docs/BUILD.ru.md#шаг-2-прошить-платы-на-столе-до-установки). Ниже — сборка из исходников.
 
 1. Поставь [arduino-cli](https://arduino.github.io/arduino-cli/) и Python 3.
 2. Добавь адреса плат: `https://espressif.github.io/arduino-esp32/package_esp32_index.json` и `https://raw.githubusercontent.com/ricardoquesada/esp32-arduino-lib-builder/master/bluepad32_files/package_esp32_bluepad32_index.json`.
