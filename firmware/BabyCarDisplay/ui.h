@@ -319,6 +319,11 @@ void icPad(int x, int y, uint32_t c) {
   cv.rr(x - 11, y - 6, 22, 11, 5, c); cv.circle(x - 7, y + 4, 4, c); cv.circle(x + 7, y + 4, 4, c);
   cv.rr(x - 8, y - 3, 16, 5, 2, U_BG);
 }
+void icCar(int x, int y, uint32_t c) {   // v1.3.40: связь с машинкой
+  cv.rr(x - 6, y - 8, 12, 7, 2, c); cv.rr(x - 11, y - 3, 22, 8, 2, c);
+  cv.circle(x - 6, y + 5, 3, c); cv.circle(x + 6, y + 5, 3, c);
+  cv.circle(x - 6, y + 5, 1, U_BG); cv.circle(x + 6, y + 5, 1, U_BG);
+}
 void icClimb(int x, int y, uint32_t c) { cv.tri(x - 11, y + 8, x + 11, y - 4, x + 11, y + 8, c); cv.wl(x - 6, y + 2, x - 6, y - 8, 1.0f, c); cv.tri(x - 10, y - 5, x - 2, y - 5, x - 6, y - 10, c); }
 void icDesc(int x, int y, uint32_t c) { cv.tri(x - 11, y - 4, x - 11, y + 8, x + 11, y + 8, c); cv.wl(x + 6, y - 9, x + 6, y + 1, 1.0f, c); cv.tri(x + 2, y - 1, x + 10, y - 1, x + 6, y + 4, c); }
 void icSup(int x, int y, uint32_t c) { cv.tri(x + 2, y - 11, x - 7, y + 2, x + 1, y + 2, c); cv.tri(x - 2, y + 11, x + 7, y - 2, x - 1, y - 2, c); }
@@ -462,16 +467,17 @@ void drawHome() {
   // контрольные лампы
   int y = 162;
   bool drl = on && car.rl[0] > 0, hi = on && car.rl[3] > 0, brk = on && (car.rl[2] > 0 && car.rl[2] >= car.cfg[K_LBR] && car.cfg[K_LBR] > 0);
-  icDrl(70, y, drl ? U_GRN : U_OFF);
-  icHaz(100, y, hazActive() && blinkOn() ? U_AMB : U_OFF);
-  icHigh(130, y, hi ? U_BLU : U_OFF);
-  icBrk(160, y, brk ? U_RED : U_OFF);
-  icWifi(190, y - 2, wifiOn ? U_CY : U_OFF);
-  icPad(220, y, on && car.pad == 1 ? U_ICE : U_OFF);
-  if (on && car.h == 1) icDesc(250, y, U_GRN);
-  else if (on && car.sup) icSup(250, y, U_PNK);
-  else if (on && car.a) icAuto(250, y, U_CY);
-  else icClimb(250, y, on && car.h == 2 ? U_YEL : U_OFF);
+  icCar(55, y, on ? U_GRN : U_OFF);
+  icDrl(85, y, drl ? U_GRN : U_OFF);
+  icHaz(115, y, hazActive() && blinkOn() ? U_AMB : U_OFF);
+  icHigh(145, y, hi ? U_BLU : U_OFF);
+  icBrk(175, y, brk ? U_RED : U_OFF);
+  icWifi(205, y - 2, wifiOn ? U_CY : U_OFF);
+  icPad(235, y, on && car.pad == 1 ? U_ICE : U_OFF);
+  if (on && car.h == 1) icDesc(265, y, U_GRN);
+  else if (on && car.sup) icSup(265, y, U_PNK);
+  else if (on && car.a) icAuto(265, y, U_CY);
+  else icClimb(265, y, on && car.h == 2 ? U_YEL : U_OFF);
   char b[64];
   if (!on) strlcpy(b, demoMode ? "ДЕМО · машинки нет" : "машинка не на связи", sizeof(b));
   else snprintf(b, sizeof(b), tr("поездка %.1f км · %lu мин"), tripKm, (unsigned long)(car.up / 60));

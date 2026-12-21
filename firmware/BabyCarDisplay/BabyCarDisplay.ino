@@ -52,7 +52,7 @@ struct Note { uint16_t f, ms; };   // звук: частота (0 — пауза
 #include "soc/gpio_sig_map.h"
 #include "trip.h"
 #include "about.h"
-#define DVERSION "v1.3.39"
+#define DVERSION "v1.3.40"
 #include "fwsig.h"
 #include "intro.h"                  // заставки при запуске
 FwSig sigCar(SIG_CAR), sigDisp(SIG_DISP);   // v1.3.22: защита от чужой и старой прошивки
@@ -459,14 +459,20 @@ struct CarUpdater {
 
   bool begin(uint32_t size, const String& md5) {
     err = ""; seq = 0; fill = 0; sent = 0; total = size;
+    if (!carOnline()) {
+      // v1.3.40: сначала просто спросить — машинка могла не спать, а молчать, пока мы читали файл с карты
+      // (проверка подписи — несколько секунд без опроса; машинка сама статус не шлёт)
+      uint32_t t0 = millis();
+      while (!carOnline() && millis() - t0 < 1500) { linkTick(); linkPoll(); delay(5); }
+    }
     if (!carOnline()) {                              // спит — будим: шлём WAKE, пока не появится на связи
       uint32_t t0 = millis(), lw = 0;
       while (!carOnline() && millis() - t0 < 6000) {
         if (millis() - lw >= 10) { lw = millis(); Link.print("WAKEWAKEWAKEWAKEWAKEWAKE\n"); }
-        linkPoll(); waitSpin(t0); delay(2);
+        linkTick(); linkPoll(); waitSpin(t0); delay(2);
       }
       t0 = millis();
-      while (carOnline() && millis() - t0 < 1500) { linkPoll(); delay(5); }   // дать прийти статусу
+      while (carOnline() && millis() - t0 < 1500) { linkTick(); linkPoll(); delay(5); }   // дать прийти статусу
     }
     if (!carOnline()) { err = "Машинка выключена или нет провода"; return false; }
     if (!car.e) { err = "Сначала СТОП"; return false; }
