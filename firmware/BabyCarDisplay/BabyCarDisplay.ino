@@ -52,7 +52,7 @@ struct Note { uint16_t f, ms; };   // звук: частота (0 — пауза
 #include "soc/gpio_sig_map.h"
 #include "trip.h"
 #include "about.h"
-#define DVERSION "v1.3.34"
+#define DVERSION "v1.3.37"
 #include "fwsig.h"
 #include "intro.h"                  // заставки при запуске
 FwSig sigCar(SIG_CAR), sigDisp(SIG_DISP);   // v1.3.22: защита от чужой и старой прошивки
@@ -1151,16 +1151,22 @@ void setupServer() {
     lastUse = millis();
     if (server.arg("chg") == "off") chargeOff();       // v1.3.24: на сайте ответили «зарядку снял»
     if (charging()) { server.send(409, "text/plain; charset=utf-8", "Машинка на зарядке — спит, будить нельзя"); return; }
-    if (server.hasArg("upd")) webWoke = !carOnline();
+    bool upd = server.hasArg("upd");
+    if (upd) webWoke = !carOnline();
+    // v1.3.35: «ЗАВЕСТИ» с телефона = ENGINE START на дисплее: экран сразу включается, заставка ждёт машинку столько же (8 с).
+    // Раньше ждали 6 с и заставку включали только потом: не успела — на дисплее оставался замок, а машинку через 10 с снова усыпляли.
+    if (!upd && (scr == S_LOCK || scr == S_CHARGE)) { setScreen(true); bootStart(); uiRender(); }
     uint32_t t0 = millis(), lw = 0;
-    while (!carOnline() && millis() - t0 < 6000) {
+    while (!carOnline() && millis() - t0 < 8000) {
       if (millis() - lw >= 10 && !linkBusy) { lw = millis(); Link.print("WAKEWAKEWAKEWAKEWAKEWAKE\n"); }
       linkPoll(); waitSpin(t0); delay(2);
     }
-    if (carOnline() && (scr == S_LOCK || scr == S_CHARGE) && !server.hasArg("upd")) bootStart();   // будим ради прошивки — без заставки; v1.3.20: «ЗАВЕСТИ» с сайта = ENGINE START
     server.send(carOnline() ? 200 : 503, "text/plain; charset=utf-8", carOnline() ? "Машинка заведена" : "Машинка не отвечает");
   });
   server.on("/doff", [] {
+    if (upState == UP_RUN || car.upd || (netRun && netJob == 1)) {   // v1.3.35: посреди обновления не глушим
+      server.send(409, "text/plain; charset=utf-8", "Идёт обновление — глушить нельзя"); return;
+    }
     webWoke = false;                     // v1.3.20: «Заглушить» с сайта = «Выключить» на дисплее
     if (!carOnline()) { server.send(200, "text/plain; charset=utf-8", "Машинка уже спит"); return; }
     server.send(200, "text/plain; charset=utf-8", "Машинка заглушена");
@@ -1498,6 +1504,14 @@ void loop() {
     wifiChk = now;
     if (!wifiKeepUntil || WiFi.softAPgetStationNum() > 0) wifiKeepUntil = now + wifiSpan;
     if ((int32_t)(now - wifiKeepUntil) >= 0) { wifiApply(false); Serial.println("Wi-Fi: 15 мин прошло"); }
+  }
+  {   // v1.3.36: ведёт телефон — без Wi-Fi ехать нечем: раздача не гаснет, пока машинка на связи; переключили — подсказать, куда заходить
+    static bool wasPh = false;
+    bool ph = carOnline() && car.cfg[K_CTL] == 1;
+    if (ph && !wifiOn) wifiFor(30UL * 60000UL);
+    else if (ph) wifiKeepUntil = now + wifiSpan;
+    if (ph && !wasPh) { char t[96]; snprintf(t, sizeof(t), tr("Телефон: сеть %s, 192.168.4.1"), apName); toast(t, 6000); }
+    wasPh = ph;
   }
   // события машинки будят экран (кроме замка)
   static uint32_t lastSig = 0;

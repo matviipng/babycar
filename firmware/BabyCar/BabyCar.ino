@@ -35,9 +35,9 @@
 #include <esp_core_dump.h>
 
 #ifdef DISPLAY_LINK                       // сборка «машинка с дисплеем» (tools/build.sh car): без Wi-Fi, связь по проводу
-#define VERSION "v1.2.26"
+#define VERSION "v1.2.27"
 #else
-#define VERSION "v0.9.26"
+#define VERSION "v0.9.27"
 #endif
 
 // ================== НАСТРОЙКИ, КОТОРЫЕ НЕ МЕНЯЮТСЯ С ТЕЛЕФОНА ==================
@@ -788,6 +788,7 @@ bool sameAddr(const uint8_t* a, const uint8_t* b) { return memcmp(a, b, 6) == 0;
 void onConnected(ControllerPtr ctl) {
   ControllerProperties props = ctl->getProperties();
   if (pad != nullptr) { ctl->disconnect(); return; }                   // второй геймпад не нужен
+  if (cfg.ctl) { ctl->disconnect(); return; }                          // v1.2.27: ведёт телефон — геймпад не нужен
   if (havePadAddr && !sameAddr(props.btaddr, padAddr)) {               // чужой геймпад
     Serial.println("Геймпад: чужой, отключаю");
     ctl->disconnect();
@@ -821,7 +822,7 @@ void onDisconnected(ControllerPtr ctl) {
   padBat = -1;
   padGoneAt = millis();
   wifiAutoDone = false;
-  if (!otaQuiet) BP32.enableNewBluetoothConnections(true);   // ждём, пока он снова подключится
+  if (!otaQuiet && !cfg.ctl) BP32.enableNewBluetoothConnections(true);   // ждём, пока он снова подключится (ведёт телефон — не ищем)
   Serial.println("Геймпад: отключился");
 }
 
@@ -1018,6 +1019,9 @@ void handlePad() {
 
   if (pairRequest) {           // телефон попросил привязать новый геймпад
     pairRequest = false;
+    if (cfg.ctl) {             // v1.2.27: привязываем геймпад — значит, управление с геймпада (машинка уже в СТОПе)
+      xSemaphoreTake(lock, portMAX_DELAY); cfg.ctl = 0; cfgDirty = true; cfgChangedAt = millis(); xSemaphoreGive(lock);
+    }
     havePadAddr = false;
     savePadAddr(false);
     if (pad) pad->disconnect();
@@ -1034,10 +1038,27 @@ void handlePad() {
       BP32.enableNewBluetoothConnections(false);
       if (pad) pad->disconnect();
       Serial.println("Обновление: геймпад отключён");
-    } else if (!pad) {
+    } else if (!pad && !cfg.ctl) {
       BP32.enableNewBluetoothConnections(true);
     }
   }
+
+  // v1.2.27: переключили на телефон — геймпад отключаем и больше не ищем (он сам погаснет); обратно на геймпад — снова ищем
+  static uint8_t prevCtl = 255;
+  if (cfg.ctl != prevCtl && !otaQuiet) {
+    prevCtl = cfg.ctl;
+    if (cfg.ctl) {
+      BP32.enableNewBluetoothConnections(false);
+      if (pad) pad->disconnect();
+      Serial.println("Геймпад: не нужен, ведёт телефон");
+    } else if (!pad) {
+      BP32.enableNewBluetoothConnections(true);
+      Serial.println("Геймпад: ищу");
+    }
+  }
+#ifndef DISPLAY_LINK
+  if (cfg.ctl && !wifiWant) wifiWant = true;   // ведёт телефон — без Wi-Fi ехать нечем
+#endif
 
   // Геймпада нет 30 с (или он ещё не привязан) — Wi-Fi включается сам, чтобы можно было зайти с телефона
   if (!pad && !wifiAutoDone && (!havePadAddr || millis() - padGoneAt > WIFI_AUTO_MS)) {

@@ -607,8 +607,11 @@ function dStick(el,set,hold){let id=null;const mv=e=>{set(dPos(el,e));dKnob();};
  el._drop=()=>{id=null;dFing.delete(el);set([0,0]);};}
 dStick($('dS'),([x])=>{drv.s=dCurve(x);});dStick($('dG'),([,y])=>{drv.t=-dCurve(y);},1);
 function dSend(){if(!drv.on||drv.fly)return;drv.fly=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),400);
- fetch(`/drv?c=${drv.id}&t=${Math.round(drv.t*100)}&s=${Math.round(drv.s*100)}`,{signal:ac.signal}).then(r=>r.json().catch(()=>({on:r.ok?1:0}))).then(j=>{if(j.on){drv.ok=Date.now();lastOk=drv.ok;}dShow(j);}).catch(()=>{}).finally(()=>{clearTimeout(tm);drv.fly=false;dLink();});}
-function dLink(){const bad=Date.now()-drv.ok>600;if(bad){$('dGo').disabled=true;$('dSt').textContent='Нет связи: машинка тормозит';$('dSt').style.color='#ff4d6a';}return bad;}
+ fetch(`/drv?c=${drv.id}&t=${Math.round(drv.t*100)}&s=${Math.round(drv.s*100)}`,{signal:ac.signal}).then(r=>r.json().catch(()=>({on:r.ok?1:0}))).then(j=>{drv.sl=j.on===0;if(j.on){drv.ok=Date.now();lastOk=drv.ok;}dShow(j);}).catch(()=>{}).finally(()=>{clearTimeout(tm);drv.fly=false;dLink();});}
+function dLink(){const bad=Date.now()-drv.ok>600,st=$('dSt'),b=$('dGo');
+ if(bad&&drv.sl){b.disabled=false;b.className='go';if(b._t!='W'){b._t='W';b.setAttribute('aria-label','ЗАВЕСТИ');b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>';}
+  if(!drv.wk){st._t='';st.textContent='Машинка заглушена. Нажми ▶, чтобы завести';st.style.color='#ffb547';}}
+ else if(bad){b.disabled=true;st._t='';st.textContent='Нет связи: машинка тормозит';st.style.color='#ff4d6a';}return bad;}
 function dShow(j){if(!j.on)return;const e=j.e===undefined?drv.e:j.e;if(e&&!drv.goAt)drv.goAt=Date.now();if(!e)drv.goAt=0;const started=drv.e&&!e;drv.e=e;if(started)dModeSend();
  const b=$('dGo');b.disabled=false;b.className=e?'go':'';const T=e?'СТАРТ':'СТОП';if(b._t!=T){b._t=T;b.setAttribute('aria-label',T);b.innerHTML=e?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.500"/></svg>';}
  if(j.kmh!==undefined)$('dK').textContent=j.kmh.toFixed(1);if(j.pct!==undefined){$('dB').textContent=j.pct>=0?j.pct+'%':'';$('dBf').setAttribute('width',Math.max(0,j.pct)*.27);$('dBf').setAttribute('fill',j.pct<=20?'#ff4d6a':j.pct<=40?'#ffb547':'#2ee59d');}
@@ -616,8 +619,11 @@ function dShow(j){if(!j.on)return;const e=j.e===undefined?drv.e:j.e;if(e&&!drv.g
  if(j.lt!==undefined)document.querySelectorAll('#dLg button').forEach(x=>{const k=x.dataset.k;x.classList.toggle('on',!!(j.lt&(k=='l0'?1:k=='l1'?2:8)));});
  if(j.h!==undefined){drv.h=j.h;if(!e&&Date.now()-drv.mAt>1500&&drv.m>1&&!j.h){drv.m=0;dModeUI();}}}   // горка выключилась сама по времени
 let dTap=false;
-$('dGo').addEventListener('pointerdown',e=>{e.preventDefault();if(drv.e&&drv.goAt){dTap=Date.now()-drv.goAt>1200;return;}dTap=false;$('dS')._drop();$('dG')._drop();dKnob();sendStop();});
-$('dGo').onclick=()=>{if(!dTap)return;dTap=false;fetch('/arm').then(r=>{if(!r.ok)r.text().then(toast);}).catch(()=>toast('Нет связи'));};
+$('dGo').addEventListener('pointerdown',e=>{e.preventDefault();if(drv.sl&&Date.now()-drv.ok>600){dTap=true;return;}if(drv.e&&drv.goAt){dTap=Date.now()-drv.goAt>1200;return;}dTap=false;$('dS')._drop();$('dG')._drop();dKnob();sendStop();});
+$('dGo').onclick=()=>{if(!dTap)return;dTap=false;
+ if(drv.sl&&Date.now()-drv.ok>600){if(drv.wk)return;drv.wk=1;$('dSt')._t='';$('dSt').textContent='ЗАВОЖУ…';$('dSt').style.color='#2ee59d';
+  wakeQ('').then(toast).catch(()=>toast('Дисплей не отвечает')).finally(()=>{drv.wk=0;});return;}
+ fetch('/arm').then(r=>{if(!r.ok)r.text().then(toast);}).catch(()=>toast('Нет связи'));};
 document.querySelectorAll('#dLg button').forEach(b=>b.onclick=()=>fetch('/light?t='+b.dataset.k[1]).catch(()=>toast('Нет связи')));
 /* режимы: 0 обычный, 1 автопилот (газ держится сам, пока палец на экране), 2 на горку, 3 с горки. Выбрал до СТАРТа — включится со СТАРТом. */
 function dModeUI(){document.querySelectorAll('#dMd button').forEach(x=>x.classList.toggle('on',+x.dataset.m==drv.m));}
@@ -669,13 +675,13 @@ function sendStop(){fetch('/stop').catch(()=>toast('Нет связи'));toast('
 let tapGo=false;
 $('stop').addEventListener('pointerdown',()=>{tapGo=goAt>0&&Date.now()-goAt>1500;if(!tapGo)sendStop();});
 $('stop').onclick=()=>{if(tapGo&&goAt){tapGo=false;if(ctl==1){dOpen();return;}fetch('/arm').catch(()=>toast('Нет связи'));toast('▶ СТАРТ');}};
+const wakeQ=q=>fetch('/dwake'+q).then(r=>r.status==409&&!q&&confirm('Дисплей думает, что машинка на зарядке. Зарядку снял?')?wakeQ('?chg=off'):r.text());
 $('eng').onclick=()=>{const e=$('eng');
  if(engOn){if(!confirm('Заглушить машинку? Она остановится и уснёт.'))return;
   e.disabled=true;e.textContent='ГЛУШУ…';
-  fetch('/doff').then(r=>r.text()).then(t=>{offUntil=Date.now()+4000;toast(t);engOn=false;}).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}
+  fetch('/doff').then(r=>r.text().then(t=>{toast(t);if(r.ok){offUntil=Date.now()+4000;engOn=false;}})).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}
  else{e.disabled=true;e.textContent='ЗАВОЖУ…';offUntil=0;
-  const wake=q=>fetch('/dwake'+q).then(r=>r.status==409&&!q&&confirm('Дисплей думает, что машинка на зарядке. Зарядку снял?')?wake('?chg=off'):r.text());
-  wake('').then(t=>toast(t)).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}};
+  wakeQ('').then(t=>toast(t)).catch(()=>toast('Дисплей не отвечает')).finally(()=>{e.disabled=false;engUI(engOn);});}};
 setInterval(()=>{if(busy||document.hidden||drv.on)return;busy=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),1500);
  fetch('/s',{signal:ac.signal}).then(r=>r.json()).then(j=>{lastOk=Date.now();const on=lastOk>offUntil;engUI(on);runUI(!!j.e,on);show(j);$('dot').className='dot on';$('linkT').textContent='на связи';})
  .catch(()=>{$('dot').className='dot off';$('linkT').textContent='нет связи';if(Date.now()-lastOk>3000){engUI(false);runUI(false,false);}}).finally(()=>{clearTimeout(tm);busy=false;});},300);

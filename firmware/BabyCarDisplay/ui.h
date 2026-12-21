@@ -1163,6 +1163,11 @@ void drawUpdateProgress() {
   last = millis();
   if (scr == S_UPDATE && screenOn) uiRender();
 }
+void updFailMsg() {                 // v1.3.37: не вышло — почему, словами (раньше причина уходила только в USB)
+  Serial.println(carUpd.err);
+  if (carUpd.err.length()) snprintf(upMsg, sizeof(upMsg), "%s", tr(carUpd.err.c_str()));
+  else strlcpy(upMsg, "Не вышло — в машинке старая версия", sizeof(upMsg));
+}
 void runSdUpdate() {
   if (!sdReady || !sdFile) return;
   File f = SD.open(updFile());
@@ -1174,16 +1179,14 @@ void runSdUpdate() {
     f.close(); fwSniffFile(updFile());
     if (fwCheckCar()) { upState = UP_FAIL; strlcpy(upMsg, fwErr, sizeof(upMsg)); return; }
     f = SD.open(updFile());
-    MD5Builder md5; md5.begin(); md5.addStream(f, f.size()); md5.calculate();
-    String sum = md5.toString();
-    f.seek(0);
+    if (!f) { upState = UP_FAIL; strcpy(upMsg, "Не открыть файл"); return; }
     strcpy(upMsg, "Заливаю в машинку…"); drawUpdateScreen();
-    bool ok = carUpd.begin(f.size(), sum);
+    bool ok = carUpd.begin(0, "");     // v1.3.37: как с телефона (с размером и md5 с карты не шло)
     while (ok && f.available()) { size_t n = f.read(buf, sizeof(buf)); ok = carUpd.write(buf, n); }
     if (ok) ok = carUpd.finish();
     f.close();
     if (ok) { upState = UP_OK; strcpy(upMsg, "Готово! Машинка перезапускается"); updSkip = true; }
-    else { upState = UP_FAIL; strcpy(upMsg, "Не вышло — в машинке старая версия"); Serial.println(carUpd.err); }
+    else { upState = UP_FAIL; updFailMsg(); }
   } else {
     // v1.3.22: сначала проверить, что на карте прошивка дисплея, а не машинки
     strcpy(upMsg, "Проверяю файл…"); drawUpdateScreen();
@@ -2314,11 +2317,8 @@ void netInstall() {
 bool carFromFlash(uint32_t size) {            // прошивка машинки из флеша дисплея — по проводу
   const esp_partition_t* part = esp_ota_get_next_update_partition(nullptr);
   static uint8_t buf[2048];
-  MD5Builder md5; md5.begin();
-  for (uint32_t a = 0; a < size; a += sizeof(buf)) { size_t n = min<uint32_t>(sizeof(buf), size - a); if (esp_partition_read(part, a, buf, n)) return false; md5.add(buf, n); }
-  md5.calculate();
   strlcpy(upMsg, "Заливаю в машинку…", sizeof(upMsg)); upPct = 0; drawUpdateScreen();
-  bool ok = carUpd.begin(size, md5.toString());
+  bool ok = carUpd.begin(0, "");
   for (uint32_t a = 0; ok && a < size; a += sizeof(buf)) { size_t n = min<uint32_t>(sizeof(buf), size - a); ok = esp_partition_read(part, a, buf, n) == ESP_OK && carUpd.write(buf, n); }
   return ok && carUpd.finish();
 }
@@ -2328,7 +2328,7 @@ void netInstallDone() {                       // загрузка кончила
     bool ok = carOnline() && car.e && carFromFlash(flashCar);
     flashCar = 0;
     if (ok) { onCar[0] = 0; upState = UP_OK; strlcpy(upMsg, "Готово! Машинка перезапускается", sizeof(upMsg)); updChain = dispOnNet(); }
-    else { updChain = false; upState = UP_FAIL; strlcpy(upMsg, "Не вышло — в машинке старая версия", sizeof(upMsg)); }
+    else { updChain = false; upState = UP_FAIL; updFailMsg(); }
   } else if (netReboot) {
     upState = UP_OK; strlcpy(upMsg, "Готово! Перезапуск…", sizeof(upMsg)); drawUpdateScreen(); updRestart(1500);
   } else { updChain = false; upState = UP_FAIL; strlcpy(upMsg, netMsg, sizeof(upMsg)); }

@@ -5,6 +5,7 @@
 # После правки: python -X utf8 tools/i18n.py
 
 [both]
+Идёт обновление — глушить нельзя|Updating — can't switch off now
 Глазки|Оченята|Eyes|Ojitos
 Сердце|Серце|Heart|Corazón
 Стартёр|Стартер|Starter|Arranque
@@ -113,6 +114,7 @@ ESP ЗАВИСЛА и перезагрузилась|ESP ЗАВИСЛА і пе�
 Не докачал: файл пришёл битый|Download failed: file is damaged
 
 [disp]
+Телефон: сеть %s, 192.168.4.1|Phone: network %s, 192.168.4.1
 качаю из интернета… %d%%|downloading… %d%%
 Дом: %s|Home: %s
 работает ✓|works ✓
@@ -539,6 +541,7 @@ Wi-Fi пока нет|no home Wi-Fi yet
 Обновлено. Машинка снова спит|Updated. The car is asleep again
 
 [web]
+Машинка заглушена. Нажми ▶, чтобы завести|The car is off. Tap ▶ to start it
 связь…|зв'язок…|connecting…|conectando…
 на связи|на зв'язку|online|conectado
 нет связи|немає зв'язку|offline|sin conexión
