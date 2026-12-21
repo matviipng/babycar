@@ -35,9 +35,9 @@
 #include <esp_core_dump.h>
 
 #ifdef DISPLAY_LINK                       // сборка «машинка с дисплеем» (tools/build.sh car): без Wi-Fi, связь по проводу
-#define VERSION "v1.2.27"
+#define VERSION "v1.2.28"
 #else
-#define VERSION "v0.9.27"
+#define VERSION "v0.9.28"
 #endif
 
 // ================== НАСТРОЙКИ, КОТОРЫЕ НЕ МЕНЯЮТСЯ С ТЕЛЕФОНА ==================

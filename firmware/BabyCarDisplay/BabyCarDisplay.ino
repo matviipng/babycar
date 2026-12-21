@@ -52,7 +52,7 @@ struct Note { uint16_t f, ms; };   // звук: частота (0 — пауза
 #include "soc/gpio_sig_map.h"
 #include "trip.h"
 #include "about.h"
-#define DVERSION "v1.3.38"
+#define DVERSION "v1.3.39"
 #include "fwsig.h"
 #include "intro.h"                  // заставки при запуске
 FwSig sigCar(SIG_CAR), sigDisp(SIG_DISP);   // v1.3.22: защита от чужой и старой прошивки
