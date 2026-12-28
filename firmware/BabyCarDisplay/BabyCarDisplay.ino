@@ -52,7 +52,7 @@ struct Note { uint16_t f, ms; };   // звук: частота (0 — пауза
 #include "soc/gpio_sig_map.h"
 #include "trip.h"
 #include "about.h"
-#define DVERSION "v1.3.40"
+#define DVERSION "v1.3.41"
 #include "fwsig.h"
 #include "intro.h"                  // заставки при запуске
 FwSig sigCar(SIG_CAR), sigDisp(SIG_DISP);   // v1.3.22: защита от чужой и старой прошивки
@@ -143,15 +143,17 @@ LGFX lcd;
 LGFX_Sprite spr(&lcd);
 
 // ================== СОСТОЯНИЕ МАШИНКИ (с провода) ==================
-const int NK = 41;
+const int NK = 59;
 const char* CFG_KEYS[NK] = {"max", "cru", "rev", "str", "ast", "acc", "cst", "sht", "shp", "kck",
                             "ldr", "ltl", "lbr", "lth", "lhi", "lhz", "hzm", "lbn", "lbo",
                             "clP", "clA", "clT", "clH", "dsP", "dsA", "dsS", "dsB", "dsT", "dsH", "suP", "suA", "suS", "auT",
-                            "lmp", "w0", "w1", "w2", "w3", "w4", "w5", "ctl"};
+                            "lmp", "w0", "w1", "w2", "w3", "w4", "w5", "ctl", "srk", "sst",
+                            "smn", "sdz", "cSt", "cRk", "cAs", "dSt", "dRk", "dAs", "uSt", "uRk", "aSt", "aRk", "aAs", "hHc", "hHd", "hHt"};
 enum { K_MAX, K_CRU, K_REV, K_STR, K_AST, K_ACC, K_CST, K_SHT, K_SHP, K_KCK,
        K_LDR, K_LTL, K_LBR, K_LTH, K_LHI, K_LHZ, K_HZM, K_LBN, K_LBO,
        K_CLP, K_CLA, K_CLT, K_CLH, K_DSP, K_DSA, K_DSS, K_DSB, K_DST, K_DSH, K_SUP, K_SUA, K_SUS, K_AUT,
-       K_LMP, K_W0, K_W1, K_W2, K_W3, K_W4, K_W5, K_CTL };
+       K_LMP, K_W0, K_W1, K_W2, K_W3, K_W4, K_W5, K_CTL, K_SRK, K_SST,
+       K_SMN, K_SDZ, K_C_ST, K_C_RK, K_C_AS, K_D_ST, K_D_RK, K_D_AS, K_U_ST, K_U_RK, K_A_ST, K_A_RK, K_A_AS, K_HHC, K_HHD, K_HHT };
 struct Car {
   uint32_t lastS = 0;
   int e = 1, a = 0, sup = 0, upd = 0, thr = 0, str = 0, v100 = 0, pct = -1, pad = 0, pb = -1, lt = 0;

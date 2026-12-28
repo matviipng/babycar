@@ -327,10 +327,39 @@ font-weight:700;transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:9;bo
   <div class="set"><div class="row"><span>Остановка, когда отпустил газ</span><b><i id="v_cst"></i> с</b></div><input type="range" id="cst" min="5" max="50" step="5" data-d="10"><p>L2 на ходу вперёд — тормоз быстрее</p></div>
  </div>
  <div class="card"><h3>Руль</h3>
-  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_str"></i>%</b></div><input type="range" id="str" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_str"></i>%</b></div><input type="range" id="str" min="30" max="100" step="5"><p>На ходу</p></div>
+  <div class="set"><div class="row"><span>Сила руля на месте</span><b><i id="v_sst"></i>%</b></div><input type="range" id="sst" min="30" max="100" step="5"><p>Машина стоит — руль тяжелее</p></div>
+  <div class="set"><div class="row"><span>Резкость руля</span><b><i id="v_srk"></i>/10</b></div><input type="range" id="srk" min="0" max="10" step="1"><p>0 — плавно, за 1 с. 10 — сразу на полную</p></div>
+  <div class="set"><div class="row"><span>Сила с малого наклона</span><b><i id="v_smn"></i>%</b></div><input type="range" id="smn" min="0" max="80" step="5"><p>Сколько силы, когда стик чуть-чуть наклонил</p></div>
+  <div class="set"><div class="row"><span>Мёртвая зона стика</span><b><i id="v_sdz"></i>%</b></div><input type="range" id="sdz" min="5" max="30" step="1"><p>Меньше — руль отзывается раньше</p></div>
   <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_ast"></i>%</b></div><input type="range" id="ast" min="0" max="50" step="5"><p>Внутреннее колесо слабее, внешнее чуть сильнее. 0 — выкл</p></div>
   <div class="set"><div class="row"><span>Защита руля: через</span><b><i id="v_sht"></i> с</b></div><input type="range" id="sht" min="10" max="60" step="5" data-d="10"><p>Чуть больше, чем руль идёт от края до края</p></div>
   <div class="set"><div class="row"><span>Защита руля: сила в упоре</span><b><i id="v_shp"></i>%</b></div><input type="range" id="shp" min="20" max="80" step="5"><p>Мотор руля не греется в упоре</p></div>
+ </div>
+ <div class="card"><h3>Удержание на горке</h3>
+  <p>В режимах ↑ и ↓: отпустил газ или нажал L1 — машинка стоит, моторы держат. Катится назад — прибавь, ползёт вперёд — убавь</p>
+  <div class="set"><div class="row"><span>На подъёме держать</span><b><i id="v_hHc"></i>%</b></div><input type="range" id="hHc" min="0" max="50" step="5"><p>0 — не держать</p></div>
+  <div class="set"><div class="row"><span>На спуске держать</span><b><i id="v_hHd"></i>%</b></div><input type="range" id="hHd" min="0" max="50" step="5"><p>0 — не держать</p></div>
+  <div class="set"><div class="row"><span>Держать до</span><b><i id="v_hHt"></i> с</b></div><input type="range" id="hHt" min="5" max="120" step="5"><p>Потом обычный тормоз моторами</p></div>
+ </div>
+ <div class="card"><h3>Руль в режимах</h3>
+  <p>Сила, резкость и помощь в повороте отдельно для каждого режима. Обычный — в карточке «Руль»</p>
+  <h4>Подъём</h4>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_cSt"></i>%</b></div><input type="range" id="cSt" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Резкость руля</span><b><i id="v_cRk"></i>/10</b></div><input type="range" id="cRk" min="0" max="10" step="1"></div>
+  <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_cAs"></i>%</b></div><input type="range" id="cAs" min="0" max="50" step="5"></div>
+  <h4>Спуск</h4>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_dSt"></i>%</b></div><input type="range" id="dSt" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Резкость руля</span><b><i id="v_dRk"></i>/10</b></div><input type="range" id="dRk" min="0" max="10" step="1"></div>
+  <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_dAs"></i>%</b></div><input type="range" id="dAs" min="0" max="50" step="5"></div>
+  <h4>SUPER</h4>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_uSt"></i>%</b></div><input type="range" id="uSt" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Резкость руля</span><b><i id="v_uRk"></i>/10</b></div><input type="range" id="uRk" min="0" max="10" step="1"></div>
+  <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_suS"></i>%</b></div><input type="range" id="suS" min="0" max="50" step="5"></div>
+  <h4>Автопилот</h4>
+  <div class="set"><div class="row"><span>Сила руля</span><b><i id="v_aSt"></i>%</b></div><input type="range" id="aSt" min="30" max="100" step="5"></div>
+  <div class="set"><div class="row"><span>Резкость руля</span><b><i id="v_aRk"></i>/10</b></div><input type="range" id="aRk" min="0" max="10" step="1"></div>
+  <div class="set"><div class="row"><span>Помощь в повороте</span><b><i id="v_aAs"></i>%</b></div><input type="range" id="aAs" min="0" max="50" step="5"></div>
  </div>
  <div class="card"><h3>Свет</h3>
   <div class="set"><div class="row"><span>ДХО (ленты спереди)</span><b><i id="v_ldr"></i>%</b></div><input type="range" id="ldr" min="0" max="100" step="5"></div>
@@ -490,7 +519,7 @@ font-weight:700;transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:9;bo
 const $=id=>document.getElementById(id);
 const DEMO=location.protocol=='file:'||location.search.includes('demo');
 /* ---------- демо-режим для проверки без машинки ---------- */
-if(DEMO){let hl0=0;const t0=Date.now(),q0=new URLSearchParams(location.search);let cfg={max:30,cru:30,rev:50,str:80,ast:25,acc:20,cst:20,sht:30,shp:50,kck:15,ldr:35,ltl:20,lbr:50,lth:75,lhi:100,lhz:100,hzm:5,lbn:20,lbo:0,ctl:q0.has('phone')?1:0},run=5,e=0,w=[0,1,2,3,4,5],lm=228,brk=0,
+if(DEMO){let hl0=0;const t0=Date.now(),q0=new URLSearchParams(location.search);let cfg={max:30,cru:30,rev:50,str:80,sst:100,srk:6,smn:30,sdz:12,cSt:80,cRk:6,cAs:25,dSt:80,dRk:6,dAs:25,uSt:100,uRk:10,suS:50,aSt:80,aRk:6,aAs:25,hHc:12,hHd:10,hHt:20,ast:25,acc:20,cst:20,sht:30,shp:50,kck:15,ldr:35,ltl:20,lbr:50,lth:75,lhi:100,lhz:100,hzm:5,lbn:20,lbo:0,ctl:q0.has('phone')?1:0},run=5,e=0,w=[0,1,2,3,4,5],lm=228,brk=0,
   lg=[[7,2710,1,'СТОП кнопкой Options',0,0,1,1,0,125,121],[7,2650,7,'АКБ просела ниже 9.5 В на ходу',72,2,1,9,0,106,63],[7,2380,13,'Режим ПОДЪЁМ',0,0,1,1,0,124,124],
       [7,60,9,'СТАРТ',0,0,1,1,0,127,127],[7,8,17,'Геймпад подключился',0,0,1,1,0,128,128],[7,0,10,'Машинка включилась',0,0,0,1,0,0,0],
       [6,412,4,'СБОЙ ПРОГРАММЫ, ESP перезагрузилась',62,2,1,1,0,118,91]];
@@ -541,7 +570,7 @@ let tab=0;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(t==tab)return;tab=t;
  const vb=[...document.querySelectorAll('nav button')].filter(x=>x.style.display!='none');vb.forEach(x=>x.classList.toggle('on',x==b));$('ind').style.transform=`translateX(${vb.indexOf(b)*100}%)`;
  document.querySelectorAll('.tab').forEach((s,i)=>s.classList.toggle('on',i==t));window.scrollTo({top:0});
- if(t==2){fetch('/stop');loadCal();}if(t==3){fetch('/stop');pins();logLoad();}if(t==4)trLoad();});
+ if(t==2){fetch('/stop?s=1');loadCal();}if(t==3){fetch('/stop?s=1');pins();logLoad();}if(t==4)trLoad();});
 
 /* ---------- спидометр ---------- */
 (()=>{let h='';for(let i=0;i<=10;i++){const a=(150+24*i)*Math.PI/180,maj=i%2==0,r1=maj?88:93,r2=100;
@@ -574,7 +603,7 @@ function car(j){const r=j.run|0,drl=r&1,hz=r&2||j.h,hd=r&4,hi=r&8;
 
 /* ---------- состояние ---------- */
 let loaded=false,drag={};
-const KEYS=['max','cru','rev','acc','kck','cst','str','ast','sht','shp','ldr','lhi','lhz','ltl','lbr','lth','hzm','lbn','lbo'];
+const KEYS=['max','cru','rev','acc','kck','cst','str','sst','srk','smn','sdz','ast','sht','shp','cSt','cRk','cAs','dSt','dRk','dAs','uSt','uRk','suS','aSt','aRk','aAs','hHc','hHd','hHt','ldr','lhi','lhz','ltl','lbr','lth','hzm','lbn','lbo'];
 function paint(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%');
  const d=+el.dataset.d||1,v=$('v_'+el.id);v.textContent=d>1?(el.value/d).toFixed(1):el.value;}
 for(const k of KEYS){const el=$(k);
@@ -659,7 +688,7 @@ function show(j){
  if(j.pad==1){$('padV').textContent='на связи';$('padS').textContent=j.pb>=0?'заряд '+j.pb+'%':'';$('padP').textContent=j.pb>=0?j.pb+'%':'🎮';
   pr.setAttribute('stroke-dasharray',`${(j.pb>=0?j.pb/100:1)*100.5} 101`);}
  else{$('padV').textContent=j.pad==2?'жду новый':j.pad==3?'выкл (прошивка)':'нет';$('padS').textContent='Create + PS';$('padP').textContent='🎮';pr.setAttribute('stroke-dasharray','0 101');}
- for(const k of KEYS){if(drag[k])continue;const el=$(k);if(+el.value!==j.cfg[k]||!loaded){el.value=j.cfg[k];paint(el);}}
+ for(const k of KEYS){if(drag[k]||j.cfg[k]===undefined)continue;const el=$(k);if(+el.value!==j.cfg[k]||!loaded){el.value=j.cfg[k];paint(el);}}
  $('upT').textContent='работает '+hms(j.up)+' · старт: '+j.rr+(j.bad?' · сбоев: '+j.bad+' ('+j.lb+')':'');
  loaded=true;}
 let busy=false,hasDisp=false;

@@ -5,6 +5,38 @@
 # После правки: python -X utf8 tools/i18n.py
 
 [both]
+Держать на месте|Hold in place
+Держать до|Hold for up to
+Держать: отпустил газ — стоит. Ползёт — прибавь.|Hold: release the gas and it stays. Creeps — add more.
+Удержание на горке|Hill hold
+В режимах ↑ и ↓: отпустил газ или нажал L1 — машинка стоит, моторы держат. Катится назад — прибавь, ползёт вперёд — убавь|In ↑ and ↓ modes: release the gas or press L1 and the motors hold the car. Rolls back — add more, creeps forward — less
+На подъёме держать|Hold on climb
+На спуске держать|Hold on descent
+0 — не держать|0 — off
+Потом обычный тормоз моторами|Then the usual motor brake
+Общие|General
+Малый наклон|Small tilt
+Мёртвая зона|Dead zone
+На месте: машина стоит, руль тяжелее.|Stopped: steering is heavier.
+Малый наклон: сила, когда стик чуть-чуть.|Small tilt: force with a slight stick push.
+Сила|Force
+Резкость: 0 — плавно (1 с), 10 — сразу.|Sharpness: 0 — smooth (1 s), 10 — instant.
+Помощь: внутреннее колесо слабее.|Assist: inner wheel runs slower.
+В SUPER руль на полную при любом наклоне.|In SUPER steering is full at any tilt.
+Руль в режимах|Steering per mode
+Сила, резкость и помощь в повороте отдельно для каждого режима. Обычный — в карточке «Руль»|Force, sharpness and turn assist for each mode. Normal mode is in the Steering card
+Сила с малого наклона|Force at small tilt
+Сколько силы, когда стик чуть-чуть наклонил|How much force with a slight stick push
+Мёртвая зона стика|Stick dead zone
+Меньше — руль отзывается раньше|Smaller — steering reacts sooner
+На ходу|While driving
+Сила руля на месте|Steering force when stopped
+Машина стоит — руль тяжелее|Steering is heavier when the car stands
+Резкость руля|Steering sharpness
+0 — плавно, за 1 с. 10 — сразу на полную|0 — smooth, over 1 s. 10 — full power at once
+Сила на ходу|Force driving
+Сила на месте|Force stopped
+Резкость|Sharpness
 Не докачал: нет связи с сервером (%d, TLS %d, память %u/%u КБ)|Download failed: cannot reach the server (%d, TLS %d, memory %u/%u KB)
 Идёт обновление — глушить нельзя|Updating — can't switch off now
 Глазки|Оченята|Eyes|Ojitos

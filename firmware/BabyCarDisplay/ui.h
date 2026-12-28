@@ -138,7 +138,7 @@ enum Act : uint8_t {
   A_WSEL, A_WTEST, A_WANS, A_WREDO, A_WSTART, A_WSAVE2,
   A_LANS, A_LAGAIN, A_LSAVE, A_BRAKE, A_CHGOFF, A_WIFI, A_UPOFFER, A_DEMO, A_WIFI15, A_UPDONE, A_INTRO, A_INSKIP, A_NETCHK, A_UPALL, A_UPLATER, A_LANG,
   A_SETNEXT, A_SETBACK, A_SETLANG, A_SETWAKE, A_SETAGAIN, A_FACTORY, A_CTL,
-  A_KEY, A_KDEL, A_KLAY, A_KOK, A_KBNAME, A_NET, A_NETSCAN, A_NETPAGE, A_NETS, A_HOW, A_KBAP
+  A_KEY, A_KDEL, A_KLAY, A_KOK, A_KBNAME, A_NET, A_NETSCAN, A_NETPAGE, A_NETS, A_HOW, A_KBAP, A_STAB
 };
 struct Zone { int16_t x, y, w, h; uint8_t id, kind; int16_t arg, lo, hi, step, tw; uint16_t ms; };
 const int NZ = 64;
@@ -687,16 +687,18 @@ void drawModes() {
   switch (mTab) {
     case 0:
       help(66, "↑ на геймпаде. Больше силы в горку, мягкий разгон.");
-      slRow(y, K_CLP, "Мощность", 30, 100, 5, 1, "%"); slRow(y + 26, K_CLA, "Разгон", 10, 100, 5, 10, " с");
-      slRow(y + 52, K_CLT, "Сам выкл через", 10, 250, 10, 1, " с"); togRow(y + 78, K_CLH, "Мигать аварийкой");
-      help(y + 116, "Мощность — потолок газа на подъёме (обычный тоже,");
-      help(y + 130, "если он выше). Повторное ↑ или СТОП — выключить.");
+      slRow(y, K_CLP, "Мощность", 30, 100, 5, 1, "%"); slRow(y + 23, K_CLA, "Разгон", 10, 100, 5, 10, " с");
+      slRow(y + 46, K_CLT, "Сам выкл через", 10, 250, 10, 1, " с");
+      slRow(y + 69, K_HHC, "Держать на месте", 0, 50, 5, 1, "%"); slRow(y + 92, K_HHT, "Держать до", 5, 120, 5, 1, " с");
+      togRow(y + 115, K_CLH, "Мигать аварийкой");
+      help(y + 150, "Держать: отпустил газ — стоит. Ползёт — прибавь.");
       break;
     case 1:
       help(66, "↓ на геймпаде. Медленно вниз, отпустил газ — тормозит.");
-      slRow(y, K_DSP, "Скорость", 20, 100, 5, 1, "%"); slRow(y + 26, K_DSA, "Разгон", 10, 120, 5, 10, " с");
-      slRow(y + 52, K_DSS, "Остановка", 5, 30, 1, 10, " с"); slRow(y + 78, K_DSB, "Назад разгон", 5, 40, 5, 10, " с");
-      slRow(y + 104, K_DST, "Сам выкл через", 10, 250, 10, 1, " с"); togRow(y + 130, K_DSH, "Мигать аварийкой");
+      slRow(y, K_DSP, "Скорость", 20, 100, 5, 1, "%"); slRow(y + 23, K_DSA, "Разгон", 10, 120, 5, 10, " с");
+      slRow(y + 46, K_DSS, "Остановка", 5, 30, 1, 10, " с"); slRow(y + 69, K_DSB, "Назад разгон", 5, 40, 5, 10, " с");
+      slRow(y + 92, K_DST, "Сам выкл через", 10, 250, 10, 1, " с"); slRow(y + 115, K_HHD, "Держать на месте", 0, 50, 5, 1, "%");
+      togRow(y + 138, K_DSH, "Мигать аварийкой");
       break;
     case 2:
       help(66, "Держи ↑ 5 секунд. Полная сила, руль сразу на полную.");
@@ -711,30 +713,38 @@ void drawModes() {
   }
 }
 
+int sTab = 1;   // v1.3.41: вкладка руля: 0 общие, 1 обычный, 2 подъём, 3 спуск, 4 SUPER, 5 авто
 void drawSteer() {
   cv.bg();
   hdr("РУЛЬ");
-  slRow(30, K_STR, "Сила руля", 30, 100, 5, 1, "%");
-  slRow(56, K_AST, "Помощь в повороте", 0, 50, 5, 1, "%");
-  slRow(82, K_SHT, "Защита через", 10, 60, 1, 10, " с");
-  slRow(108, K_SHP, "Сила в упоре", 20, 80, 5, 1, "%");
-  float T = 6.0f, t = fmodf(millis() / 1000.0f, T);
-  float ang = (t < 3 ? sinf(t / 3 * PI / 2) : (t < 5 ? 1 : 1 - (t - 5))) * 90;
-  float sht = max(10, getV(K_SHT)) / 10.0f, held = t > 1 && t < 5 ? t - 1 : 0;
-  int cx = 58, cy = 202;
-  cv.arc(cx, cy, 30, 33, 270, 270 + 360 * min(1.0f, held / sht), held >= sht ? U_ORG : U_CY);
-  cv.ring(cx, cy, 24, U_TX2); cv.ring(cx, cy, 23, U_TX2); cv.ring(cx, cy, 22, U_TX2);
-  float a = (ang - 90) * PI / 180;
-  for (int k = 0; k < 3; k++) {
-    float b = a + k * 2 * PI / 3 + PI / 2;
-    cv.wl(cx, cy, cx + cosf(b) * 22, cy + sinf(b) * 22, 2.0f, U_TX2);
+  const char* N[6] = {"Общие", "Обычный", "Подъём", "Спуск", "SUPER", "Авто"};
+  const uint32_t C[6] = {U_TX2, U_CY, U_YEL, U_GRN, U_PNK, U_CY};
+  for (int i = 0; i < 6; i++) {
+    int x = 4 + i * 52; bool on = i == sTab;
+    cv.panel(x, 30, 50, 26, 8, on ? mix(U_PAN, C[i], 0.15f) : U_PAN, on ? C[i] : U_LINE);
+    cv.text(N[i], x + 25, 43, FT_S, on ? C[i] : U_TX2, TD_MC);
+    zone(x, 28, 50, 30, A_STAB, i);
   }
-  cv.circle(cx, cy, 6, U_CY);
-  char b[64];
-  snprintf(b, sizeof(b), tr("Держишь руль в упор дольше %.1f с —"), sht); help(176, b, 104);
-  snprintf(b, sizeof(b), tr("сила падает до %d%%: мотор руля не греется."), max(0, getV(K_SHP))); help(192, b, 104);
-  help(212, "Помощь в повороте: внутреннее колесо", 104);
-  help(226, "слабее, машинка поворачивает круче.", 104);
+  int y = 66;
+  if (sTab == 0) {
+    slRow(y, K_SST, "Сила на месте", 30, 100, 5, 1, "%");
+    slRow(y + 26, K_SMN, "Малый наклон", 0, 80, 5, 1, "%");
+    slRow(y + 52, K_SDZ, "Мёртвая зона", 5, 30, 1, 1, "%");
+    slRow(y + 78, K_SHT, "Защита через", 10, 60, 1, 10, " с");
+    slRow(y + 104, K_SHP, "Сила в упоре", 20, 80, 5, 1, "%");
+    help(y + 138, "На месте: машина стоит, руль тяжелее.");
+    help(y + 152, "Малый наклон: сила, когда стик чуть-чуть.");
+  } else {
+    static const uint8_t KS[5][3] = {{K_STR, K_SRK, K_AST}, {K_C_ST, K_C_RK, K_C_AS}, {K_D_ST, K_D_RK, K_D_AS},
+                                     {K_U_ST, K_U_RK, K_SUS}, {K_A_ST, K_A_RK, K_A_AS}};
+    const uint8_t* k = KS[sTab - 1];
+    slRow(y, k[0], "Сила", 30, 100, 5, 1, "%");
+    slRow(y + 26, k[1], "Резкость", 0, 10, 1, 1, "/10");
+    slRow(y + 52, k[2], "Помощь в повороте", 0, 50, 5, 1, "%");
+    help(y + 90, "Резкость: 0 — плавно (1 с), 10 — сразу.");
+    help(y + 104, "Помощь: внутреннее колесо слабее.");
+    if (sTab == 4) help(y + 118, "В SUPER руль на полную при любом наклоне.");
+  }
 }
 
 void drawPad() {
@@ -2129,6 +2139,7 @@ void onAction(const Zone& z) {
     case A_LT: { char b[20]; snprintf(b, sizeof(b), "/light?t=%d", z.arg); linkReq(0, b); break; }   // свет покажет ответ машинки
     case A_TOG: setV(z.arg, getV(z.arg) > 0 ? 0 : 1, true); break;
     case A_MTAB: mTab = z.arg; break;
+    case A_STAB: sTab = z.arg; break;
     case A_CTL: setV(K_CTL, z.arg, true); break;
     case A_PAIR: { int c; String b; if (linkCall("/pair", c, b, 900) && c == 200) toast("Жду новый геймпад: Create + PS", 4000); else toast("Машинка не ответила", 3000); break; }
     case A_LOGCLR: { int c; String b; if (linkCall("/logclr", c, b, 900) && c == 200) { logN = 0; toast("Журнал очищен"); } else toast("Машинка не ответила", 3000); break; }

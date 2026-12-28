@@ -35,9 +35,9 @@
 #include <esp_core_dump.h>
 
 #ifdef DISPLAY_LINK                       // сборка «машинка с дисплеем» (tools/build.sh car): без Wi-Fi, связь по проводу
-#define VERSION "v1.2.28"
+#define VERSION "v1.2.31"
 #else
-#define VERSION "v0.9.28"
+#define VERSION "v0.9.31"
 #endif
 
 // ================== НАСТРОЙКИ, КОТОРЫЕ НЕ МЕНЯЮТСЯ С ТЕЛЕФОНА ==================
@@ -64,6 +64,10 @@ const float BRAKE_HARD_PER_S = 4.0;      // v0.9.12: L2 до упора — до
 const float L1_BRAKE_PER_S  = 2.5;       // v0.9.13: L1 — резкий тормоз в любую сторону: 100% -> 0 за 0.4 с, газ не работает (без СТОПа)
 const float SMOOTH_S        = 0.60;      // сглаживание газа при разгоне: убирает рывок на старте (было 0.35)
 const float KICK_FADE       = 0.06;      // «старт моторов» подмешивается плавно, пока газ растёт от 0 до 6% (раньше — скачком)
+const float KICK_RISE_S     = 1.2;       // v1.2.29: с места порог набирается за 1.2 с (как софт-старт), а не за полсекунды
+const float KICK_RISE_HILL  = 0.4;       // на ПОДЪЁМЕ и в SUPER — быстрее, чтобы не скатывалась назад
+float kickG = 0;                         // доля порога сейчас: 0 стоим → 1 поехали
+const float STEER_STILL_THR = 0.03;      // машина стоит (газ < 3%) — руль с силой «на месте» (cfg.sSt) вместо «Сила руля»
 const float REV_ACCEL_K     = 1.5;       // назад разгон в 1.5 раза дольше, чем вперёд
 const uint32_t PAD_TIMEOUT_MS = 500;     // нет данных от геймпада 0.5 с -> сразу СТОП с торможением
 // v1.2.26: управление с телефона (cfg.ctl = 1). Телефон шлёт /drv 10 раз в секунду; пропал — сначала отпустить газ, потом СТОП с тормозом
@@ -72,7 +76,7 @@ const float PHONE_MAX = 0.50, PHONE_MAX_CLIMB = 0.60;   // потолок газ
 const uint32_t BRAKE_HOLD_MS  = 600000;  // v0.9.12: после СТОПа моторы держат тормоз 10 мин (было 3 с — на горке катилась).
                                          // Отпустить раньше: ✕ на геймпаде в СТОПе или кнопка на телефоне.
 const float TRIG_DEAD  = 0.04;           // мёртвая зона курков
-const float STICK_DEAD = 0.12;           // мёртвая зона стика руля
+// мёртвая зона стика руля — настройка cfg.sDz (v1.2.31, было 0.12)
 const float FULL_SPEED_KMH = 5.0;        // скорость при 100% газа — замерь и впиши свою
 const int AP_CHANNEL = 6;                // постоянный канал Wi-Fi
 const uint32_t WIFI_HOLD_MS = 2000;      // сколько держать □, чтобы включить/выключить Wi-Fi
@@ -161,6 +165,14 @@ struct Config {
   uint8_t suP = 100, suA = 10, suS = 50;                     // SUPER: потолок %, разгон (десятые с), помощь в повороте %
   uint8_t auT = 0;                                           // автопилот сам выкл через, мин (0 — нет)
   uint8_t ctl = 0;                                           // v1.2.26: чем управляем — 0 геймпад, 1 телефон
+  uint8_t sRk = 6, sSt = 100;                                // v1.2.31: резкость руля 0..10 (0 — набор 1 с, 10 — сразу), сила руля на месте %
+  uint8_t sMn = 30, sDz = 12;                                // сила руля с малого наклона стика %, мёртвая зона стика %
+  // руль в режимах: сила %, резкость 0..10, помощь в повороте % (у SUPER помощь — suS)
+  uint8_t cSt = 80, cRk = 6, cAs = 25;                       // ПОДЪЁМ
+  uint8_t dSt = 80, dRk = 6, dAs = 25;                       // СПУСК
+  uint8_t uSt = 100, uRk = 10;                               // SUPER
+  uint8_t aSt = 80, aRk = 6, aAs = 25;                       // АВТОПИЛОТ
+  uint8_t hHc = 12, hHd = 10, hHt = 20;                      // удержание на горке: ПОДЪЁМ вперёд %, СПУСК назад %, держать до, с
 };
 struct Range { const char* key; uint8_t Config::*field; uint8_t lo, hi; };
 const Range RANGES[] = {
@@ -180,6 +192,12 @@ const Range RANGES[] = {
   {"dsT", &Config::dsT, 10, 250}, {"dsH", &Config::dsH, 0, 1},
   {"suP", &Config::suP, 50, 100}, {"suA", &Config::suA, 10, 60}, {"suS", &Config::suS, 0, 50}, {"auT", &Config::auT, 0, 15},
   {"ctl", &Config::ctl, 0, 1},
+  {"srk", &Config::sRk, 0, 10}, {"sst", &Config::sSt, 30, 100}, {"smn", &Config::sMn, 0, 80}, {"sdz", &Config::sDz, 5, 30},
+  {"cSt", &Config::cSt, 30, 100}, {"cRk", &Config::cRk, 0, 10}, {"cAs", &Config::cAs, 0, 50},
+  {"dSt", &Config::dSt, 30, 100}, {"dRk", &Config::dRk, 0, 10}, {"dAs", &Config::dAs, 0, 50},
+  {"uSt", &Config::uSt, 30, 100}, {"uRk", &Config::uRk, 0, 10},
+  {"aSt", &Config::aSt, 30, 100}, {"aRk", &Config::aRk, 0, 10}, {"aAs", &Config::aAs, 0, 50},
+  {"hHc", &Config::hHc, 0, 50}, {"hHd", &Config::hHd, 0, 50}, {"hHt", &Config::hHt, 5, 120},
 };
 Config cfg;
 bool cfgDirty = false;
@@ -588,16 +606,27 @@ float withKick(float v, float dirMax) {
   if (hill == 1) return v;                        // СПУСК: машина катится сама, рывок с порога не нужен
   float k = min(cfg.kick / 100.0f, 0.6f * dirMax);
   if (k <= 0 || dirMax <= 0) return v;
-  float out = k * min(1.0f, a / KICK_FADE) + a * (dirMax - k) / dirMax;   // порог входит плавно, без скачка
+  float out = k * kickG * min(1.0f, a / KICK_FADE) + a * (dirMax - k) / dirMax;   // порог входит плавно, без скачка
   return v > 0 ? out : -out;
+}
+
+// v1.2.31: руль текущего режима — сила %, резкость 0..10, помощь в повороте %
+void steerSet(uint8_t& st, uint8_t& rk, uint8_t& as) {
+  if (superMode && !autoMode) { st = cfg.uSt; rk = cfg.uRk; as = cfg.suS; }
+  else if (autoMode)          { st = cfg.aSt; rk = cfg.aRk; as = cfg.aAs; }
+  else if (hill == 2)         { st = cfg.cSt; rk = cfg.cRk; as = cfg.cAs; }
+  else if (hill == 1)         { st = cfg.dSt; rk = cfg.dRk; as = cfg.dAs; }
+  else                        { st = cfg.steer; rk = cfg.sRk; as = cfg.assist; }
 }
 
 void controlStep(float dt) {   // только из motorTask, под lock
   static float holdTime = 0;
   static int holdSign = 0;
+  static float steerNow = 0;   // v1.2.30: что сейчас идёт на руль (плавно растёт к цели)
+  static float holdNow = 0, holdFor = 0;   // v1.2.31: удержание на горке — сила и сколько уже держим
   applyMap();
   if (estop) {
-    curThr = rampThr = 0; holdTime = 0; allOff();
+    curThr = rampThr = 0; holdTime = 0; steerNow = 0; holdNow = holdFor = 0; allOff();
     brakeLamp = false; brakeHard = false;
     if (diagM && millis() < diagUntil && !updating) {
       digitalWrite(PIN_EN, HIGH);
@@ -691,20 +720,50 @@ void controlStep(float dt) {   // только из motorTask, под lock
   // Защита руля: держат в одну сторону дольше holdT -> сила падает до holdP
   int sign = steerCmd > 0 ? 1 : (steerCmd < 0 ? -1 : 0);
   if (sign != 0 && sign == holdSign) holdTime += dt; else { holdSign = sign; holdTime = 0; }
-  float steer = steerCmd;
-  if (sign != 0 && holdTime > cfg.holdT / 10.0f) steer = sign * min(fabsf(steer), cfg.holdP / 100.0f);
+  float want = steerCmd;
+  uint8_t st, rk, as; steerSet(st, rk, as);
+  // v1.2.31: на месте руль тяжелее — сила «на месте» (sst), если она больше силы режима
+  if (sign != 0 && !superMode && fabsf(curThr) < STEER_STILL_THR && st > 0 && cfg.sSt > st)
+    want = sign * min(1.0f, fabsf(want) * cfg.sSt / st);
+  if (sign != 0 && holdTime > cfg.holdT / 10.0f) want = sign * min(fabsf(want), cfg.holdP / 100.0f);
+  // v1.2.30: плавный набор силы. Отпустил или повернул в другую сторону — сразу 0 (мотор тормозит), потом снова плавно
+  if (want == 0 || (steerNow != 0 && (want > 0) != (steerNow > 0))) steerNow = 0;
+  else if (fabsf(want) > fabsf(steerNow)) {
+    float rise = (10 - min(rk, (uint8_t)10)) * 0.1f;   // резкость 0 — 1 с, 6 — 0.4 с, 10 — сразу
+    if (rise <= 0) steerNow = want; else stepToward(steerNow, want, dt / rise);
+  }
+  else steerNow = want;
+  float steer = steerNow;
 
   // Помощь в повороте: внутреннее колесо слабее, внешнее чуть сильнее.
   // Поворот вправо: правое колесо внутреннее (какой провод где — знает калибровка).
-  float a = (superMode ? cfg.suS / 100.0f : cfg.assist / 100.0f) * fabsf(steerIn);
+  float a = as / 100.0f * fabsf(steerIn);
   float inner = curThr * (1 - a), outer = curThr * (1 + 0.4f * a);
   float turn = steerIn;
   float left  = turn > 0 ? outer : (turn < 0 ? inner : curThr);
   float right = turn > 0 ? inner : (turn < 0 ? outer : curThr);
   // Старт моторов: мотор не крутится, пока ШИМ ниже порога, поэтому газ начинается
   // сразу с порога и дальше растёт до предела в эту сторону (сам предел не меняется).
-  left  = withKick(left, dirMax);
-  right = withKick(right, dirMax);
+  // v1.2.29: мягкий старт — с места порог растёт по времени; встали (газ 0) — снова с нуля
+  if (fabsf(curThr) < 0.005f) kickG = 0;
+  else kickG = min(1.0f, kickG + dt / ((hill == 2 || superMode) ? KICK_RISE_HILL : KICK_RISE_S));
+  // v1.2.31: удержание на горке. Датчика скорости нет, а тормоз моторами у нуля не держит — машинка сползает.
+  // Поэтому на ПОДЪЁМЕ, когда газ отпущен (или L1) и встали, моторы слегка тянут вперёд, на СПУСКЕ — назад, до hHt секунд.
+  bool still = target == 0 && fabsf(curThr) < 0.001f;
+  float holdWant = 0;
+  if (hill && still) {
+    holdFor += dt;
+    if (holdFor < cfg.hHt) holdWant = hill == 2 ? cfg.hHc / 100.0f : -(cfg.hHd / 100.0f);
+  } else holdFor = 0;
+  if (!still) holdNow = 0;
+  else stepToward(holdNow, holdWant, dt * 1.0f);      // входит и уходит плавно: 20% за 0.2 с
+  if (holdNow != 0) {
+    left = right = holdNow;
+    if ((int32_t)(hillUntil - millis()) < 1000) hillUntil = millis() + 1000;   // пока держим, режим сам не выключается
+  } else {
+    left  = withKick(left, dirMax);
+    right = withKick(right, dirMax);
+  }
   left  = constrain(left,  -SPEED_LIMIT_MAX, SPEED_LIMIT_MAX);
   right = constrain(right, -SPEED_LIMIT_MAX, SPEED_LIMIT_MAX);
 
@@ -849,7 +908,10 @@ void driveInput(float r2, float l2, float s, bool l1) {
   targetThr = t;
   steerIn = estop ? 0 : s;
   // SUPER: руль сразу на полную силу, как только стик вышел из мёртвой зоны
-  targetSteer = s == 0 || estop ? 0 : (s > 0 ? 1 : -1) * (superMode ? 1.0f : (0.3f + 0.7f * fabsf(s)) * (cfg.steer / 100.0f));
+  // v1.2.31: сила — из режима (steerSet), с малого наклона — sMn
+  uint8_t st, rk, as; steerSet(st, rk, as);
+  float mn = cfg.sMn / 100.0f;
+  targetSteer = s == 0 || estop ? 0 : (s > 0 ? 1 : -1) * (superMode ? 1.0f : mn + (1 - mn) * fabsf(s)) * (st / 100.0f);
 }
 
 // Wi-Fi вкл/выкл — только из веб-задачи (она хозяйка сервера)
@@ -1156,7 +1218,8 @@ void handlePad() {
 
     float r2 = trig(pad->throttle()), l2 = trig(pad->brake());
     float sx = constrain(pad->axisX() / 512.0f, -1.0f, 1.0f);
-    float s = fabsf(sx) < STICK_DEAD ? 0 : (sx > 0 ? 1 : -1) * (fabsf(sx) - STICK_DEAD) / (1 - STICK_DEAD);
+    float dz = constrain(cfg.sDz, 5, 30) / 100.0f;
+    float s = fabsf(sx) < dz ? 0 : (sx > 0 ? 1 : -1) * (fabsf(sx) - dz) / (1 - dz);
     if (r2 > 0.05f || l2 > 0.05f || s != 0 || btn || misc || dp) lastTouch = millis();   // для авто-аварийки
 
     xSemaphoreTake(lock, portMAX_DELAY);
@@ -1207,7 +1270,7 @@ void sendStatus() {
   xSemaphoreGive(lock);
   int padState = ok ? 1 : (havePadAddr ? 0 : 2);   // 1 подключён, 0 нет, 2 жду новый
 
-  char buf[1500];
+  static char buf[2000];   // v1.2.31: больше настроек (одна веб-задача — static можно)
   snprintf(buf, sizeof(buf),
     "{\"e\":%d,\"a\":%d,\"upd\":%d,\"thr\":%d,\"str\":%d,\"kmh\":%.1f,\"v\":%.1f,\"pct\":%d,\"pad\":%d,\"pb\":%d,"
     "\"up\":%lu,\"rr\":\"%s\",\"bad\":%d,\"lb\":\"%s\",\"run\":%d,\"sup\":%d,\"tw\":\"%c\","
@@ -1215,7 +1278,8 @@ void sendStatus() {
     "\"cfg\":{\"max\":%d,\"cru\":%d,\"rev\":%d,\"str\":%d,\"ast\":%d,\"acc\":%d,\"cst\":%d,\"sht\":%d,\"shp\":%d,\"kck\":%d,"
     "\"ldr\":%d,\"ltl\":%d,\"lbr\":%d,\"lth\":%d,\"lhi\":%d,\"lhz\":%d,\"hzm\":%d,\"lbn\":%d,\"lbo\":%d,"
     "\"clP\":%d,\"clA\":%d,\"clT\":%d,\"clH\":%d,\"dsP\":%d,\"dsA\":%d,\"dsS\":%d,\"dsB\":%d,\"dsT\":%d,\"dsH\":%d,"
-    "\"suP\":%d,\"suA\":%d,\"suS\":%d,\"auT\":%d,\"ctl\":%d,\"lmp\":%d,\"w0\":%d,\"w1\":%d,\"w2\":%d,\"w3\":%d,\"w4\":%d,\"w5\":%d}}",
+    "\"suP\":%d,\"suA\":%d,\"suS\":%d,\"auT\":%d,\"ctl\":%d,\"lmp\":%d,\"w0\":%d,\"w1\":%d,\"w2\":%d,\"w3\":%d,\"w4\":%d,\"w5\":%d,\"srk\":%d,\"sst\":%d,\"smn\":%d,\"sdz\":%d,"
+    "\"cSt\":%d,\"cRk\":%d,\"cAs\":%d,\"dSt\":%d,\"dRk\":%d,\"dAs\":%d,\"uSt\":%d,\"uRk\":%d,\"aSt\":%d,\"aRk\":%d,\"aAs\":%d,\"hHc\":%d,\"hHd\":%d,\"hHt\":%d}}",
     stopped, au, upd, (int)roundf(thr * 100), (int)roundf(steer * 100), fabsf(thr) * FULL_SPEED_KMH, vbat, vbatPct,
     otaQuiet && !ok ? 3 : padState, padBat, (unsigned long)(millis() / 1000), resetWhy, badResets, lastBad,
     (int)lightsOn, (int)su, tw,
@@ -1223,7 +1287,8 @@ void sendStatus() {
     c.maxSpd, c.cruise, c.rev, c.steer, c.assist, c.accel, c.coast, c.holdT, c.holdP, c.kick,
     c.bDrl, c.bTail, c.bBrake, c.bTailHi, c.bHigh, c.bHaz, c.hazMin, c.brkOn, c.brkOff,
     c.clP, c.clA, c.clT, c.clH, c.dsP, c.dsA, c.dsS, c.dsB, c.dsT, c.dsH, c.suP, c.suA, c.suS, c.auT, c.ctl,
-    c.lMap, c.wLF, c.wLR, c.wRF, c.wRR, c.wSR, c.wSL);
+    c.lMap, c.wLF, c.wLR, c.wRF, c.wRR, c.wSR, c.wSL, c.sRk, c.sSt, c.sMn, c.sDz,
+    c.cSt, c.cRk, c.cAs, c.dSt, c.dRk, c.dAs, c.uSt, c.uRk, c.aSt, c.aRk, c.aAs, c.hHc, c.hHd, c.hHt);
   server.send(200, "application/json", buf);
 }
 
@@ -1603,7 +1668,7 @@ void webTask(void*) {
   server.on("/", [] { server.send_P(200, "text/html", PAGE); });   // прямо из флеша, без копии в память
   server.on("/s", sendStatus);
   server.on("/set", handleSet);
-  server.on("/stop", [] { doStop(EV_STOP_WEB); sendStatus(); });
+  server.on("/stop", [] { doStop(server.hasArg("s") ? 0 : EV_STOP_WEB); sendStatus(); });   // v1.2.31: ?s=1 — открыли Калибровку/Сервис, в журнал не пишем
   server.on("/brake", [] { releaseBrake(); sendStatus(); });   // отпустить тормоз (только в СТОПе)
   server.on("/log", sendLog);
   server.on("/logclr", [] { clearLog(); sendLog(); });
